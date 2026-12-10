@@ -297,7 +297,12 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
               })}
             </div>
 
-            {settings.ai.provider !== 'demo' && (
+            {settings.ai.provider === 'demo' ? (
+              <p className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-xs text-[var(--text-muted)]">
+                Uses Chrome&apos;s Built-in AI (Gemini Nano) on supported desktop browsers, with
+                automatic fallback to the scripted offline tutor.
+              </p>
+            ) : (
               <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">

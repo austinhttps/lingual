@@ -12,13 +12,18 @@ import {
   Send,
   Settings,
   Sparkles,
+  Square,
 } from 'lucide-react';
 import { SpeechControls } from '@/components/SpeechControls';
 import { useLingual } from '@/context/LingualContext';
 import {
+  checkBuiltinAIAvailability,
+  destroyBuiltinAISession,
   getProviderLabel,
+  prepareBuiltinAISession,
   ROLEPLAY_SCENARIOS,
   sendTutorMessage,
+  type BuiltinAIStatus,
   type ChatMessageInput,
   type RoleplayScenarioId,
   type TutorCorrection,
@@ -73,18 +78,64 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
   const [listening, setListening] = useState(false);
   const [micError, setMicError] = useState<string | null>(null);
 
+  const [builtinStatus, setBuiltinStatus] = useState<BuiltinAIStatus>('unsupported');
+  const [builtinReady, setBuiltinReady] = useState(false);
+  const [downloadingBuiltin, setDownloadingBuiltin] = useState(false);
+  const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
+  const [downloadAnnouncement, setDownloadAnnouncement] = useState('');
+
   const inputRef = useRef<HTMLInputElement | null>(null);
   const threadEndRef = useRef<HTMLDivElement | null>(null);
   const stopMicRef = useRef<(() => void) | null>(null);
   const baseInputBeforeMicRef = useRef('');
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const statusRef = useRef<HTMLSpanElement | null>(null);
+  const enableBuiltinBtnRef = useRef<HTMLButtonElement | null>(null);
+  const stopBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setMicSupported(isSpeechRecognitionSupported());
     return () => {
       stopMicRef.current?.();
       stopMicRef.current = null;
+      abortControllerRef.current?.abort();
+      abortControllerRef.current = null;
+      destroyBuiltinAISession();
     };
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    destroyBuiltinAISession();
+    setBuiltinReady(false);
+    setDownloadingBuiltin(false);
+    setDownloadProgress(null);
+
+    if (aiSettings.provider !== 'demo') {
+      setBuiltinStatus('unsupported');
+      return;
+    }
+
+    void checkBuiltinAIAvailability().then(async (status) => {
+      if (cancelled) return;
+      setBuiltinStatus(status);
+      if (status === 'available') {
+        const ok = await prepareBuiltinAISession({
+          lang: activeLang,
+          scenario: scenarioId,
+        });
+        if (!cancelled) {
+          setBuiltinReady(ok);
+        }
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [aiSettings.provider, activeLang, scenarioId]);
 
   useEffect(() => {
     stopMicRef.current?.();
@@ -101,15 +152,53 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
     threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages, sending]);
 
+  const handleEnableBuiltinAI = async () => {
+    if (downloadingBuiltin) return;
+    const hadFocus = document.activeElement === enableBuiltinBtnRef.current;
+    setDownloadingBuiltin(true);
+    setDownloadProgress(0);
+    setDownloadAnnouncement('Downloading Chrome Built-in AI model...');
+
+    const ok = await prepareBuiltinAISession({
+      lang: activeLang,
+      scenario: scenarioId,
+      onDownloadProgress: (loaded) => setDownloadProgress(loaded),
+    });
+
+    setDownloadingBuiltin(false);
+    if (ok) {
+      setBuiltinStatus('available');
+      setBuiltinReady(true);
+      setDownloadProgress(1);
+      setDownloadAnnouncement('Chrome Built-in AI ready.');
+      if (hadFocus) {
+        requestAnimationFrame(() => statusRef.current?.focus());
+      }
+    } else {
+      setBuiltinReady(false);
+      setDownloadProgress(null);
+      setDownloadAnnouncement('Chrome Built-in AI unavailable; using scripted offline demo.');
+    }
+  };
+
   const handleResetChat = () => {
     stopMicRef.current?.();
     stopMicRef.current = null;
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    destroyBuiltinAISession();
     setListening(false);
     setMessages([createStarterTurn(activeLang, scenarioId)]);
     setRevealedTranslations({});
     setInput('');
     setError(null);
     setMicError(null);
+
+    if (aiSettings.provider === 'demo' && builtinStatus === 'available') {
+      void prepareBuiltinAISession({ lang: activeLang, scenario: scenarioId }).then(
+        (ok) => setBuiltinReady(ok),
+      );
+    }
   };
 
   const handleToggleTranslation = (id: string) => {
@@ -196,6 +285,9 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
     setError(null);
     setSending(true);
 
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     try {
       const response = await sendTutorMessage({
         lang: activeLang,
@@ -203,7 +295,13 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
         history,
         userMessage: trimmed,
         aiSettings,
+        signal: controller.signal,
+        useBuiltinAI: builtinReady,
       });
+
+      if (aiSettings.provider === 'demo' && response.source === 'scripted-demo' && builtinReady) {
+        setBuiltinReady(false);
+      }
 
       const assistantTurn: ChatTurn = {
         id: `assistant-${Date.now()}`,
@@ -225,11 +323,24 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
       setXpFlash(true);
       setTimeout(() => setXpFlash(false), 2200);
     } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        return;
+      }
       const message =
         err instanceof Error ? err.message : 'Unable to reach AI tutor.';
       setError(message);
     } finally {
+      abortControllerRef.current = null;
       setSending(false);
+      requestAnimationFrame(() => inputRef.current?.focus());
+    }
+  };
+
+  const handleStopGeneration = () => {
+    const hadFocus = document.activeElement === stopBtnRef.current;
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    if (hadFocus) {
       requestAnimationFrame(() => inputRef.current?.focus());
     }
   };
@@ -317,34 +428,91 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
           <span className="font-mono uppercase tracking-wider text-[var(--text-muted)]">
             AI Provider:
           </span>
-          <span className="inline-flex items-center rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono font-semibold text-[var(--accent)]">
-            {providerLabel}
+          <span
+            ref={statusRef}
+            tabIndex={-1}
+            className="inline-flex items-center rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono font-semibold text-[var(--accent)] focus:outline-none"
+          >
+            {aiSettings.provider === 'demo' && builtinReady
+              ? 'Demo · Chrome Built-in AI'
+              : providerLabel}
           </span>
           {aiSettings.provider !== 'demo' && aiSettings.model && (
             <span className="font-mono text-[var(--text-muted)]">
               ({aiSettings.model})
             </span>
           )}
-          {aiSettings.provider === 'demo' && (
+          {aiSettings.provider === 'demo' && builtinReady && (
             <span className="text-[var(--text-muted)]">
-              Scripted offline tutor active — zero API key required.
+              On-device Gemini Nano active (desktop) — zero API key required.
             </span>
           )}
+          {aiSettings.provider === 'demo' &&
+            !builtinReady &&
+            (builtinStatus === 'downloadable' || builtinStatus === 'downloading') && (
+              <span className="text-[var(--text-muted)]">
+                Scripted demo active. Desktop Chrome AI is ready to enable.
+              </span>
+            )}
+          {aiSettings.provider === 'demo' &&
+            !builtinReady &&
+            builtinStatus !== 'downloadable' &&
+            builtinStatus !== 'downloading' && (
+              <span className="text-[var(--text-muted)]">
+                Scripted offline tutor active — zero API key required.
+              </span>
+            )}
+          <span className="sr-only" role="status" aria-live="polite">
+            {downloadAnnouncement}
+          </span>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenSettings}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] cursor-pointer"
-        >
-          <Settings className="h-3.5 w-3.5" />
-          Configure AI
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {aiSettings.provider === 'demo' &&
+            !builtinReady &&
+            (builtinStatus === 'downloadable' || builtinStatus === 'downloading') &&
+            (downloadingBuiltin ? (
+              <div className="flex items-center gap-2">
+                <progress
+                  max={1}
+                  value={downloadProgress ?? 0}
+                  aria-label="Downloading Chrome Built-in AI model"
+                  className="h-2 w-24 accent-[var(--accent)]"
+                />
+                <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                  {Math.round((downloadProgress ?? 0) * 100)}%
+                </span>
+              </div>
+            ) : (
+              <button
+                ref={enableBuiltinBtnRef}
+                type="button"
+                onClick={() => void handleEnableBuiltinAI()}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--accent)] transition-colors hover:opacity-90 cursor-pointer"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                Enable Chrome Built-in AI
+              </button>
+            ))}
+
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1.5 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] cursor-pointer"
+          >
+            <Settings className="h-3.5 w-3.5" />
+            Configure AI
+          </button>
+        </div>
       </div>
 
       {/* Chat Thread */}
       <section className="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xs">
-        <div className="max-h-[440px] space-y-4 overflow-y-auto p-5 sm:p-6">
+        <div
+          aria-live="polite"
+          aria-busy={sending}
+          className="max-h-[440px] space-y-4 overflow-y-auto p-5 sm:p-6"
+        >
           {messages.map((msg) => {
             const isUser = msg.role === 'user';
             const showTranslation = Boolean(revealedTranslations[msg.id]);
@@ -361,7 +529,9 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
                       : 'border border-[var(--border)] bg-[var(--surface-muted)]/70 text-[var(--text)]'
                   }`}
                 >
-                  <p className="text-sm leading-relaxed sm:text-base">{msg.text}</p>
+                  <p lang={activeLang} className="text-sm leading-relaxed sm:text-base">
+                    {msg.text}
+                  </p>
 
                   {!isUser && (
                     <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-[var(--border)]/70 pt-2">
@@ -501,16 +671,29 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
               className="h-11 flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none disabled:opacity-60"
             />
 
-            <button
-              type="button"
-              onClick={() => void handleSend()}
-              disabled={!input.trim() || sending}
-              aria-label="Send message"
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <Send className="h-4 w-4" />
-              <span className="hidden sm:inline">Send</span>
-            </button>
+            {sending ? (
+              <button
+                ref={stopBtnRef}
+                type="button"
+                onClick={handleStopGeneration}
+                aria-label="Stop response"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 text-sm font-semibold text-[var(--text)] transition-colors hover:border-red-500/40 hover:text-red-600 cursor-pointer"
+              >
+                <Square className="h-3.5 w-3.5 fill-current" />
+                <span className="hidden sm:inline">Stop</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void handleSend()}
+                disabled={!input.trim()}
+                aria-label="Send message"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-contrast)] transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <Send className="h-4 w-4" />
+                <span className="hidden sm:inline">Send</span>
+              </button>
+            )}
           </div>
 
           {micError && (

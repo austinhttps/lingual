@@ -19,6 +19,179 @@ export interface TutorResponse {
   reply: string;
   translation: string;
   correction: TutorCorrection | null;
+  source?: 'builtin-ai' | 'scripted-demo' | 'cloud';
+}
+
+export type BuiltinAIStatus =
+  | 'unsupported'
+  | 'mobile-skipped'
+  | 'unavailable'
+  | 'downloadable'
+  | 'downloading'
+  | 'available';
+
+type LanguageModelAvailability =
+  | 'available'
+  | 'downloadable'
+  | 'downloading'
+  | 'unavailable';
+
+interface LanguageModelDownloadProgressEvent extends Event {
+  loaded: number;
+}
+
+interface LanguageModelMonitor {
+  addEventListener(
+    type: 'downloadprogress',
+    listener: (event: LanguageModelDownloadProgressEvent) => void,
+  ): void;
+}
+
+interface LanguageModelSession {
+  prompt(
+    input: string,
+    options?: {
+      responseConstraint?: Record<string, unknown>;
+      signal?: AbortSignal;
+    },
+  ): Promise<string>;
+  destroy(): void;
+  contextUsage?: number;
+  contextWindow?: number;
+}
+
+interface LanguageModelCreateOptions {
+  initialPrompts?: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
+  expectedInputs?: Array<{ type: 'text' | 'image' | 'audio' }>;
+  expectedOutputs?: Array<{ type: 'text' }>;
+  monitor?: (monitor: LanguageModelMonitor) => void;
+}
+
+interface LanguageModelStatic {
+  availability(options?: LanguageModelCreateOptions): Promise<LanguageModelAvailability>;
+  create(options?: LanguageModelCreateOptions): Promise<LanguageModelSession>;
+}
+
+const BUILTIN_AI_IO_OPTIONS = {
+  expectedInputs: [{ type: 'text' as const }],
+  expectedOutputs: [{ type: 'text' as const }],
+};
+
+const TUTOR_RESPONSE_SCHEMA: Record<string, unknown> = {
+  type: 'object',
+  properties: {
+    reply: { type: 'string' },
+    translation: { type: 'string' },
+    correction: {
+      type: ['object', 'null'],
+      properties: {
+        original: { type: 'string' },
+        corrected: { type: 'string' },
+        explanation: { type: 'string' },
+      },
+      required: ['original', 'corrected', 'explanation'],
+    },
+  },
+  required: ['reply', 'translation', 'correction'],
+};
+
+let activeBuiltinSession: LanguageModelSession | null = null;
+let activeBuiltinSessionKey: string | null = null;
+
+function getLanguageModelGlobal(): LanguageModelStatic | null {
+  if (typeof self === 'undefined' || !('LanguageModel' in self)) {
+    return null;
+  }
+  const candidate = (self as unknown as { LanguageModel?: LanguageModelStatic }).LanguageModel;
+  if (
+    !candidate ||
+    typeof candidate.availability !== 'function' ||
+    typeof candidate.create !== 'function'
+  ) {
+    return null;
+  }
+  return candidate;
+}
+
+export function isDesktopBrowser(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') {
+    return false;
+  }
+  const navWithUAData = navigator as Navigator & {
+    userAgentData?: { mobile?: boolean };
+  };
+  if (typeof navWithUAData.userAgentData?.mobile === 'boolean') {
+    return !navWithUAData.userAgentData.mobile;
+  }
+  return !/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent,
+  );
+}
+
+export async function checkBuiltinAIAvailability(): Promise<BuiltinAIStatus> {
+  if (!isDesktopBrowser()) {
+    return 'mobile-skipped';
+  }
+  const lm = getLanguageModelGlobal();
+  if (!lm) {
+    return 'unsupported';
+  }
+  try {
+    const status = await lm.availability(BUILTIN_AI_IO_OPTIONS);
+    return status;
+  } catch {
+    return 'unavailable';
+  }
+}
+
+export function destroyBuiltinAISession(): void {
+  if (activeBuiltinSession) {
+    try {
+      activeBuiltinSession.destroy();
+    } catch {
+      // Ignore cleanup errors on already-destroyed sessions
+    }
+    activeBuiltinSession = null;
+    activeBuiltinSessionKey = null;
+  }
+}
+
+export async function prepareBuiltinAISession(params: {
+  lang: LanguageCode;
+  scenario: RoleplayScenarioId;
+  onDownloadProgress?: (loaded: number) => void;
+}): Promise<boolean> {
+  const { lang, scenario, onDownloadProgress } = params;
+  if (!isDesktopBrowser()) return false;
+  const lm = getLanguageModelGlobal();
+  if (!lm) return false;
+
+  const key = `${lang}:${scenario}`;
+  if (activeBuiltinSession && activeBuiltinSessionKey === key) {
+    return true;
+  }
+
+  destroyBuiltinAISession();
+
+  try {
+    const session = await lm.create({
+      ...BUILTIN_AI_IO_OPTIONS,
+      initialPrompts: [{ role: 'system', content: buildSystemPrompt(lang, scenario) }],
+      monitor(m) {
+        m.addEventListener('downloadprogress', (e) => {
+          if (typeof e.loaded === 'number') {
+            onDownloadProgress?.(e.loaded);
+          }
+        });
+      },
+    });
+    activeBuiltinSession = session;
+    activeBuiltinSessionKey = key;
+    return true;
+  } catch {
+    destroyBuiltinAISession();
+    return false;
+  }
 }
 
 export interface ChatMessageInput {
@@ -488,15 +661,39 @@ export async function sendTutorMessage(params: {
   history: ChatMessageInput[];
   userMessage: string;
   aiSettings: AISettings;
+  signal?: AbortSignal;
+  useBuiltinAI?: boolean;
 }): Promise<TutorResponse> {
-  const { lang, scenario, history, userMessage, aiSettings } = params;
+  const { lang, scenario, history, userMessage, aiSettings, signal, useBuiltinAI } = params;
   const trimmedMessage = userMessage.trim();
   if (!trimmedMessage) {
     throw new Error('Please enter a message first.');
   }
 
   if (aiSettings.provider === 'demo') {
-    return runDemoTutor(lang, scenario, history, trimmedMessage);
+    if (useBuiltinAI && isDesktopBrowser() && getLanguageModelGlobal()) {
+      const ready = await prepareBuiltinAISession({ lang, scenario });
+      if (ready && activeBuiltinSession) {
+        try {
+          const raw = await activeBuiltinSession.prompt(trimmedMessage, {
+            responseConstraint: TUTOR_RESPONSE_SCHEMA,
+            signal,
+          });
+          const parsed = parseTutorJson(raw);
+          return { ...parsed, source: 'builtin-ai' };
+        } catch (err) {
+          if (err instanceof Error && err.name === 'AbortError') {
+            throw err;
+          }
+          destroyBuiltinAISession();
+        }
+      }
+    }
+
+    return {
+      ...runDemoTutor(lang, scenario, history, trimmedMessage),
+      source: 'scripted-demo',
+    };
   }
 
   const systemPrompt = buildSystemPrompt(lang, scenario);
