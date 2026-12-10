@@ -1,40 +1,46 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AppShell } from '@/components/AppShell';
-import type { LanguageCode, NavTab } from '@/types/lingual';
+import { CognatesView } from '@/components/CognatesView';
+import { ConjugationView } from '@/components/ConjugationView';
+import { DashboardView } from '@/components/DashboardView';
+import { DrillsView } from '@/components/DrillsView';
+import { FlashcardsView } from '@/components/FlashcardsView';
+import { RoleplayView } from '@/components/RoleplayView';
+import { SettingsModal } from '@/components/SettingsModal';
+import { useLingual } from '@/context/LingualContext';
+import type { NavTab } from '@/types/lingual';
 
 export default function HomePage() {
+  const { state, setLanguage, updateSettings } = useLingual();
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
-  const [activeLang, setActiveLang] = useState<LanguageCode>('es');
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  }, [theme]);
+  const { activeLang, theme } = state.settings;
+
+  const handleThemeToggle = () => {
+    updateSettings({ theme: theme === 'light' ? 'dark' : 'light' });
+  };
 
   return (
     <AppShell
       activeTab={activeTab}
       onTabChange={setActiveTab}
       activeLang={activeLang}
-      onLangChange={setActiveLang}
+      onLangChange={setLanguage}
       theme={theme}
-      onThemeToggle={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-      onOpenSettings={() => {}}
+      onThemeToggle={handleThemeToggle}
+      onOpenSettings={() => setSettingsOpen(true)}
     >
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs sm:p-8">
-        <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-          {activeLang === 'es' ? 'Spanish Studio' : 'French Studio'}
-        </p>
-        <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight">
-          Welcome to Lingual
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-          Clean Editorial Studio scaffold ready. Active tab:{' '}
-          <span className="font-mono text-[var(--text)]">{activeTab}</span>.
-        </p>
-      </section>
+      {activeTab === 'dashboard' && <DashboardView onNavigate={setActiveTab} />}
+      {activeTab === 'flashcards' && <FlashcardsView onNavigate={setActiveTab} />}
+      {activeTab === 'cognates' && <CognatesView />}
+      {activeTab === 'conjugation' && <ConjugationView />}
+      {activeTab === 'drills' && <DrillsView />}
+      {activeTab === 'roleplay' && <RoleplayView onOpenSettings={() => setSettingsOpen(true)} />}
+
+      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </AppShell>
   );
 }
