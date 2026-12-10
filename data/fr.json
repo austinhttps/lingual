@@ -1,0 +1,3523 @@
+{
+  "code": "fr",
+  "name": "French",
+  "nativeName": "Français",
+  "accentChars": [
+    "é",
+    "è",
+    "ê",
+    "à",
+    "â",
+    "ç",
+    "ù",
+    "û",
+    "ô",
+    "î"
+  ],
+  "vocab": [
+    {
+      "id": "fr-ess-01",
+      "category": "essentials",
+      "target": "bonjour",
+      "english": "hello / good morning",
+      "pos": "interjection",
+      "example": "Bonjour, comment allez-vous ?",
+      "exampleTranslation": "Hello, how are you?"
+    },
+    {
+      "id": "fr-ess-02",
+      "category": "essentials",
+      "target": "bonsoir",
+      "english": "good evening",
+      "pos": "interjection",
+      "example": "Bonsoir à tous !",
+      "exampleTranslation": "Good evening everyone!"
+    },
+    {
+      "id": "fr-ess-03",
+      "category": "essentials",
+      "target": "au revoir",
+      "english": "goodbye",
+      "pos": "interjection",
+      "example": "Au revoir et à demain !",
+      "exampleTranslation": "Goodbye and see you tomorrow!"
+    },
+    {
+      "id": "fr-ess-04",
+      "category": "essentials",
+      "target": "merci",
+      "english": "thank you",
+      "pos": "interjection",
+      "example": "Merci beaucoup pour votre aide.",
+      "exampleTranslation": "Thank you very much for your help."
+    },
+    {
+      "id": "fr-ess-05",
+      "category": "essentials",
+      "target": "s'il vous plaît",
+      "english": "please (formal/plural)",
+      "pos": "phrase",
+      "example": "Un café, s’il vous plaît.",
+      "exampleTranslation": "A coffee, please."
+    },
+    {
+      "id": "fr-ess-06",
+      "category": "essentials",
+      "target": "excusez-moi",
+      "english": "excuse me",
+      "pos": "phrase",
+      "example": "Excusez-moi, où est la gare ?",
+      "exampleTranslation": "Excuse me, where is the train station?"
+    },
+    {
+      "id": "fr-ess-07",
+      "category": "essentials",
+      "target": "oui",
+      "english": "yes",
+      "pos": "adverb",
+      "example": "Oui, je comprends bien.",
+      "exampleTranslation": "Yes, I understand well."
+    },
+    {
+      "id": "fr-ess-08",
+      "category": "essentials",
+      "target": "non",
+      "english": "no",
+      "pos": "adverb",
+      "example": "Non, ce n’est pas possible.",
+      "exampleTranslation": "No, that is not possible."
+    },
+    {
+      "id": "fr-ess-09",
+      "category": "essentials",
+      "target": "peut-être",
+      "english": "maybe / perhaps",
+      "pos": "adverb",
+      "example": "Peut-être qu’il viendra ce soir.",
+      "exampleTranslation": "Maybe he will come tonight."
+    },
+    {
+      "id": "fr-ess-10",
+      "category": "essentials",
+      "target": "aujourd'hui",
+      "english": "today",
+      "pos": "adverb",
+      "example": "Aujourd'hui, il fait très beau.",
+      "exampleTranslation": "Today, the weather is very nice."
+    },
+    {
+      "id": "fr-ess-11",
+      "category": "essentials",
+      "target": "demain",
+      "english": "tomorrow",
+      "pos": "adverb",
+      "example": "Nous partons demain matin.",
+      "exampleTranslation": "We are leaving tomorrow morning."
+    },
+    {
+      "id": "fr-ess-12",
+      "category": "essentials",
+      "target": "hier",
+      "english": "yesterday",
+      "pos": "adverb",
+      "example": "Hier, j’ai vu un bon film.",
+      "exampleTranslation": "Yesterday, I saw a good movie."
+    },
+    {
+      "id": "fr-ess-13",
+      "category": "essentials",
+      "target": "maintenant",
+      "english": "now",
+      "pos": "adverb",
+      "example": "Je dois partir maintenant.",
+      "exampleTranslation": "I have to leave now."
+    },
+    {
+      "id": "fr-ess-14",
+      "category": "essentials",
+      "target": "toujours",
+      "english": "always / still",
+      "pos": "adverb",
+      "example": "Elle est toujours à l’heure.",
+      "exampleTranslation": "She is always on time."
+    },
+    {
+      "id": "fr-ess-15",
+      "category": "essentials",
+      "target": "jamais",
+      "english": "never",
+      "pos": "adverb",
+      "example": "Je ne bois jamais de soda.",
+      "exampleTranslation": "I never drink soda."
+    },
+    {
+      "id": "fr-ess-16",
+      "category": "essentials",
+      "target": "beaucoup",
+      "english": "a lot / much",
+      "pos": "adverb",
+      "example": "J’aime beaucoup cette chanson.",
+      "exampleTranslation": "I like this song a lot."
+    },
+    {
+      "id": "fr-ess-17",
+      "category": "essentials",
+      "target": "un peu",
+      "english": "a little",
+      "pos": "adverb",
+      "example": "Je parle un peu français.",
+      "exampleTranslation": "I speak a little French."
+    },
+    {
+      "id": "fr-ess-18",
+      "category": "essentials",
+      "target": "très",
+      "english": "very",
+      "pos": "adverb",
+      "example": "Ce livre est très intéressant.",
+      "exampleTranslation": "This book is very interesting."
+    },
+    {
+      "id": "fr-ess-19",
+      "category": "essentials",
+      "target": "bien",
+      "english": "well / good",
+      "pos": "adverb",
+      "example": "Tout va bien ici.",
+      "exampleTranslation": "Everything is going well here."
+    },
+    {
+      "id": "fr-ess-20",
+      "category": "essentials",
+      "target": "mal",
+      "english": "badly / wrong",
+      "pos": "adverb",
+      "example": "J’ai mal à la tête.",
+      "exampleTranslation": "I have a headache."
+    },
+    {
+      "id": "fr-ess-21",
+      "category": "essentials",
+      "target": "ici",
+      "english": "here",
+      "pos": "adverb",
+      "example": "Viens ici, s’il te plaît.",
+      "exampleTranslation": "Come here, please."
+    },
+    {
+      "id": "fr-ess-22",
+      "category": "essentials",
+      "target": "là-bas",
+      "english": "over there",
+      "pos": "adverb",
+      "example": "La pharmacie est là-bas.",
+      "exampleTranslation": "The pharmacy is over there."
+    },
+    {
+      "id": "fr-ess-23",
+      "category": "essentials",
+      "target": "le temps",
+      "english": "time / weather",
+      "pos": "noun",
+      "example": "Je n’ai pas le temps aujourd’hui.",
+      "exampleTranslation": "I don’t have time today."
+    },
+    {
+      "id": "fr-ess-24",
+      "category": "essentials",
+      "target": "la maison",
+      "english": "house / home",
+      "pos": "noun",
+      "example": "Nous restons à la maison.",
+      "exampleTranslation": "We are staying at home."
+    },
+    {
+      "id": "fr-ess-25",
+      "category": "essentials",
+      "target": "l'ami",
+      "english": "friend",
+      "pos": "noun",
+      "example": "C’est mon meilleur ami.",
+      "exampleTranslation": "He is my best friend."
+    },
+    {
+      "id": "fr-ess-26",
+      "category": "essentials",
+      "target": "le travail",
+      "english": "work / job",
+      "pos": "noun",
+      "example": "Il va au travail en métro.",
+      "exampleTranslation": "He goes to work by subway."
+    },
+    {
+      "id": "fr-ess-27",
+      "category": "essentials",
+      "target": "la chose",
+      "english": "thing",
+      "pos": "noun",
+      "example": "J’ai une chose à te dire.",
+      "exampleTranslation": "I have something to tell you."
+    },
+    {
+      "id": "fr-ess-28",
+      "category": "essentials",
+      "target": "le jour",
+      "english": "day",
+      "pos": "noun",
+      "example": "C’est un beau jour.",
+      "exampleTranslation": "It is a beautiful day."
+    },
+    {
+      "id": "fr-ess-29",
+      "category": "essentials",
+      "target": "la nuit",
+      "english": "night",
+      "pos": "noun",
+      "example": "Bonne nuit, dors bien.",
+      "exampleTranslation": "Good night, sleep well."
+    },
+    {
+      "id": "fr-ess-30",
+      "category": "essentials",
+      "target": "d'accord",
+      "english": "okay / agreed",
+      "pos": "phrase",
+      "example": "D’accord, on se retrouve à midi.",
+      "exampleTranslation": "Okay, we’ll meet at noon."
+    },
+    {
+      "id": "fr-vrb-01",
+      "category": "verbs",
+      "target": "être",
+      "english": "to be",
+      "pos": "verb",
+      "example": "Je suis prêt pour le cours.",
+      "exampleTranslation": "I am ready for class."
+    },
+    {
+      "id": "fr-vrb-02",
+      "category": "verbs",
+      "target": "avoir",
+      "english": "to have",
+      "pos": "verb",
+      "example": "Tu as une bonne idée.",
+      "exampleTranslation": "You have a good idea."
+    },
+    {
+      "id": "fr-vrb-03",
+      "category": "verbs",
+      "target": "aller",
+      "english": "to go",
+      "pos": "verb",
+      "example": "Nous allons au parc.",
+      "exampleTranslation": "We are going to the park."
+    },
+    {
+      "id": "fr-vrb-04",
+      "category": "verbs",
+      "target": "faire",
+      "english": "to do / to make",
+      "pos": "verb",
+      "example": "Qu’est-ce que tu fais ce week-end ?",
+      "exampleTranslation": "What are you doing this weekend?"
+    },
+    {
+      "id": "fr-vrb-05",
+      "category": "verbs",
+      "target": "pouvoir",
+      "english": "to be able to / can",
+      "pos": "verb",
+      "example": "Pouvez-vous parler plus lentement ?",
+      "exampleTranslation": "Can you speak more slowly?"
+    },
+    {
+      "id": "fr-vrb-06",
+      "category": "verbs",
+      "target": "vouloir",
+      "english": "to want",
+      "pos": "verb",
+      "example": "Je veux apprendre le français.",
+      "exampleTranslation": "I want to learn French."
+    },
+    {
+      "id": "fr-vrb-07",
+      "category": "verbs",
+      "target": "devoir",
+      "english": "must / to have to",
+      "pos": "verb",
+      "example": "Tu dois finir ce projet.",
+      "exampleTranslation": "You must finish this project."
+    },
+    {
+      "id": "fr-vrb-08",
+      "category": "verbs",
+      "target": "savoir",
+      "english": "to know (a fact / how to)",
+      "pos": "verb",
+      "example": "Je ne sais pas la réponse.",
+      "exampleTranslation": "I don’t know the answer."
+    },
+    {
+      "id": "fr-vrb-09",
+      "category": "verbs",
+      "target": "connaître",
+      "english": "to know (a person / place)",
+      "pos": "verb",
+      "example": "Est-ce que tu connais Paris ?",
+      "exampleTranslation": "Do you know Paris?"
+    },
+    {
+      "id": "fr-vrb-10",
+      "category": "verbs",
+      "target": "venir",
+      "english": "to come",
+      "pos": "verb",
+      "example": "Ils viennent dîner chez nous.",
+      "exampleTranslation": "They are coming to have dinner at our place."
+    },
+    {
+      "id": "fr-vrb-11",
+      "category": "verbs",
+      "target": "prendre",
+      "english": "to take",
+      "pos": "verb",
+      "example": "Je prends le bus chaque matin.",
+      "exampleTranslation": "I take the bus every morning."
+    },
+    {
+      "id": "fr-vrb-12",
+      "category": "verbs",
+      "target": "dire",
+      "english": "to say / to tell",
+      "pos": "verb",
+      "example": "Il dit toujours la vérité.",
+      "exampleTranslation": "He always tells the truth."
+    },
+    {
+      "id": "fr-vrb-13",
+      "category": "verbs",
+      "target": "voir",
+      "english": "to see",
+      "pos": "verb",
+      "example": "On se voit la semaine prochaine.",
+      "exampleTranslation": "We’ll see each other next week."
+    },
+    {
+      "id": "fr-vrb-14",
+      "category": "verbs",
+      "target": "parler",
+      "english": "to speak / to talk",
+      "pos": "verb",
+      "example": "Elle parle trois langues.",
+      "exampleTranslation": "She speaks three languages."
+    },
+    {
+      "id": "fr-vrb-15",
+      "category": "verbs",
+      "target": "donner",
+      "english": "to give",
+      "pos": "verb",
+      "example": "Donne-moi ton numéro, s’il te plaît.",
+      "exampleTranslation": "Give me your number, please."
+    },
+    {
+      "id": "fr-vrb-16",
+      "category": "verbs",
+      "target": "trouver",
+      "english": "to find",
+      "pos": "verb",
+      "example": "Je n’arrive pas à trouver mes clés.",
+      "exampleTranslation": "I can’t find my keys."
+    },
+    {
+      "id": "fr-vrb-17",
+      "category": "verbs",
+      "target": "penser",
+      "english": "to think",
+      "pos": "verb",
+      "example": "Je pense que c’est une bonne idée.",
+      "exampleTranslation": "I think that it’s a good idea."
+    },
+    {
+      "id": "fr-vrb-18",
+      "category": "verbs",
+      "target": "aimer",
+      "english": "to like / to love",
+      "pos": "verb",
+      "example": "Nous aimons beaucoup la musique.",
+      "exampleTranslation": "We like music a lot."
+    },
+    {
+      "id": "fr-vrb-19",
+      "category": "verbs",
+      "target": "arriver",
+      "english": "to arrive / to happen",
+      "pos": "verb",
+      "example": "Le train arrive à dix heures.",
+      "exampleTranslation": "The train arrives at ten o’clock."
+    },
+    {
+      "id": "fr-vrb-20",
+      "category": "verbs",
+      "target": "partir",
+      "english": "to leave / to depart",
+      "pos": "verb",
+      "example": "Ils partent en vacances demain.",
+      "exampleTranslation": "They are leaving on vacation tomorrow."
+    },
+    {
+      "id": "fr-vrb-21",
+      "category": "verbs",
+      "target": "mettre",
+      "english": "to put / to wear",
+      "pos": "verb",
+      "example": "Mets ton manteau, il fait froid.",
+      "exampleTranslation": "Put on your coat, it’s cold."
+    },
+    {
+      "id": "fr-vrb-22",
+      "category": "verbs",
+      "target": "comprendre",
+      "english": "to understand",
+      "pos": "verb",
+      "example": "Est-ce que vous comprenez la question ?",
+      "exampleTranslation": "Do you understand the question?"
+    },
+    {
+      "id": "fr-vrb-23",
+      "category": "verbs",
+      "target": "attendre",
+      "english": "to wait (for)",
+      "pos": "verb",
+      "example": "J’attends mon ami devant le café.",
+      "exampleTranslation": "I am waiting for my friend in front of the café."
+    },
+    {
+      "id": "fr-vrb-24",
+      "category": "verbs",
+      "target": "chercher",
+      "english": "to look for",
+      "pos": "verb",
+      "example": "Elle cherche un nouvel appartement.",
+      "exampleTranslation": "She is looking for a new apartment."
+    },
+    {
+      "id": "fr-vrb-25",
+      "category": "verbs",
+      "target": "travailler",
+      "english": "to work",
+      "pos": "verb",
+      "example": "Je travaille dans une entreprise locale.",
+      "exampleTranslation": "I work in a local company."
+    },
+    {
+      "id": "fr-vrb-26",
+      "category": "verbs",
+      "target": "écouter",
+      "english": "to listen (to)",
+      "pos": "verb",
+      "example": "J’écoute un podcast en français.",
+      "exampleTranslation": "I am listening to a podcast in French."
+    },
+    {
+      "id": "fr-vrb-27",
+      "category": "verbs",
+      "target": "lire",
+      "english": "to read",
+      "pos": "verb",
+      "example": "Il lit le journal tous les matins.",
+      "exampleTranslation": "He reads the newspaper every morning."
+    },
+    {
+      "id": "fr-vrb-28",
+      "category": "verbs",
+      "target": "écrire",
+      "english": "to write",
+      "pos": "verb",
+      "example": "J’écris un e-mail à mon professeur.",
+      "exampleTranslation": "I am writing an email to my teacher."
+    },
+    {
+      "id": "fr-vrb-29",
+      "category": "verbs",
+      "target": "finir",
+      "english": "to finish",
+      "pos": "verb",
+      "example": "Nous finissons le repas à vingt heures.",
+      "exampleTranslation": "We finish the meal at eight p.m."
+    },
+    {
+      "id": "fr-vrb-30",
+      "category": "verbs",
+      "target": "choisir",
+      "english": "to choose",
+      "pos": "verb",
+      "example": "Tu peux choisir le dessert.",
+      "exampleTranslation": "You can choose the dessert."
+    },
+    {
+      "id": "fr-fdt-01",
+      "category": "food_travel",
+      "target": "le pain",
+      "english": "bread",
+      "pos": "noun",
+      "example": "J’achète du pain à la boulangerie.",
+      "exampleTranslation": "I buy bread at the bakery."
+    },
+    {
+      "id": "fr-fdt-02",
+      "category": "food_travel",
+      "target": "l'eau",
+      "english": "water",
+      "pos": "noun",
+      "example": "Une carafe d’eau, s’il vous plaît.",
+      "exampleTranslation": "A pitcher of water, please."
+    },
+    {
+      "id": "fr-fdt-03",
+      "category": "food_travel",
+      "target": "le café",
+      "english": "coffee / café",
+      "pos": "noun",
+      "example": "Je bois un café le matin.",
+      "exampleTranslation": "I drink a coffee in the morning."
+    },
+    {
+      "id": "fr-fdt-04",
+      "category": "food_travel",
+      "target": "le thé",
+      "english": "tea",
+      "pos": "noun",
+      "example": "Préférez-vous du thé ou du café ?",
+      "exampleTranslation": "Do you prefer tea or coffee?"
+    },
+    {
+      "id": "fr-fdt-05",
+      "category": "food_travel",
+      "target": "le fromage",
+      "english": "cheese",
+      "pos": "noun",
+      "example": "La France est célèbre pour son fromage.",
+      "exampleTranslation": "France is famous for its cheese."
+    },
+    {
+      "id": "fr-fdt-06",
+      "category": "food_travel",
+      "target": "le vin",
+      "english": "wine",
+      "pos": "noun",
+      "example": "Nous prenons un verre de vin rouge.",
+      "exampleTranslation": "We are having a glass of red wine."
+    },
+    {
+      "id": "fr-fdt-07",
+      "category": "food_travel",
+      "target": "le petit-déjeuner",
+      "english": "breakfast",
+      "pos": "noun",
+      "example": "Le petit-déjeuner est servi à sept heures.",
+      "exampleTranslation": "Breakfast is served at seven o’clock."
+    },
+    {
+      "id": "fr-fdt-08",
+      "category": "food_travel",
+      "target": "le déjeuner",
+      "english": "lunch",
+      "pos": "noun",
+      "example": "Qu’est-ce qu’on mange pour le déjeuner ?",
+      "exampleTranslation": "What are we eating for lunch?"
+    },
+    {
+      "id": "fr-fdt-09",
+      "category": "food_travel",
+      "target": "le dîner",
+      "english": "dinner",
+      "pos": "noun",
+      "example": "Le dîner est prêt !",
+      "exampleTranslation": "Dinner is ready!"
+    },
+    {
+      "id": "fr-fdt-10",
+      "category": "food_travel",
+      "target": "l'addition",
+      "english": "the bill / check",
+      "pos": "noun",
+      "example": "L’addition, s’il vous plaît.",
+      "exampleTranslation": "The check, please."
+    },
+    {
+      "id": "fr-fdt-11",
+      "category": "food_travel",
+      "target": "la carte",
+      "english": "the menu",
+      "pos": "noun",
+      "example": "Pouvons-nous voir la carte ?",
+      "exampleTranslation": "Can we see the menu?"
+    },
+    {
+      "id": "fr-fdt-12",
+      "category": "food_travel",
+      "target": "le restaurant",
+      "english": "restaurant",
+      "pos": "noun",
+      "example": "Ce restaurant est toujours plein.",
+      "exampleTranslation": "This restaurant is always full."
+    },
+    {
+      "id": "fr-fdt-13",
+      "category": "food_travel",
+      "target": "la boulangerie",
+      "english": "bakery",
+      "pos": "noun",
+      "example": "La boulangerie est au coin de la rue.",
+      "exampleTranslation": "The bakery is on the corner of the street."
+    },
+    {
+      "id": "fr-fdt-14",
+      "category": "food_travel",
+      "target": "la viande",
+      "english": "meat",
+      "pos": "noun",
+      "example": "Je ne mange pas de viande.",
+      "exampleTranslation": "I don’t eat meat."
+    },
+    {
+      "id": "fr-fdt-15",
+      "category": "food_travel",
+      "target": "le poisson",
+      "english": "fish",
+      "pos": "noun",
+      "example": "Le poisson est très frais ici.",
+      "exampleTranslation": "The fish is very fresh here."
+    },
+    {
+      "id": "fr-fdt-16",
+      "category": "food_travel",
+      "target": "les légumes",
+      "english": "vegetables",
+      "pos": "noun",
+      "example": "Il faut manger des légumes tous les jours.",
+      "exampleTranslation": "You should eat vegetables every day."
+    },
+    {
+      "id": "fr-fdt-17",
+      "category": "food_travel",
+      "target": "les fruits",
+      "english": "fruit",
+      "pos": "noun",
+      "example": "J’adore les fruits d’été.",
+      "exampleTranslation": "I love summer fruit."
+    },
+    {
+      "id": "fr-fdt-18",
+      "category": "food_travel",
+      "target": "le train",
+      "english": "train",
+      "pos": "noun",
+      "example": "Le train pour Lyon part bientôt.",
+      "exampleTranslation": "The train to Lyon is leaving soon."
+    },
+    {
+      "id": "fr-fdt-19",
+      "category": "food_travel",
+      "target": "la gare",
+      "english": "train station",
+      "pos": "noun",
+      "example": "Nous arrivons à la gare centrale.",
+      "exampleTranslation": "We are arriving at the central station."
+    },
+    {
+      "id": "fr-fdt-20",
+      "category": "food_travel",
+      "target": "l'aéroport",
+      "english": "airport",
+      "pos": "noun",
+      "example": "Le taxi va à l’aéroport.",
+      "exampleTranslation": "The taxi is going to the airport."
+    },
+    {
+      "id": "fr-fdt-21",
+      "category": "food_travel",
+      "target": "le billet",
+      "english": "ticket",
+      "pos": "noun",
+      "example": "J’ai réservé un billet aller-retour.",
+      "exampleTranslation": "I booked a round-trip ticket."
+    },
+    {
+      "id": "fr-fdt-22",
+      "category": "food_travel",
+      "target": "le passeport",
+      "english": "passport",
+      "pos": "noun",
+      "example": "N’oubliez pas votre passeport.",
+      "exampleTranslation": "Don’t forget your passport."
+    },
+    {
+      "id": "fr-fdt-23",
+      "category": "food_travel",
+      "target": "la valise",
+      "english": "suitcase",
+      "pos": "noun",
+      "example": "Ma valise est trop lourde.",
+      "exampleTranslation": "My suitcase is too heavy."
+    },
+    {
+      "id": "fr-fdt-24",
+      "category": "food_travel",
+      "target": "l'hôtel",
+      "english": "hotel",
+      "pos": "noun",
+      "example": "L’hôtel est près du centre-ville.",
+      "exampleTranslation": "The hotel is near the city center."
+    },
+    {
+      "id": "fr-fdt-25",
+      "category": "food_travel",
+      "target": "la chambre",
+      "english": "room / bedroom",
+      "pos": "noun",
+      "example": "J’ai réservé une chambre pour deux nuits.",
+      "exampleTranslation": "I booked a room for two nights."
+    },
+    {
+      "id": "fr-fdt-26",
+      "category": "food_travel",
+      "target": "le métro",
+      "english": "subway / metro",
+      "pos": "noun",
+      "example": "Prenez le métro jusqu’à Châtelet.",
+      "exampleTranslation": "Take the subway to Châtelet."
+    },
+    {
+      "id": "fr-fdt-27",
+      "category": "food_travel",
+      "target": "la rue",
+      "english": "street",
+      "pos": "noun",
+      "example": "Cette rue est très calme.",
+      "exampleTranslation": "This street is very quiet."
+    },
+    {
+      "id": "fr-fdt-28",
+      "category": "food_travel",
+      "target": "à gauche",
+      "english": "to the left / on the left",
+      "pos": "phrase",
+      "example": "Tournez à gauche après le feu.",
+      "exampleTranslation": "Turn left after the traffic light."
+    },
+    {
+      "id": "fr-fdt-29",
+      "category": "food_travel",
+      "target": "à droite",
+      "english": "to the right / on the right",
+      "pos": "phrase",
+      "example": "Le musée se trouve à droite.",
+      "exampleTranslation": "The museum is on the right."
+    },
+    {
+      "id": "fr-fdt-30",
+      "category": "food_travel",
+      "target": "tout droit",
+      "english": "straight ahead",
+      "pos": "phrase",
+      "example": "Continuez tout droit pendant cinq minutes.",
+      "exampleTranslation": "Continue straight ahead for five minutes."
+    },
+    {
+      "id": "fr-con-01",
+      "category": "connectors",
+      "target": "et",
+      "english": "and",
+      "pos": "conjunction",
+      "example": "J’ai un frère et une sœur.",
+      "exampleTranslation": "I have a brother and a sister."
+    },
+    {
+      "id": "fr-con-02",
+      "category": "connectors",
+      "target": "ou",
+      "english": "or",
+      "pos": "conjunction",
+      "example": "Tu veux partir aujourd’hui ou demain ?",
+      "exampleTranslation": "Do you want to leave today or tomorrow?"
+    },
+    {
+      "id": "fr-con-03",
+      "category": "connectors",
+      "target": "mais",
+      "english": "but",
+      "pos": "conjunction",
+      "example": "Il fait froid, mais il y a du soleil.",
+      "exampleTranslation": "It is cold, but it is sunny."
+    },
+    {
+      "id": "fr-con-04",
+      "category": "connectors",
+      "target": "donc",
+      "english": "so / therefore",
+      "pos": "conjunction",
+      "example": "Il pleut, donc je prends un parapluie.",
+      "exampleTranslation": "It is raining, so I’m taking an umbrella."
+    },
+    {
+      "id": "fr-con-05",
+      "category": "connectors",
+      "target": "car",
+      "english": "because / for (formal)",
+      "pos": "conjunction",
+      "example": "Je reste ici, car je suis fatigué.",
+      "exampleTranslation": "I am staying here, because I am tired."
+    },
+    {
+      "id": "fr-con-06",
+      "category": "connectors",
+      "target": "parce que",
+      "english": "because",
+      "pos": "conjunction",
+      "example": "J’étudie le français parce que j’aime voyager.",
+      "exampleTranslation": "I study French because I like to travel."
+    },
+    {
+      "id": "fr-con-07",
+      "category": "connectors",
+      "target": "puisque",
+      "english": "since / seeing that",
+      "pos": "conjunction",
+      "example": "Puisque tu es là, aide-moi un peu.",
+      "exampleTranslation": "Since you are here, help me a bit."
+    },
+    {
+      "id": "fr-con-08",
+      "category": "connectors",
+      "target": "quand",
+      "english": "when",
+      "pos": "conjunction",
+      "example": "Appelle-moi quand tu arrives.",
+      "exampleTranslation": "Call me when you arrive."
+    },
+    {
+      "id": "fr-con-09",
+      "category": "connectors",
+      "target": "si",
+      "english": "if",
+      "pos": "conjunction",
+      "example": "Si tu veux, on peut sortir ce soir.",
+      "exampleTranslation": "If you want, we can go out tonight."
+    },
+    {
+      "id": "fr-con-10",
+      "category": "connectors",
+      "target": "comme",
+      "english": "as / like / since",
+      "pos": "conjunction",
+      "example": "Comme il est tard, nous rentrons.",
+      "exampleTranslation": "Since it is late, we are going home."
+    },
+    {
+      "id": "fr-con-11",
+      "category": "connectors",
+      "target": "alors",
+      "english": "so / then",
+      "pos": "adverb",
+      "example": "Alors, qu’est-ce que tu en penses ?",
+      "exampleTranslation": "So, what do you think about it?"
+    },
+    {
+      "id": "fr-con-12",
+      "category": "connectors",
+      "target": "ensuite",
+      "english": "then / next",
+      "pos": "adverb",
+      "example": "Nous dînons, ensuite nous regardons un film.",
+      "exampleTranslation": "We have dinner, then we watch a movie."
+    },
+    {
+      "id": "fr-con-13",
+      "category": "connectors",
+      "target": "puis",
+      "english": "then / afterwards",
+      "pos": "adverb",
+      "example": "Prenez cette rue, puis tournez à droite.",
+      "exampleTranslation": "Take this street, then turn right."
+    },
+    {
+      "id": "fr-con-14",
+      "category": "connectors",
+      "target": "d'abord",
+      "english": "first / at first",
+      "pos": "adverb",
+      "example": "D’abord, il faut lire les instructions.",
+      "exampleTranslation": "First, you must read the instructions."
+    },
+    {
+      "id": "fr-con-15",
+      "category": "connectors",
+      "target": "enfin",
+      "english": "finally / at last",
+      "pos": "adverb",
+      "example": "Enfin, nous sommes arrivés à destination.",
+      "exampleTranslation": "Finally, we arrived at our destination."
+    },
+    {
+      "id": "fr-con-16",
+      "category": "connectors",
+      "target": "cependant",
+      "english": "however",
+      "pos": "adverb",
+      "example": "Le plan est simple ; cependant, il coûte cher.",
+      "exampleTranslation": "The plan is simple; however, it is expensive."
+    },
+    {
+      "id": "fr-con-17",
+      "category": "connectors",
+      "target": "pourtant",
+      "english": "yet / nevertheless",
+      "pos": "adverb",
+      "example": "Il a travaillé dur, pourtant il a échoué.",
+      "exampleTranslation": "He worked hard, yet he failed."
+    },
+    {
+      "id": "fr-con-18",
+      "category": "connectors",
+      "target": "aussi",
+      "english": "also / too",
+      "pos": "adverb",
+      "example": "Je veux venir aussi !",
+      "exampleTranslation": "I want to come too!"
+    },
+    {
+      "id": "fr-con-19",
+      "category": "connectors",
+      "target": "en plus",
+      "english": "moreover / in addition",
+      "pos": "phrase",
+      "example": "C’est bon, et en plus c’est pas cher.",
+      "exampleTranslation": "It’s good, and in addition it’s inexpensive."
+    },
+    {
+      "id": "fr-con-20",
+      "category": "connectors",
+      "target": "par exemple",
+      "english": "for example",
+      "pos": "phrase",
+      "example": "J’aime les sports, par exemple le tennis.",
+      "exampleTranslation": "I like sports, for example tennis."
+    },
+    {
+      "id": "fr-con-21",
+      "category": "connectors",
+      "target": "en fait",
+      "english": "actually / in fact",
+      "pos": "phrase",
+      "example": "En fait, je ne travaille pas vendredi.",
+      "exampleTranslation": "Actually, I am not working on Friday."
+    },
+    {
+      "id": "fr-con-22",
+      "category": "connectors",
+      "target": "bien sûr",
+      "english": "of course",
+      "pos": "phrase",
+      "example": "Bien sûr, tu peux emprunter mon stylo.",
+      "exampleTranslation": "Of course, you can borrow my pen."
+    },
+    {
+      "id": "fr-con-23",
+      "category": "connectors",
+      "target": "malgré",
+      "english": "despite / in spite of",
+      "pos": "preposition",
+      "example": "Nous sommes sortis malgré la pluie.",
+      "exampleTranslation": "We went out despite the rain."
+    },
+    {
+      "id": "fr-con-24",
+      "category": "connectors",
+      "target": "grâce à",
+      "english": "thanks to",
+      "pos": "preposition",
+      "example": "J’ai réussi grâce à ton aide.",
+      "exampleTranslation": "I succeeded thanks to your help."
+    },
+    {
+      "id": "fr-con-25",
+      "category": "connectors",
+      "target": "à cause de",
+      "english": "because of",
+      "pos": "preposition",
+      "example": "Le vol est retardé à cause du brouillard.",
+      "exampleTranslation": "The flight is delayed because of the fog."
+    },
+    {
+      "id": "fr-con-26",
+      "category": "connectors",
+      "target": "pendant",
+      "english": "during / for",
+      "pos": "preposition",
+      "example": "Il a dormi pendant le voyage.",
+      "exampleTranslation": "He slept during the trip."
+    },
+    {
+      "id": "fr-con-27",
+      "category": "connectors",
+      "target": "avant",
+      "english": "before",
+      "pos": "preposition",
+      "example": "Lave-toi les mains avant le repas.",
+      "exampleTranslation": "Wash your hands before the meal."
+    },
+    {
+      "id": "fr-con-28",
+      "category": "connectors",
+      "target": "après",
+      "english": "after",
+      "pos": "preposition",
+      "example": "On se parle après la réunion.",
+      "exampleTranslation": "We’ll talk after the meeting."
+    },
+    {
+      "id": "fr-con-29",
+      "category": "connectors",
+      "target": "avec",
+      "english": "with",
+      "pos": "preposition",
+      "example": "Je voyage avec mes amis.",
+      "exampleTranslation": "I am traveling with my friends."
+    },
+    {
+      "id": "fr-con-30",
+      "category": "connectors",
+      "target": "sans",
+      "english": "without",
+      "pos": "preposition",
+      "example": "Un thé sans sucre, s’il vous plaît.",
+      "exampleTranslation": "A tea without sugar, please."
+    }
+  ],
+  "verbs": [
+    {
+      "id": "fr-verb-parler",
+      "infinitive": "parler",
+      "english": "to speak",
+      "group": "regular",
+      "pattern": "-er",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "parle"
+          },
+          {
+            "pronoun": "tu",
+            "form": "parles"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "parle"
+          },
+          {
+            "pronoun": "nous",
+            "form": "parlons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "parlez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "parlent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai parlé"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as parlé"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a parlé"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons parlé"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez parlé"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont parlé"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "parlais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "parlais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "parlait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "parlions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "parliez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "parlaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "parlerai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "parleras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "parlera"
+          },
+          {
+            "pronoun": "nous",
+            "form": "parlerons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "parlerez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "parleront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-finir",
+      "infinitive": "finir",
+      "english": "to finish",
+      "group": "regular",
+      "pattern": "-ir",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "finis"
+          },
+          {
+            "pronoun": "tu",
+            "form": "finis"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "finit"
+          },
+          {
+            "pronoun": "nous",
+            "form": "finissons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "finissez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "finissent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai fini"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as fini"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a fini"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons fini"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez fini"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont fini"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "finissais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "finissais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "finissait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "finissions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "finissiez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "finissaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "finirai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "finiras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "finira"
+          },
+          {
+            "pronoun": "nous",
+            "form": "finirons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "finirez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "finiront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-vendre",
+      "infinitive": "vendre",
+      "english": "to sell",
+      "group": "regular",
+      "pattern": "-re",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "vends"
+          },
+          {
+            "pronoun": "tu",
+            "form": "vends"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "vend"
+          },
+          {
+            "pronoun": "nous",
+            "form": "vendons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "vendez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "vendent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai vendu"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as vendu"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a vendu"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons vendu"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez vendu"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont vendu"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "vendais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "vendais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "vendait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "vendions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "vendiez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "vendaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "vendrai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "vendras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "vendra"
+          },
+          {
+            "pronoun": "nous",
+            "form": "vendrons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "vendrez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "vendront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-manger",
+      "infinitive": "manger",
+      "english": "to eat",
+      "group": "regular",
+      "pattern": "-ger (-er)",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "mange"
+          },
+          {
+            "pronoun": "tu",
+            "form": "manges"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "mange"
+          },
+          {
+            "pronoun": "nous",
+            "form": "mangeons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "mangez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "mangent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai mangé"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as mangé"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a mangé"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons mangé"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez mangé"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont mangé"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "mangeais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "mangeais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "mangeait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "mangions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "mangiez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "mangeaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "mangerai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "mangeras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "mangera"
+          },
+          {
+            "pronoun": "nous",
+            "form": "mangerons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "mangerez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "mangeront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-choisir",
+      "infinitive": "choisir",
+      "english": "to choose",
+      "group": "regular",
+      "pattern": "-ir",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "choisis"
+          },
+          {
+            "pronoun": "tu",
+            "form": "choisis"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "choisit"
+          },
+          {
+            "pronoun": "nous",
+            "form": "choisissons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "choisissez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "choisissent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai choisi"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as choisi"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a choisi"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons choisi"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez choisi"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont choisi"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "choisissais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "choisissais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "choisissait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "choisissions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "choisissiez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "choisissaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "choisirai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "choisiras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "choisira"
+          },
+          {
+            "pronoun": "nous",
+            "form": "choisirons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "choisirez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "choisiront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-attendre",
+      "infinitive": "attendre",
+      "english": "to wait",
+      "group": "regular",
+      "pattern": "-re",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "attends"
+          },
+          {
+            "pronoun": "tu",
+            "form": "attends"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "attend"
+          },
+          {
+            "pronoun": "nous",
+            "form": "attendons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "attendez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "attendent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai attendu"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as attendu"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a attendu"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons attendu"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez attendu"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont attendu"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "attendais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "attendais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "attendait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "attendions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "attendiez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "attendaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "attendrai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "attendras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "attendra"
+          },
+          {
+            "pronoun": "nous",
+            "form": "attendrons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "attendrez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "attendront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-travailler",
+      "infinitive": "travailler",
+      "english": "to work",
+      "group": "regular",
+      "pattern": "-er",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "travaille"
+          },
+          {
+            "pronoun": "tu",
+            "form": "travailles"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "travaille"
+          },
+          {
+            "pronoun": "nous",
+            "form": "travaillons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "travaillez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "travaillent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai travaillé"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as travaillé"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a travaillé"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons travaillé"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez travaillé"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont travaillé"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "travaillais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "travaillais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "travaillait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "travaillions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "travailliez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "travaillaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "travaillerai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "travailleras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "travaillera"
+          },
+          {
+            "pronoun": "nous",
+            "form": "travaillerons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "travaillerez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "travailleront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-ecouter",
+      "infinitive": "écouter",
+      "english": "to listen",
+      "group": "regular",
+      "pattern": "-er",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "écoute"
+          },
+          {
+            "pronoun": "tu",
+            "form": "écoutes"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "écoute"
+          },
+          {
+            "pronoun": "nous",
+            "form": "écoutons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "écoutez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "écoutent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai écouté"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as écouté"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a écouté"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons écouté"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez écouté"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont écouté"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "écoutais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "écoutais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "écoutait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "écoutions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "écoutiez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "écoutaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "écouterai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "écouteras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "écoutera"
+          },
+          {
+            "pronoun": "nous",
+            "form": "écouterons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "écouterez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "écouteront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-etre",
+      "infinitive": "être",
+      "english": "to be",
+      "group": "irregular",
+      "pattern": "irregular (auxiliary être)",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "suis"
+          },
+          {
+            "pronoun": "tu",
+            "form": "es"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "est"
+          },
+          {
+            "pronoun": "nous",
+            "form": "sommes"
+          },
+          {
+            "pronoun": "vous",
+            "form": "êtes"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "sont"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai été"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as été"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a été"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons été"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez été"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont été"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "étais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "étais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "était"
+          },
+          {
+            "pronoun": "nous",
+            "form": "étions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "étiez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "étaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "serai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "seras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "sera"
+          },
+          {
+            "pronoun": "nous",
+            "form": "serons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "serez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "seront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-avoir",
+      "infinitive": "avoir",
+      "english": "to have",
+      "group": "irregular",
+      "pattern": "irregular (auxiliary avoir)",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "ai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai eu"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as eu"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a eu"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons eu"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez eu"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont eu"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "avais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "avais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "avait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "aviez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "avaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "aurai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "auras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "aura"
+          },
+          {
+            "pronoun": "nous",
+            "form": "aurons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "aurez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "auront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-aller",
+      "infinitive": "aller",
+      "english": "to go",
+      "group": "irregular",
+      "pattern": "irregular (être in passé composé)",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "vais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "vas"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "va"
+          },
+          {
+            "pronoun": "nous",
+            "form": "allons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "allez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "vont"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "suis allé"
+          },
+          {
+            "pronoun": "tu",
+            "form": "es allé"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "est allé"
+          },
+          {
+            "pronoun": "nous",
+            "form": "sommes allés"
+          },
+          {
+            "pronoun": "vous",
+            "form": "êtes allés"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "sont allés"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "allais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "allais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "allait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "allions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "alliez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "allaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "irai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "iras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "ira"
+          },
+          {
+            "pronoun": "nous",
+            "form": "irons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "irez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "iront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-faire",
+      "infinitive": "faire",
+      "english": "to do / to make",
+      "group": "irregular",
+      "pattern": "irregular",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "fais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "fais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "fait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "faisons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "faites"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "font"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai fait"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as fait"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a fait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons fait"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez fait"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont fait"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "faisais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "faisais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "faisait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "faisions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "faisiez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "faisaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "ferai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "feras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "fera"
+          },
+          {
+            "pronoun": "nous",
+            "form": "ferons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "ferez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "feront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-pouvoir",
+      "infinitive": "pouvoir",
+      "english": "to be able to / can",
+      "group": "irregular",
+      "pattern": "irregular modal (-oir)",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "peux"
+          },
+          {
+            "pronoun": "tu",
+            "form": "peux"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "peut"
+          },
+          {
+            "pronoun": "nous",
+            "form": "pouvons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "pouvez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "peuvent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai pu"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as pu"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a pu"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons pu"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez pu"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont pu"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "pouvais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "pouvais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "pouvait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "pouvions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "pouviez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "pouvaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "pourrai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "pourras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "pourra"
+          },
+          {
+            "pronoun": "nous",
+            "form": "pourrons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "pourrez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "pourront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-vouloir",
+      "infinitive": "vouloir",
+      "english": "to want",
+      "group": "irregular",
+      "pattern": "irregular modal (-oir)",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "veux"
+          },
+          {
+            "pronoun": "tu",
+            "form": "veux"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "veut"
+          },
+          {
+            "pronoun": "nous",
+            "form": "voulons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "voulez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "veulent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai voulu"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as voulu"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a voulu"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons voulu"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez voulu"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont voulu"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "voulais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "voulais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "voulait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "voulions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "vouliez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "voulaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "voudrai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "voudras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "voudra"
+          },
+          {
+            "pronoun": "nous",
+            "form": "voudrons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "voudrez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "voudront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-venir",
+      "infinitive": "venir",
+      "english": "to come",
+      "group": "irregular",
+      "pattern": "irregular (être in passé composé)",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "viens"
+          },
+          {
+            "pronoun": "tu",
+            "form": "viens"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "vient"
+          },
+          {
+            "pronoun": "nous",
+            "form": "venons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "venez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "viennent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "suis venu"
+          },
+          {
+            "pronoun": "tu",
+            "form": "es venu"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "est venu"
+          },
+          {
+            "pronoun": "nous",
+            "form": "sommes venus"
+          },
+          {
+            "pronoun": "vous",
+            "form": "êtes venus"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "sont venus"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "venais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "venais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "venait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "venions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "veniez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "venaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "viendrai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "viendras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "viendra"
+          },
+          {
+            "pronoun": "nous",
+            "form": "viendrons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "viendrez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "viendront"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fr-verb-prendre",
+      "infinitive": "prendre",
+      "english": "to take",
+      "group": "irregular",
+      "pattern": "irregular (-dre)",
+      "conjugations": {
+        "present": [
+          {
+            "pronoun": "je",
+            "form": "prends"
+          },
+          {
+            "pronoun": "tu",
+            "form": "prends"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "prend"
+          },
+          {
+            "pronoun": "nous",
+            "form": "prenons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "prenez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "prennent"
+          }
+        ],
+        "past": [
+          {
+            "pronoun": "je",
+            "form": "ai pris"
+          },
+          {
+            "pronoun": "tu",
+            "form": "as pris"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "a pris"
+          },
+          {
+            "pronoun": "nous",
+            "form": "avons pris"
+          },
+          {
+            "pronoun": "vous",
+            "form": "avez pris"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "ont pris"
+          }
+        ],
+        "imperfect": [
+          {
+            "pronoun": "je",
+            "form": "prenais"
+          },
+          {
+            "pronoun": "tu",
+            "form": "prenais"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "prenait"
+          },
+          {
+            "pronoun": "nous",
+            "form": "prenions"
+          },
+          {
+            "pronoun": "vous",
+            "form": "preniez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "prenaient"
+          }
+        ],
+        "future": [
+          {
+            "pronoun": "je",
+            "form": "prendrai"
+          },
+          {
+            "pronoun": "tu",
+            "form": "prendras"
+          },
+          {
+            "pronoun": "il/elle/on",
+            "form": "prendra"
+          },
+          {
+            "pronoun": "nous",
+            "form": "prendrons"
+          },
+          {
+            "pronoun": "vous",
+            "form": "prendrez"
+          },
+          {
+            "pronoun": "ils/elles",
+            "form": "prendront"
+          }
+        ]
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "fr-sent-01",
+      "english": "I would like a coffee with milk, please.",
+      "target": "Je voudrais un café au lait, s'il vous plaît.",
+      "tokens": [
+        "Je",
+        "voudrais",
+        "un",
+        "café",
+        "au",
+        "lait,",
+        "s'il",
+        "vous",
+        "plaît."
+      ],
+      "distractors": [
+        "avec",
+        "du",
+        "veux"
+      ],
+      "grammarNote": "Use \"je voudrais\" (conditional) for polite requests and \"au lait\" (à + le) for \"with milk\"."
+    },
+    {
+      "id": "fr-sent-02",
+      "english": "Where is the nearest metro station?",
+      "target": "Où est la station de métro la plus proche ?",
+      "tokens": [
+        "Où",
+        "est",
+        "la",
+        "station",
+        "de",
+        "métro",
+        "la",
+        "plus",
+        "proche",
+        "?"
+      ],
+      "distractors": [
+        "le",
+        "très",
+        "à"
+      ],
+      "grammarNote": "Superlatives repeat the definite article: \"la station ... la plus proche\"."
+    },
+    {
+      "id": "fr-sent-03",
+      "english": "We went to the museum yesterday afternoon.",
+      "target": "Nous sommes allés au musée hier après-midi.",
+      "tokens": [
+        "Nous",
+        "sommes",
+        "allés",
+        "au",
+        "musée",
+        "hier",
+        "après-midi."
+      ],
+      "distractors": [
+        "avons",
+        "allé",
+        "dans"
+      ],
+      "grammarNote": "\"Aller\" takes \"être\" in the passé composé, and the past participle agrees with \"nous\" (allés)."
+    },
+    {
+      "id": "fr-sent-04",
+      "english": "She does not speak Spanish very well.",
+      "target": "Elle ne parle pas très bien espagnol.",
+      "tokens": [
+        "Elle",
+        "ne",
+        "parle",
+        "pas",
+        "très",
+        "bien",
+        "espagnol."
+      ],
+      "distractors": [
+        "non",
+        "bon",
+        "parler"
+      ],
+      "grammarNote": "Negation wraps around the conjugated verb: \"ne + verb + pas\"."
+    },
+    {
+      "id": "fr-sent-05",
+      "english": "Can you repeat that more slowly?",
+      "target": "Pouvez-vous répéter cela plus lentement ?",
+      "tokens": [
+        "Pouvez-vous",
+        "répéter",
+        "cela",
+        "plus",
+        "lentement",
+        "?"
+      ],
+      "distractors": [
+        "Voulez-vous",
+        "lent",
+        "répétez"
+      ],
+      "grammarNote": "After a modal verb like \"pouvoir\", the second verb stays in the infinitive (\"répéter\")."
+    },
+    {
+      "id": "fr-sent-06",
+      "english": "I have been living in Lyon for two years.",
+      "target": "J'habite à Lyon depuis deux ans.",
+      "tokens": [
+        "J'habite",
+        "à",
+        "Lyon",
+        "depuis",
+        "deux",
+        "ans."
+      ],
+      "distractors": [
+        "pour",
+        "pendant",
+        "en"
+      ],
+      "grammarNote": "Use the present tense + \"depuis\" for an action that started in the past and continues now."
+    },
+    {
+      "id": "fr-sent-07",
+      "english": "It is a very interesting book.",
+      "target": "C'est un livre très intéressant.",
+      "tokens": [
+        "C'est",
+        "un",
+        "livre",
+        "très",
+        "intéressant."
+      ],
+      "distractors": [
+        "Il est",
+        "beaucoup",
+        "une"
+      ],
+      "grammarNote": "Use \"c'est\" (not \"il est\") before a noun with an article (\"un livre\")."
+    },
+    {
+      "id": "fr-sent-08",
+      "english": "Tomorrow I am going to visit my grandparents.",
+      "target": "Demain, je vais rendre visite à mes grands-parents.",
+      "tokens": [
+        "Demain,",
+        "je",
+        "vais",
+        "rendre",
+        "visite",
+        "à",
+        "mes",
+        "grands-parents."
+      ],
+      "distractors": [
+        "visiter",
+        "aller",
+        "mon"
+      ],
+      "grammarNote": "Use \"rendre visite à\" for people and \"visiter\" for places."
+    },
+    {
+      "id": "fr-sent-09",
+      "english": "Do you have any brothers or sisters?",
+      "target": "Est-ce que tu as des frères ou des sœurs ?",
+      "tokens": [
+        "Est-ce",
+        "que",
+        "tu",
+        "as",
+        "des",
+        "frères",
+        "ou",
+        "des",
+        "sœurs",
+        "?"
+      ],
+      "distractors": [
+        "es",
+        "les",
+        "et"
+      ],
+      "grammarNote": "Use the partitive/indefinite plural article \"des\" for \"any/some\" in affirmative questions."
+    },
+    {
+      "id": "fr-sent-10",
+      "english": "They are waiting for the train at the station.",
+      "target": "Ils attendent le train à la gare.",
+      "tokens": [
+        "Ils",
+        "attendent",
+        "le",
+        "train",
+        "à",
+        "la",
+        "gare."
+      ],
+      "distractors": [
+        "pour",
+        "attendent-ils",
+        "dans"
+      ],
+      "grammarNote": "\"Attendre\" already means \"to wait for\" — do not add \"pour\"."
+    },
+    {
+      "id": "fr-sent-11",
+      "english": "I need to buy bread and cheese.",
+      "target": "J'ai besoin d'acheter du pain et du fromage.",
+      "tokens": [
+        "J'ai",
+        "besoin",
+        "d'acheter",
+        "du",
+        "pain",
+        "et",
+        "du",
+        "fromage."
+      ],
+      "distractors": [
+        "suis",
+        "pour",
+        "de"
+      ],
+      "grammarNote": "\"Avoir besoin de\" expresses need, and \"du\" is the partitive article for uncountable masculine nouns."
+    },
+    {
+      "id": "fr-sent-12",
+      "english": "When I was young, I played soccer every day.",
+      "target": "Quand j'étais jeune, je jouais au foot tous les jours.",
+      "tokens": [
+        "Quand",
+        "j'étais",
+        "jeune,",
+        "je",
+        "jouais",
+        "au",
+        "foot",
+        "tous",
+        "les",
+        "jours."
+      ],
+      "distractors": [
+        "ai été",
+        "joué",
+        "du"
+      ],
+      "grammarNote": "Use the imperfect (\"étais\", \"jouais\") for habitual past actions and states; \"jouer à\" is used for sports."
+    },
+    {
+      "id": "fr-sent-13",
+      "english": "How much does this round-trip ticket cost?",
+      "target": "Combien coûte ce billet aller-retour ?",
+      "tokens": [
+        "Combien",
+        "coûte",
+        "ce",
+        "billet",
+        "aller-retour",
+        "?"
+      ],
+      "distractors": [
+        "Comment",
+        "coûtent",
+        "cette"
+      ],
+      "grammarNote": "\"Combien\" asks \"how much/many\", and \"billet\" is masculine (\"ce billet\")."
+    },
+    {
+      "id": "fr-sent-14",
+      "english": "We must leave before eight o’clock.",
+      "target": "Nous devons partir avant huit heures.",
+      "tokens": [
+        "Nous",
+        "devons",
+        "partir",
+        "avant",
+        "huit",
+        "heures."
+      ],
+      "distractors": [
+        "pouvons",
+        "après",
+        "à"
+      ],
+      "grammarNote": "\"Devoir\" means \"must/have to\", followed directly by an infinitive (\"partir\")."
+    },
+    {
+      "id": "fr-sent-15",
+      "english": "She is a doctor in a big hospital.",
+      "target": "Elle est médecin dans un grand hôpital.",
+      "tokens": [
+        "Elle",
+        "est",
+        "médecin",
+        "dans",
+        "un",
+        "grand",
+        "hôpital."
+      ],
+      "distractors": [
+        "une",
+        "c'est",
+        "à"
+      ],
+      "grammarNote": "Professions after \"il/elle est\" omit the indefinite article (\"elle est médecin\")."
+    },
+    {
+      "id": "fr-sent-16",
+      "english": "I did not understand what he said.",
+      "target": "Je n'ai pas compris ce qu'il a dit.",
+      "tokens": [
+        "Je",
+        "n'ai",
+        "pas",
+        "compris",
+        "ce",
+        "qu'il",
+        "a",
+        "dit."
+      ],
+      "distractors": [
+        "suis",
+        "que",
+        "disait"
+      ],
+      "grammarNote": "\"Ce que\" means \"what\" (as an object) inside a statement; \"compris\" is the irregular past participle of \"comprendre\"."
+    },
+    {
+      "id": "fr-sent-17",
+      "english": "If it rains tomorrow, we will stay at home.",
+      "target": "S'il pleut demain, nous resterons à la maison.",
+      "tokens": [
+        "S'il",
+        "pleut",
+        "demain,",
+        "nous",
+        "resterons",
+        "à",
+        "la",
+        "maison."
+      ],
+      "distractors": [
+        "pleuvra",
+        "restons",
+        "chez"
+      ],
+      "grammarNote": "First conditional: \"si + present\" in the condition clause, and \"future\" (\"resterons\") in the main clause."
+    },
+    {
+      "id": "fr-sent-18",
+      "english": "Turn left after the bakery.",
+      "target": "Tournez à gauche après la boulangerie.",
+      "tokens": [
+        "Tournez",
+        "à",
+        "gauche",
+        "après",
+        "la",
+        "boulangerie."
+      ],
+      "distractors": [
+        "droite",
+        "avant",
+        "au"
+      ],
+      "grammarNote": "The vous imperative (\"Tournez\") is used for polite directions."
+    },
+    {
+      "id": "fr-sent-19",
+      "english": "I like listening to French music while working.",
+      "target": "J'aime écouter de la musique française en travaillant.",
+      "tokens": [
+        "J'aime",
+        "écouter",
+        "de",
+        "la",
+        "musique",
+        "française",
+        "en",
+        "travaillant."
+      ],
+      "distractors": [
+        "à",
+        "français",
+        "travaille"
+      ],
+      "grammarNote": "\"En + -ant\" forms the gerund (\"while working\"); \"musique\" is feminine (\"française\")."
+    },
+    {
+      "id": "fr-sent-20",
+      "english": "Could you bring us the bill, please?",
+      "target": "Pourriez-vous nous apporter l'addition, s'il vous plaît ?",
+      "tokens": [
+        "Pourriez-vous",
+        "nous",
+        "apporter",
+        "l'addition,",
+        "s'il",
+        "vous",
+        "plaît",
+        "?"
+      ],
+      "distractors": [
+        "Pouvez",
+        "apporterez",
+        "la"
+      ],
+      "grammarNote": "Object pronouns like \"nous\" go before the infinitive (\"nous apporter\")."
+    }
+  ],
+  "cloze": [
+    {
+      "id": "fr-cloze-01",
+      "prompt": "J'___ très faim, on déjeune bientôt ?",
+      "answer": "ai",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "I am very hungry (lit. I have hunger)",
+      "explanation": "French uses \"avoir faim\" (to have hunger), not \"être\", for physical sensations like hunger and thirst."
+    },
+    {
+      "id": "fr-cloze-02",
+      "prompt": "Nous ___ arrivés à Paris ce matin.",
+      "answer": "sommes",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "We arrived in Paris this morning.",
+      "explanation": "\"Arriver\" is an intransitive verb of motion/change of state that uses \"être\" in the passé composé."
+    },
+    {
+      "id": "fr-cloze-03",
+      "prompt": "Quel âge ___-tu ?",
+      "answer": "as",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "How old are you? (lit. What age do you have?)",
+      "explanation": "Age in French is expressed with \"avoir\" (\"avoir X ans\"), never with \"être\"."
+    },
+    {
+      "id": "fr-cloze-04",
+      "prompt": "Elle ___ restée à la maison toute la journée.",
+      "answer": "est",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "She stayed at home all day.",
+      "explanation": "\"Rester\" (to stay) is one of the DR & MRS VANDERTRAMP verbs that take \"être\" in the passé composé."
+    },
+    {
+      "id": "fr-cloze-05",
+      "prompt": "Vous ___ raison, cette solution est meilleure.",
+      "answer": "avez",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "You are right",
+      "explanation": "French uses \"avoir raison\" (to be right) and \"avoir tort\" (to be wrong)."
+    },
+    {
+      "id": "fr-cloze-06",
+      "prompt": "Ils ___ parlé avec le directeur hier.",
+      "answer": "ont",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "They spoke with the director yesterday.",
+      "explanation": "Most French verbs, including \"parler\", form the passé composé with the auxiliary \"avoir\"."
+    },
+    {
+      "id": "fr-cloze-07",
+      "prompt": "Tu ___ froid ? Je peux fermer la fenêtre.",
+      "answer": "as",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "Are you cold?",
+      "explanation": "Personal feelings of temperature use \"avoir chaud / avoir froid\" (\"Il fait froid\" is used for the weather)."
+    },
+    {
+      "id": "fr-cloze-08",
+      "prompt": "Je ___ né en mille neuf cent quatre-vingt-dix.",
+      "answer": "suis",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "I was born in 1990.",
+      "explanation": "\"Naître\" (to be born) takes \"être\" in the passé composé: \"je suis né(e)\"."
+    },
+    {
+      "id": "fr-cloze-09",
+      "prompt": "Les enfants ___ peur du noir.",
+      "answer": "ont",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "The children are afraid of the dark.",
+      "explanation": "Use \"avoir peur (de)\" to express being afraid."
+    },
+    {
+      "id": "fr-cloze-10",
+      "prompt": "Vous ___ prêts pour l’examen ?",
+      "answer": "êtes",
+      "contrastTag": "être vs. avoir",
+      "englishHint": "Are you ready for the exam?",
+      "explanation": "\"Prêt(s)\" is an adjective describing a state, so it uses \"être\" (\"vous êtes prêts\")."
+    },
+    {
+      "id": "fr-cloze-11",
+      "prompt": "___ un excellent restaurant italien.",
+      "answer": "C'est",
+      "acceptedAnswers": [
+        "c'est",
+        "C'est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "It is an excellent Italian restaurant.",
+      "explanation": "Use \"c'est\" before a determined noun (with an article like \"un\", \"une\", \"le\", \"mon\")."
+    },
+    {
+      "id": "fr-cloze-12",
+      "prompt": "Mon frère travaille à l’hôpital ; ___ chirurgien.",
+      "answer": "il est",
+      "acceptedAnswers": [
+        "il est",
+        "Il est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "he is a surgeon.",
+      "explanation": "Use \"il est / elle est\" without an article directly before a profession or nationality."
+    },
+    {
+      "id": "fr-cloze-13",
+      "prompt": "Regarde cette voiture ! ___ très rapide.",
+      "answer": "Elle est",
+      "acceptedAnswers": [
+        "elle est",
+        "Elle est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "It (the car) is very fast.",
+      "explanation": "When referring back to a specific feminine noun (\"la voiture\") followed by an adjective alone, use \"elle est\"."
+    },
+    {
+      "id": "fr-cloze-14",
+      "prompt": "Tu veux aller au cinéma ? Oui, ___ une bonne idée !",
+      "answer": "c'est",
+      "acceptedAnswers": [
+        "c'est",
+        "C'est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "Yes, it is a good idea!",
+      "explanation": "Use \"c'est\" before a noun phrase (\"une bonne idée\") and when reacting to a general situation."
+    },
+    {
+      "id": "fr-cloze-15",
+      "prompt": "Quelle heure est-il ? ___ huit heures et demie.",
+      "answer": "Il est",
+      "acceptedAnswers": [
+        "il est",
+        "Il est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "It is eight thirty.",
+      "explanation": "Clock time in French always uses impersonal \"il est\" (\"Il est huit heures\")."
+    },
+    {
+      "id": "fr-cloze-16",
+      "prompt": "Apprendre une nouvelle langue, ___ difficile au début.",
+      "answer": "c'est",
+      "acceptedAnswers": [
+        "c'est",
+        "C'est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "it is difficult at the beginning.",
+      "explanation": "Use \"c'est + adjective\" when commenting on a general idea, infinitive, or whole clause (not a specific noun)."
+    },
+    {
+      "id": "fr-cloze-17",
+      "prompt": "___ important de boire beaucoup d’eau.",
+      "answer": "Il est",
+      "acceptedAnswers": [
+        "il est",
+        "Il est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "It is important to drink plenty of water.",
+      "explanation": "Impersonal constructions followed by \"de + infinitive\" or \"que + clause\" use \"il est\" (\"Il est important de...\")."
+    },
+    {
+      "id": "fr-cloze-18",
+      "prompt": "Voici Marc ; ___ mon collègue de bureau.",
+      "answer": "c'est",
+      "acceptedAnswers": [
+        "c'est",
+        "C'est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "he is my office colleague.",
+      "explanation": "Because \"mon collègue\" has a possessive determiner (\"mon\"), you must use \"c'est\" rather than \"il est\"."
+    },
+    {
+      "id": "fr-cloze-19",
+      "prompt": "J’aime beaucoup Sophie ; ___ vraiment gentille.",
+      "answer": "elle est",
+      "acceptedAnswers": [
+        "elle est",
+        "Elle est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "she is really kind.",
+      "explanation": "Use \"il est / elle est\" when describing a specific person with an adjective (\"gentille\")."
+    },
+    {
+      "id": "fr-cloze-20",
+      "prompt": "Nous partons samedi ; ___ demain !",
+      "answer": "c'est",
+      "acceptedAnswers": [
+        "c'est",
+        "C'est"
+      ],
+      "contrastTag": "c'est vs. il est",
+      "englishHint": "that is tomorrow!",
+      "explanation": "Use \"c'est\" before days, dates, and time adverbs like \"demain\" or \"lundi\"."
+    }
+  ]
+}

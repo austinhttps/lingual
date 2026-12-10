@@ -1,0 +1,2090 @@
+{
+  "code": "es",
+  "name": "Spanish",
+  "nativeName": "Español",
+  "accentChars": ["á", "é", "í", "ó", "ú", "ñ", "¿", "¡"],
+  "vocab": [
+    {
+      "id": "es-ess-01",
+      "category": "essentials",
+      "target": "hola",
+      "english": "hello",
+      "pos": "interjection",
+      "example": "¡Hola! ¿Cómo estás hoy?",
+      "exampleTranslation": "Hello! How are you today?"
+    },
+    {
+      "id": "es-ess-02",
+      "category": "essentials",
+      "target": "adiós",
+      "english": "goodbye",
+      "pos": "interjection",
+      "example": "Adiós, nos vemos mañana en la oficina.",
+      "exampleTranslation": "Goodbye, see you tomorrow at the office."
+    },
+    {
+      "id": "es-ess-03",
+      "category": "essentials",
+      "target": "por favor",
+      "english": "please",
+      "pos": "phrase",
+      "example": "Un café con leche, por favor.",
+      "exampleTranslation": "A coffee with milk, please."
+    },
+    {
+      "id": "es-ess-04",
+      "category": "essentials",
+      "target": "gracias",
+      "english": "thank you",
+      "pos": "interjection",
+      "example": "Muchas gracias por tu ayuda.",
+      "exampleTranslation": "Thank you very much for your help."
+    },
+    {
+      "id": "es-ess-05",
+      "category": "essentials",
+      "target": "de nada",
+      "english": "you're welcome",
+      "pos": "phrase",
+      "example": "—Gracias por la información. —De nada.",
+      "exampleTranslation": "\"Thanks for the information.\" \"You're welcome.\""
+    },
+    {
+      "id": "es-ess-06",
+      "category": "essentials",
+      "target": "perdón",
+      "english": "excuse me / sorry",
+      "pos": "interjection",
+      "example": "Perdón, ¿sabe dónde está el baño?",
+      "exampleTranslation": "Excuse me, do you know where the bathroom is?"
+    },
+    {
+      "id": "es-ess-07",
+      "category": "essentials",
+      "target": "lo siento",
+      "english": "I'm sorry",
+      "pos": "phrase",
+      "example": "Lo siento, llegué cinco minutos tarde.",
+      "exampleTranslation": "I'm sorry, I arrived five minutes late."
+    },
+    {
+      "id": "es-ess-08",
+      "category": "essentials",
+      "target": "sí",
+      "english": "yes",
+      "pos": "adverb",
+      "example": "Sí, entiendo perfectamente lo que dices.",
+      "exampleTranslation": "Yes, I understand perfectly what you're saying."
+    },
+    {
+      "id": "es-ess-09",
+      "category": "essentials",
+      "target": "no",
+      "english": "no / not",
+      "pos": "adverb",
+      "example": "No tengo tiempo esta tarde.",
+      "exampleTranslation": "I don't have time this afternoon."
+    },
+    {
+      "id": "es-ess-10",
+      "category": "essentials",
+      "target": "buenos días",
+      "english": "good morning",
+      "pos": "phrase",
+      "example": "Buenos días, ¿cómo amaneciste?",
+      "exampleTranslation": "Good morning, how did you wake up?"
+    },
+    {
+      "id": "es-ess-11",
+      "category": "essentials",
+      "target": "buenas tardes",
+      "english": "good afternoon",
+      "pos": "phrase",
+      "example": "Buenas tardes, bienvenidos a nuestra tienda.",
+      "exampleTranslation": "Good afternoon, welcome to our store."
+    },
+    {
+      "id": "es-ess-12",
+      "category": "essentials",
+      "target": "buenas noches",
+      "english": "good evening / good night",
+      "pos": "phrase",
+      "example": "Buenas noches, que descanses bien.",
+      "exampleTranslation": "Good night, rest well."
+    },
+    {
+      "id": "es-ess-13",
+      "category": "essentials",
+      "target": "¿cómo te llamas?",
+      "english": "what is your name?",
+      "pos": "phrase",
+      "example": "Hola, me llamo Sofía. ¿Cómo te llamas?",
+      "exampleTranslation": "Hi, my name is Sofía. What is your name?"
+    },
+    {
+      "id": "es-ess-14",
+      "category": "essentials",
+      "target": "mucho gusto",
+      "english": "nice to meet you",
+      "pos": "phrase",
+      "example": "Mucho gusto en conocerte por fin.",
+      "exampleTranslation": "Nice to meet you at last."
+    },
+    {
+      "id": "es-ess-15",
+      "category": "essentials",
+      "target": "¿qué?",
+      "english": "what?",
+      "pos": "pronoun",
+      "example": "¿Qué quieres hacer este fin de semana?",
+      "exampleTranslation": "What do you want to do this weekend?"
+    },
+    {
+      "id": "es-ess-16",
+      "category": "essentials",
+      "target": "¿quién?",
+      "english": "who?",
+      "pos": "pronoun",
+      "example": "¿Quién llamó por teléfono hace un rato?",
+      "exampleTranslation": "Who called on the phone a little while ago?"
+    },
+    {
+      "id": "es-ess-17",
+      "category": "essentials",
+      "target": "¿dónde?",
+      "english": "where?",
+      "pos": "adverb",
+      "example": "¿Dónde dejaste las llaves del coche?",
+      "exampleTranslation": "Where did you leave the car keys?"
+    },
+    {
+      "id": "es-ess-18",
+      "category": "essentials",
+      "target": "¿cuándo?",
+      "english": "when?",
+      "pos": "adverb",
+      "example": "¿Cuándo empieza la película?",
+      "exampleTranslation": "When does the movie start?"
+    },
+    {
+      "id": "es-ess-19",
+      "category": "essentials",
+      "target": "¿por qué?",
+      "english": "why?",
+      "pos": "phrase",
+      "example": "¿Por qué estás tan contento hoy?",
+      "exampleTranslation": "Why are you so happy today?"
+    },
+    {
+      "id": "es-ess-20",
+      "category": "essentials",
+      "target": "¿cuánto?",
+      "english": "how much?",
+      "pos": "adverb",
+      "example": "¿Cuánto cuesta este boleto de ida y vuelta?",
+      "exampleTranslation": "How much does this round-trip ticket cost?"
+    },
+    {
+      "id": "es-ess-21",
+      "category": "essentials",
+      "target": "hoy",
+      "english": "today",
+      "pos": "adverb",
+      "example": "Hoy hace mucho calor en la ciudad.",
+      "exampleTranslation": "Today it is very hot in the city."
+    },
+    {
+      "id": "es-ess-22",
+      "category": "essentials",
+      "target": "mañana",
+      "english": "tomorrow / morning",
+      "pos": "adverb",
+      "example": "Mañana salimos temprano para la playa.",
+      "exampleTranslation": "Tomorrow we leave early for the beach."
+    },
+    {
+      "id": "es-ess-23",
+      "category": "essentials",
+      "target": "ayer",
+      "english": "yesterday",
+      "pos": "adverb",
+      "example": "Ayer cenamos en un restaurante nuevo.",
+      "exampleTranslation": "Yesterday we had dinner at a new restaurant."
+    },
+    {
+      "id": "es-ess-24",
+      "category": "essentials",
+      "target": "ahora",
+      "english": "now",
+      "pos": "adverb",
+      "example": "Ahora mismo estoy estudiando español.",
+      "exampleTranslation": "Right now I am studying Spanish."
+    },
+    {
+      "id": "es-ess-25",
+      "category": "essentials",
+      "target": "siempre",
+      "english": "always",
+      "pos": "adverb",
+      "example": "Ella siempre toma té por la mañana.",
+      "exampleTranslation": "She always drinks tea in the morning."
+    },
+    {
+      "id": "es-ess-26",
+      "category": "essentials",
+      "target": "nunca",
+      "english": "never",
+      "pos": "adverb",
+      "example": "Nunca he visitado Buenos Aires.",
+      "exampleTranslation": "I have never visited Buenos Aires."
+    },
+    {
+      "id": "es-ess-27",
+      "category": "essentials",
+      "target": "aquí",
+      "english": "here",
+      "pos": "adverb",
+      "example": "Por favor, firme aquí abajo.",
+      "exampleTranslation": "Please, sign right down here."
+    },
+    {
+      "id": "es-ess-28",
+      "category": "essentials",
+      "target": "allí",
+      "english": "there",
+      "pos": "adverb",
+      "example": "El museo está justo allí, frente al parque.",
+      "exampleTranslation": "The museum is right there, across from the park."
+    },
+    {
+      "id": "es-ess-29",
+      "category": "essentials",
+      "target": "no entiendo",
+      "english": "I don't understand",
+      "pos": "phrase",
+      "example": "Disculpa, no entiendo esa palabra.",
+      "exampleTranslation": "Excuse me, I don't understand that word."
+    },
+    {
+      "id": "es-ess-30",
+      "category": "essentials",
+      "target": "hasta luego",
+      "english": "see you later",
+      "pos": "phrase",
+      "example": "Me voy a clase, ¡hasta luego!",
+      "exampleTranslation": "I'm heading to class, see you later!"
+    },
+    {
+      "id": "es-vrb-01",
+      "category": "verbs",
+      "target": "ser",
+      "english": "to be (essence / identity)",
+      "pos": "verb",
+      "example": "Mi hermana es arquitecta en Madrid.",
+      "exampleTranslation": "My sister is an architect in Madrid."
+    },
+    {
+      "id": "es-vrb-02",
+      "category": "verbs",
+      "target": "estar",
+      "english": "to be (state / location)",
+      "pos": "verb",
+      "example": "Estamos muy contentos con el resultado.",
+      "exampleTranslation": "We are very happy with the result."
+    },
+    {
+      "id": "es-vrb-03",
+      "category": "verbs",
+      "target": "tener",
+      "english": "to have",
+      "pos": "verb",
+      "example": "Tengo una reunión importante a las diez.",
+      "exampleTranslation": "I have an important meeting at ten."
+    },
+    {
+      "id": "es-vrb-04",
+      "category": "verbs",
+      "target": "hacer",
+      "english": "to do / to make",
+      "pos": "verb",
+      "example": "Los domingos hacemos paella en casa.",
+      "exampleTranslation": "On Sundays we make paella at home."
+    },
+    {
+      "id": "es-vrb-05",
+      "category": "verbs",
+      "target": "ir",
+      "english": "to go",
+      "pos": "verb",
+      "example": "Voy al supermercado después del trabajo.",
+      "exampleTranslation": "I am going to the supermarket after work."
+    },
+    {
+      "id": "es-vrb-06",
+      "category": "verbs",
+      "target": "poder",
+      "english": "to be able to / can",
+      "pos": "verb",
+      "example": "¿Puedes hablar un poco más despacio?",
+      "exampleTranslation": "Can you speak a little more slowly?"
+    },
+    {
+      "id": "es-vrb-07",
+      "category": "verbs",
+      "target": "querer",
+      "english": "to want / to love",
+      "pos": "verb",
+      "example": "Quiero aprender a tocar la guitarra.",
+      "exampleTranslation": "I want to learn to play the guitar."
+    },
+    {
+      "id": "es-vrb-08",
+      "category": "verbs",
+      "target": "decir",
+      "english": "to say / to tell",
+      "pos": "verb",
+      "example": "Siempre dice la verdad a sus amigos.",
+      "exampleTranslation": "He always tells the truth to his friends."
+    },
+    {
+      "id": "es-vrb-09",
+      "category": "verbs",
+      "target": "hablar",
+      "english": "to speak / to talk",
+      "pos": "verb",
+      "example": "Hablamos español e inglés en casa.",
+      "exampleTranslation": "We speak Spanish and English at home."
+    },
+    {
+      "id": "es-vrb-10",
+      "category": "verbs",
+      "target": "comer",
+      "english": "to eat",
+      "pos": "verb",
+      "example": "Comemos juntos todos los viernes.",
+      "exampleTranslation": "We eat together every Friday."
+    },
+    {
+      "id": "es-vrb-11",
+      "category": "verbs",
+      "target": "beber",
+      "english": "to drink",
+      "pos": "verb",
+      "example": "Es importante beber suficiente agua cada día.",
+      "exampleTranslation": "It is important to drink enough water every day."
+    },
+    {
+      "id": "es-vrb-12",
+      "category": "verbs",
+      "target": "vivir",
+      "english": "to live",
+      "pos": "verb",
+      "example": "Mis abuelos viven cerca del mar.",
+      "exampleTranslation": "My grandparents live near the sea."
+    },
+    {
+      "id": "es-vrb-13",
+      "category": "verbs",
+      "target": "trabajar",
+      "english": "to work",
+      "pos": "verb",
+      "example": "Trabajo desde casa los martes y jueves.",
+      "exampleTranslation": "I work from home on Tuesdays and Thursdays."
+    },
+    {
+      "id": "es-vrb-14",
+      "category": "verbs",
+      "target": "estudiar",
+      "english": "to study",
+      "pos": "verb",
+      "example": "Estudio medicina en la universidad.",
+      "exampleTranslation": "I study medicine at the university."
+    },
+    {
+      "id": "es-vrb-15",
+      "category": "verbs",
+      "target": "escribir",
+      "english": "to write",
+      "pos": "verb",
+      "example": "Escribo un correo electrónico a mi jefe.",
+      "exampleTranslation": "I am writing an email to my boss."
+    },
+    {
+      "id": "es-vrb-16",
+      "category": "verbs",
+      "target": "leer",
+      "english": "to read",
+      "pos": "verb",
+      "example": "Me gusta leer novelas antes de dormir.",
+      "exampleTranslation": "I like to read novels before sleeping."
+    },
+    {
+      "id": "es-vrb-17",
+      "category": "verbs",
+      "target": "abrir",
+      "english": "to open",
+      "pos": "verb",
+      "example": "La librería abre a las nueve de la mañana.",
+      "exampleTranslation": "The bookstore opens at nine in the morning."
+    },
+    {
+      "id": "es-vrb-18",
+      "category": "verbs",
+      "target": "cerrar",
+      "english": "to close",
+      "pos": "verb",
+      "example": "Por favor, cierra la ventana que hace frío.",
+      "exampleTranslation": "Please close the window because it's cold."
+    },
+    {
+      "id": "es-vrb-19",
+      "category": "verbs",
+      "target": "saber",
+      "english": "to know (facts / how to)",
+      "pos": "verb",
+      "example": "¿Sabes cocinar comida mexicana?",
+      "exampleTranslation": "Do you know how to cook Mexican food?"
+    },
+    {
+      "id": "es-vrb-20",
+      "category": "verbs",
+      "target": "conocer",
+      "english": "to know (people / places) / to meet",
+      "pos": "verb",
+      "example": "Todavía no conozco el norte de España.",
+      "exampleTranslation": "I don't know northern Spain yet."
+    },
+    {
+      "id": "es-vrb-21",
+      "category": "verbs",
+      "target": "ver",
+      "english": "to see / to watch",
+      "pos": "verb",
+      "example": "Vemos las noticias mientras desayunamos.",
+      "exampleTranslation": "We watch the news while we eat breakfast."
+    },
+    {
+      "id": "es-vrb-22",
+      "category": "verbs",
+      "target": "dar",
+      "english": "to give",
+      "pos": "verb",
+      "example": "Le di el libro a Carlos ayer.",
+      "exampleTranslation": "I gave the book to Carlos yesterday."
+    },
+    {
+      "id": "es-vrb-23",
+      "category": "verbs",
+      "target": "venir",
+      "english": "to come",
+      "pos": "verb",
+      "example": "¿Vienes a la fiesta el sábado?",
+      "exampleTranslation": "Are you coming to the party on Saturday?"
+    },
+    {
+      "id": "es-vrb-24",
+      "category": "verbs",
+      "target": "salir",
+      "english": "to leave / to go out",
+      "pos": "verb",
+      "example": "El tren sale puntual a las ocho.",
+      "exampleTranslation": "The train leaves on time at eight."
+    },
+    {
+      "id": "es-vrb-25",
+      "category": "verbs",
+      "target": "llegar",
+      "english": "to arrive",
+      "pos": "verb",
+      "example": "Llegamos al aeropuerto con dos horas de ventaja.",
+      "exampleTranslation": "We arrived at the airport with two hours to spare."
+    },
+    {
+      "id": "es-vrb-26",
+      "category": "verbs",
+      "target": "necesitar",
+      "english": "to need",
+      "pos": "verb",
+      "example": "Necesito comprar un cargador nuevo.",
+      "exampleTranslation": "I need to buy a new charger."
+    },
+    {
+      "id": "es-vrb-27",
+      "category": "verbs",
+      "target": "buscar",
+      "english": "to look for",
+      "pos": "verb",
+      "example": "Estoy buscando una farmacia abierta.",
+      "exampleTranslation": "I am looking for an open pharmacy."
+    },
+    {
+      "id": "es-vrb-28",
+      "category": "verbs",
+      "target": "encontrar",
+      "english": "to find",
+      "pos": "verb",
+      "example": "No encuentro mis gafas por ningún lado.",
+      "exampleTranslation": "I can't find my glasses anywhere."
+    },
+    {
+      "id": "es-vrb-29",
+      "category": "verbs",
+      "target": "pensar",
+      "english": "to think",
+      "pos": "verb",
+      "example": "Pienso que es una excelente idea.",
+      "exampleTranslation": "I think that it is an excellent idea."
+    },
+    {
+      "id": "es-vrb-30",
+      "category": "verbs",
+      "target": "gustar",
+      "english": "to please / to like",
+      "pos": "verb",
+      "example": "Me gusta mucho caminar por el centro histórico.",
+      "exampleTranslation": "I really like walking through the historic center."
+    },
+    {
+      "id": "es-fdt-01",
+      "category": "food_travel",
+      "target": "el agua",
+      "english": "water",
+      "pos": "noun",
+      "example": "¿Me trae un vaso de agua fría, por favor?",
+      "exampleTranslation": "Could you bring me a glass of cold water, please?"
+    },
+    {
+      "id": "es-fdt-02",
+      "category": "food_travel",
+      "target": "el café",
+      "english": "coffee / café",
+      "pos": "noun",
+      "example": "Tomo un café solo todas las mañanas.",
+      "exampleTranslation": "I drink a black coffee every morning."
+    },
+    {
+      "id": "es-fdt-03",
+      "category": "food_travel",
+      "target": "el pan",
+      "english": "bread",
+      "pos": "noun",
+      "example": "Compré pan recién horneado en la esquina.",
+      "exampleTranslation": "I bought freshly baked bread on the corner."
+    },
+    {
+      "id": "es-fdt-04",
+      "category": "food_travel",
+      "target": "la comida",
+      "english": "food / meal",
+      "pos": "noun",
+      "example": "La comida peruana es famosa en todo el mundo.",
+      "exampleTranslation": "Peruvian food is famous all over the world."
+    },
+    {
+      "id": "es-fdt-05",
+      "category": "food_travel",
+      "target": "el desayuno",
+      "english": "breakfast",
+      "pos": "noun",
+      "example": "El desayuno está incluido en el precio del hotel.",
+      "exampleTranslation": "Breakfast is included in the hotel price."
+    },
+    {
+      "id": "es-fdt-06",
+      "category": "food_travel",
+      "target": "el almuerzo",
+      "english": "lunch",
+      "pos": "noun",
+      "example": "Tenemos el almuerzo a la una y media.",
+      "exampleTranslation": "We have lunch at one-thirty."
+    },
+    {
+      "id": "es-fdt-07",
+      "category": "food_travel",
+      "target": "la cena",
+      "english": "dinner",
+      "pos": "noun",
+      "example": "La cena está lista en la mesa.",
+      "exampleTranslation": "Dinner is ready on the table."
+    },
+    {
+      "id": "es-fdt-08",
+      "category": "food_travel",
+      "target": "el restaurante",
+      "english": "restaurant",
+      "pos": "noun",
+      "example": "Reservamos una mesa en el restaurante italiano.",
+      "exampleTranslation": "We reserved a table at the Italian restaurant."
+    },
+    {
+      "id": "es-fdt-09",
+      "category": "food_travel",
+      "target": "la cuenta",
+      "english": "the bill / check",
+      "pos": "noun",
+      "example": "Camarero, ¿nos puede traer la cuenta?",
+      "exampleTranslation": "Waiter, could you bring us the bill?"
+    },
+    {
+      "id": "es-fdt-10",
+      "category": "food_travel",
+      "target": "el menú",
+      "english": "menu",
+      "pos": "noun",
+      "example": "¿Tienen el menú del día disponible?",
+      "exampleTranslation": "Do you have the daily menu available?"
+    },
+    {
+      "id": "es-fdt-11",
+      "category": "food_travel",
+      "target": "la fruta",
+      "english": "fruit",
+      "pos": "noun",
+      "example": "En el mercado venden fruta muy fresca.",
+      "exampleTranslation": "At the market they sell very fresh fruit."
+    },
+    {
+      "id": "es-fdt-12",
+      "category": "food_travel",
+      "target": "la carne",
+      "english": "meat",
+      "pos": "noun",
+      "example": "Prefiero el pescado antes que la carne.",
+      "exampleTranslation": "I prefer fish rather than meat."
+    },
+    {
+      "id": "es-fdt-13",
+      "category": "food_travel",
+      "target": "el queso",
+      "english": "cheese",
+      "pos": "noun",
+      "example": "Este queso manchego tiene un sabor increíble.",
+      "exampleTranslation": "This Manchego cheese has an incredible flavor."
+    },
+    {
+      "id": "es-fdt-14",
+      "category": "food_travel",
+      "target": "la cerveza",
+      "english": "beer",
+      "pos": "noun",
+      "example": "Pedimos dos cervezas bien frías.",
+      "exampleTranslation": "We ordered two ice-cold beers."
+    },
+    {
+      "id": "es-fdt-15",
+      "category": "food_travel",
+      "target": "el vino",
+      "english": "wine",
+      "pos": "noun",
+      "example": "Una copa de vino tinto va muy bien con la pasta.",
+      "exampleTranslation": "A glass of red wine goes very well with pasta."
+    },
+    {
+      "id": "es-fdt-16",
+      "category": "food_travel",
+      "target": "el aeropuerto",
+      "english": "airport",
+      "pos": "noun",
+      "example": "El autobús va directo al aeropuerto.",
+      "exampleTranslation": "The bus goes directly to the airport."
+    },
+    {
+      "id": "es-fdt-17",
+      "category": "food_travel",
+      "target": "la estación",
+      "english": "station",
+      "pos": "noun",
+      "example": "La estación de tren queda a diez minutos a pie.",
+      "exampleTranslation": "The train station is ten minutes away on foot."
+    },
+    {
+      "id": "es-fdt-18",
+      "category": "food_travel",
+      "target": "el tren",
+      "english": "train",
+      "pos": "noun",
+      "example": "Viajar en tren por la costa es muy cómodo.",
+      "exampleTranslation": "Traveling by train along the coast is very comfortable."
+    },
+    {
+      "id": "es-fdt-19",
+      "category": "food_travel",
+      "target": "el autobús",
+      "english": "bus",
+      "pos": "noun",
+      "example": "El autobús número cuatro pasa cada diez minutos.",
+      "exampleTranslation": "Bus number four comes by every ten minutes."
+    },
+    {
+      "id": "es-fdt-20",
+      "category": "food_travel",
+      "target": "el billete",
+      "english": "ticket",
+      "pos": "noun",
+      "example": "Compré el billete de avión por internet.",
+      "exampleTranslation": "I bought the plane ticket online."
+    },
+    {
+      "id": "es-fdt-21",
+      "category": "food_travel",
+      "target": "el pasaporte",
+      "english": "passport",
+      "pos": "noun",
+      "example": "No olvides llevar tu pasaporte en la mochila.",
+      "exampleTranslation": "Don't forget to carry your passport in your backpack."
+    },
+    {
+      "id": "es-fdt-22",
+      "category": "food_travel",
+      "target": "la maleta",
+      "english": "suitcase",
+      "pos": "noun",
+      "example": "Mi maleta pesa casi veinte kilos.",
+      "exampleTranslation": "My suitcase weighs almost twenty kilos."
+    },
+    {
+      "id": "es-fdt-23",
+      "category": "food_travel",
+      "target": "el hotel",
+      "english": "hotel",
+      "pos": "noun",
+      "example": "El hotel tiene una vista hermosa del río.",
+      "exampleTranslation": "The hotel has a beautiful view of the river."
+    },
+    {
+      "id": "es-fdt-24",
+      "category": "food_travel",
+      "target": "la habitación",
+      "english": "room",
+      "pos": "noun",
+      "example": "Quisiera reservar una habitación doble para dos noches.",
+      "exampleTranslation": "I would like to book a double room for two nights."
+    },
+    {
+      "id": "es-fdt-25",
+      "category": "food_travel",
+      "target": "la calle",
+      "english": "street",
+      "pos": "noun",
+      "example": "Hay muchas cafeterías en esta calle.",
+      "exampleTranslation": "There are many coffee shops on this street."
+    },
+    {
+      "id": "es-fdt-26",
+      "category": "food_travel",
+      "target": "el mapa",
+      "english": "map",
+      "pos": "noun",
+      "example": "Miramos el mapa para encontrar el camino más corto.",
+      "exampleTranslation": "We looked at the map to find the shortest way."
+    },
+    {
+      "id": "es-fdt-27",
+      "category": "food_travel",
+      "target": "la playa",
+      "english": "beach",
+      "pos": "noun",
+      "example": "Pasamos toda la tarde en la playa.",
+      "exampleTranslation": "We spent the whole afternoon at the beach."
+    },
+    {
+      "id": "es-fdt-28",
+      "category": "food_travel",
+      "target": "el vuelo",
+      "english": "flight",
+      "pos": "noun",
+      "example": "Nuestro vuelo sale desde la terminal dos.",
+      "exampleTranslation": "Our flight departs from terminal two."
+    },
+    {
+      "id": "es-fdt-29",
+      "category": "food_travel",
+      "target": "la propina",
+      "english": "tip (gratuity)",
+      "pos": "noun",
+      "example": "Dejamos una propina por el excelente servicio.",
+      "exampleTranslation": "We left a tip for the excellent service."
+    },
+    {
+      "id": "es-fdt-30",
+      "category": "food_travel",
+      "target": "la reserva",
+      "english": "reservation",
+      "pos": "noun",
+      "example": "Tengo una reserva a nombre de Martínez.",
+      "exampleTranslation": "I have a reservation under the name Martínez."
+    },
+    {
+      "id": "es-con-01",
+      "category": "connectors",
+      "target": "y",
+      "english": "and",
+      "pos": "conjunction",
+      "example": "Compré manzanas y naranjas en el mercado.",
+      "exampleTranslation": "I bought apples and oranges at the market."
+    },
+    {
+      "id": "es-con-02",
+      "category": "connectors",
+      "target": "o",
+      "english": "or",
+      "pos": "conjunction",
+      "example": "¿Prefieres té o café después de cenar?",
+      "exampleTranslation": "Do you prefer tea or coffee after dinner?"
+    },
+    {
+      "id": "es-con-03",
+      "category": "connectors",
+      "target": "pero",
+      "english": "but",
+      "pos": "conjunction",
+      "example": "Quiero salir a correr, pero está lloviendo.",
+      "exampleTranslation": "I want to go out for a run, but it is raining."
+    },
+    {
+      "id": "es-con-04",
+      "category": "connectors",
+      "target": "sino",
+      "english": "but rather",
+      "pos": "conjunction",
+      "example": "No es azul, sino verde oscuro.",
+      "exampleTranslation": "It is not blue, but rather dark green."
+    },
+    {
+      "id": "es-con-05",
+      "category": "connectors",
+      "target": "porque",
+      "english": "because",
+      "pos": "conjunction",
+      "example": "Aprendo español porque me encanta viajar.",
+      "exampleTranslation": "I am learning Spanish because I love to travel."
+    },
+    {
+      "id": "es-con-06",
+      "category": "connectors",
+      "target": "aunque",
+      "english": "although / even though",
+      "pos": "conjunction",
+      "example": "Salimos a caminar aunque hacía frío.",
+      "exampleTranslation": "We went out for a walk even though it was cold."
+    },
+    {
+      "id": "es-con-07",
+      "category": "connectors",
+      "target": "sin embargo",
+      "english": "however",
+      "pos": "adverb",
+      "example": "El viaje fue largo; sin embargo, valió la pena.",
+      "exampleTranslation": "The trip was long; however, it was worth it."
+    },
+    {
+      "id": "es-con-08",
+      "category": "connectors",
+      "target": "además",
+      "english": "moreover / besides",
+      "pos": "adverb",
+      "example": "El hotel es barato y, además, está muy limpio.",
+      "exampleTranslation": "The hotel is cheap and, besides, it is very clean."
+    },
+    {
+      "id": "es-con-09",
+      "category": "connectors",
+      "target": "entonces",
+      "english": "then / so",
+      "pos": "adverb",
+      "example": "No había pan, entonces compré galletas.",
+      "exampleTranslation": "There was no bread, so I bought cookies."
+    },
+    {
+      "id": "es-con-10",
+      "category": "connectors",
+      "target": "por eso",
+      "english": "therefore / that's why",
+      "pos": "phrase",
+      "example": "Estudió mucho y por eso aprobó el examen.",
+      "exampleTranslation": "He studied a lot and that's why he passed the exam."
+    },
+    {
+      "id": "es-con-11",
+      "category": "connectors",
+      "target": "mientras",
+      "english": "while",
+      "pos": "conjunction",
+      "example": "Escucho música mientras cocino la cena.",
+      "exampleTranslation": "I listen to music while I cook dinner."
+    },
+    {
+      "id": "es-con-12",
+      "category": "connectors",
+      "target": "cuando",
+      "english": "when",
+      "pos": "conjunction",
+      "example": "Llámame cuando llegues a tu casa.",
+      "exampleTranslation": "Call me when you get home."
+    },
+    {
+      "id": "es-con-13",
+      "category": "connectors",
+      "target": "si",
+      "english": "if",
+      "pos": "conjunction",
+      "example": "Si tienes tiempo, podemos ir al cine.",
+      "exampleTranslation": "If you have time, we can go to the movies."
+    },
+    {
+      "id": "es-con-14",
+      "category": "connectors",
+      "target": "antes de",
+      "english": "before",
+      "pos": "preposition",
+      "example": "Lávate las manos antes de comer.",
+      "exampleTranslation": "Wash your hands before eating."
+    },
+    {
+      "id": "es-con-15",
+      "category": "connectors",
+      "target": "después de",
+      "english": "after",
+      "pos": "preposition",
+      "example": "Tomamos un helado después de la clase.",
+      "exampleTranslation": "We had an ice cream after class."
+    },
+    {
+      "id": "es-con-16",
+      "category": "connectors",
+      "target": "también",
+      "english": "also / too",
+      "pos": "adverb",
+      "example": "Yo también quiero ir al concierto.",
+      "exampleTranslation": "I also want to go to the concert."
+    },
+    {
+      "id": "es-con-17",
+      "category": "connectors",
+      "target": "tampoco",
+      "english": "neither / not either",
+      "pos": "adverb",
+      "example": "No me gusta el frío y a ella tampoco.",
+      "exampleTranslation": "I don't like the cold and she doesn't either."
+    },
+    {
+      "id": "es-con-18",
+      "category": "connectors",
+      "target": "así que",
+      "english": "so / therefore",
+      "pos": "conjunction",
+      "example": "Ya es tarde, así que debemos irnos.",
+      "exampleTranslation": "It's already late, so we must leave."
+    },
+    {
+      "id": "es-con-19",
+      "category": "connectors",
+      "target": "por ejemplo",
+      "english": "for example",
+      "pos": "phrase",
+      "example": "Me gustan los deportes, por ejemplo, el tenis.",
+      "exampleTranslation": "I like sports, for example, tennis."
+    },
+    {
+      "id": "es-con-20",
+      "category": "connectors",
+      "target": "es decir",
+      "english": "that is to say",
+      "pos": "phrase",
+      "example": "El curso dura un trimestre, es decir, tres meses.",
+      "exampleTranslation": "The course lasts one term, that is to say, three months."
+    },
+    {
+      "id": "es-con-21",
+      "category": "connectors",
+      "target": "primero",
+      "english": "first",
+      "pos": "adverb",
+      "example": "Primero leemos el texto y luego respondemos.",
+      "exampleTranslation": "First we read the text and then we answer."
+    },
+    {
+      "id": "es-con-22",
+      "category": "connectors",
+      "target": "luego",
+      "english": "then / later",
+      "pos": "adverb",
+      "example": "Vamos al banco y luego pasamos por tu casa.",
+      "exampleTranslation": "We're going to the bank and then stopping by your house."
+    },
+    {
+      "id": "es-con-23",
+      "category": "connectors",
+      "target": "finalmente",
+      "english": "finally",
+      "pos": "adverb",
+      "example": "Finalmente encontramos un apartamento céntrico.",
+      "exampleTranslation": "Finally we found a central apartment."
+    },
+    {
+      "id": "es-con-24",
+      "category": "connectors",
+      "target": "con",
+      "english": "with",
+      "pos": "preposition",
+      "example": "Voy al parque con mi perro cada tarde.",
+      "exampleTranslation": "I go to the park with my dog every afternoon."
+    },
+    {
+      "id": "es-con-25",
+      "category": "connectors",
+      "target": "sin",
+      "english": "without",
+      "pos": "preposition",
+      "example": "Prefiero el té sin azúcar.",
+      "exampleTranslation": "I prefer tea without sugar."
+    },
+    {
+      "id": "es-con-26",
+      "category": "connectors",
+      "target": "para",
+      "english": "for / in order to",
+      "pos": "preposition",
+      "example": "Practico todos los días para hablar mejor.",
+      "exampleTranslation": "I practice every day in order to speak better."
+    },
+    {
+      "id": "es-con-27",
+      "category": "connectors",
+      "target": "por",
+      "english": "by / through / because of",
+      "pos": "preposition",
+      "example": "Caminamos por el centro durante una hora.",
+      "exampleTranslation": "We walked through downtown for an hour."
+    },
+    {
+      "id": "es-con-28",
+      "category": "connectors",
+      "target": "desde",
+      "english": "from / since",
+      "pos": "preposition",
+      "example": "Vivo en esta ciudad desde el año pasado.",
+      "exampleTranslation": "I have lived in this city since last year."
+    },
+    {
+      "id": "es-con-29",
+      "category": "connectors",
+      "target": "hasta",
+      "english": "until / up to",
+      "pos": "preposition",
+      "example": "La tienda está abierta hasta las nueve.",
+      "exampleTranslation": "The store is open until nine."
+    },
+    {
+      "id": "es-con-30",
+      "category": "connectors",
+      "target": "en cambio",
+      "english": "on the other hand",
+      "pos": "phrase",
+      "example": "A mí me gusta el invierno; en cambio, él prefiere el verano.",
+      "exampleTranslation": "I like winter; on the other hand, he prefers summer."
+    }
+  ],
+  "verbs": [
+    {
+      "id": "es-verb-hablar",
+      "infinitive": "hablar",
+      "english": "to speak / to talk",
+      "group": "regular",
+      "pattern": "-ar regular",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "hablo" },
+          { "pronoun": "tú", "form": "hablas" },
+          { "pronoun": "él/ella/Ud.", "form": "habla" },
+          { "pronoun": "nosotros", "form": "hablamos" },
+          { "pronoun": "vosotros", "form": "habláis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "hablan" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "hablé" },
+          { "pronoun": "tú", "form": "hablaste" },
+          { "pronoun": "él/ella/Ud.", "form": "habló" },
+          { "pronoun": "nosotros", "form": "hablamos" },
+          { "pronoun": "vosotros", "form": "hablasteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "hablaron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "hablaba" },
+          { "pronoun": "tú", "form": "hablabas" },
+          { "pronoun": "él/ella/Ud.", "form": "hablaba" },
+          { "pronoun": "nosotros", "form": "hablábamos" },
+          { "pronoun": "vosotros", "form": "hablabais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "hablaban" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "hablaré" },
+          { "pronoun": "tú", "form": "hablarás" },
+          { "pronoun": "él/ella/Ud.", "form": "hablará" },
+          { "pronoun": "nosotros", "form": "hablaremos" },
+          { "pronoun": "vosotros", "form": "hablaréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "hablarán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-comer",
+      "infinitive": "comer",
+      "english": "to eat",
+      "group": "regular",
+      "pattern": "-er regular",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "como" },
+          { "pronoun": "tú", "form": "comes" },
+          { "pronoun": "él/ella/Ud.", "form": "come" },
+          { "pronoun": "nosotros", "form": "comemos" },
+          { "pronoun": "vosotros", "form": "coméis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "comen" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "comí" },
+          { "pronoun": "tú", "form": "comiste" },
+          { "pronoun": "él/ella/Ud.", "form": "comió" },
+          { "pronoun": "nosotros", "form": "comimos" },
+          { "pronoun": "vosotros", "form": "comisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "comieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "comía" },
+          { "pronoun": "tú", "form": "comías" },
+          { "pronoun": "él/ella/Ud.", "form": "comía" },
+          { "pronoun": "nosotros", "form": "comíamos" },
+          { "pronoun": "vosotros", "form": "comíais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "comían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "comeré" },
+          { "pronoun": "tú", "form": "comerás" },
+          { "pronoun": "él/ella/Ud.", "form": "comerá" },
+          { "pronoun": "nosotros", "form": "comeremos" },
+          { "pronoun": "vosotros", "form": "comeréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "comerán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-vivir",
+      "infinitive": "vivir",
+      "english": "to live",
+      "group": "regular",
+      "pattern": "-ir regular",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "vivo" },
+          { "pronoun": "tú", "form": "vives" },
+          { "pronoun": "él/ella/Ud.", "form": "vive" },
+          { "pronoun": "nosotros", "form": "vivimos" },
+          { "pronoun": "vosotros", "form": "vivís", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "viven" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "viví" },
+          { "pronoun": "tú", "form": "viviste" },
+          { "pronoun": "él/ella/Ud.", "form": "vivió" },
+          { "pronoun": "nosotros", "form": "vivimos" },
+          { "pronoun": "vosotros", "form": "vivisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "vivieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "vivía" },
+          { "pronoun": "tú", "form": "vivías" },
+          { "pronoun": "él/ella/Ud.", "form": "vivía" },
+          { "pronoun": "nosotros", "form": "vivíamos" },
+          { "pronoun": "vosotros", "form": "vivíais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "vivían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "viviré" },
+          { "pronoun": "tú", "form": "vivirás" },
+          { "pronoun": "él/ella/Ud.", "form": "vivirá" },
+          { "pronoun": "nosotros", "form": "viviremos" },
+          { "pronoun": "vosotros", "form": "viviréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "vivirán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-estudiar",
+      "infinitive": "estudiar",
+      "english": "to study",
+      "group": "regular",
+      "pattern": "-ar regular",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "estudio" },
+          { "pronoun": "tú", "form": "estudias" },
+          { "pronoun": "él/ella/Ud.", "form": "estudia" },
+          { "pronoun": "nosotros", "form": "estudiamos" },
+          { "pronoun": "vosotros", "form": "estudiáis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "estudian" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "estudié" },
+          { "pronoun": "tú", "form": "estudiaste" },
+          { "pronoun": "él/ella/Ud.", "form": "estudió" },
+          { "pronoun": "nosotros", "form": "estudiamos" },
+          { "pronoun": "vosotros", "form": "estudiasteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "estudiaron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "estudiaba" },
+          { "pronoun": "tú", "form": "estudiabas" },
+          { "pronoun": "él/ella/Ud.", "form": "estudiaba" },
+          { "pronoun": "nosotros", "form": "estudiábamos" },
+          { "pronoun": "vosotros", "form": "estudiabais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "estudiaban" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "estudiaré" },
+          { "pronoun": "tú", "form": "estudiarás" },
+          { "pronoun": "él/ella/Ud.", "form": "estudiará" },
+          { "pronoun": "nosotros", "form": "estudiaremos" },
+          { "pronoun": "vosotros", "form": "estudiaréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "estudiarán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-beber",
+      "infinitive": "beber",
+      "english": "to drink",
+      "group": "regular",
+      "pattern": "-er regular",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "bebo" },
+          { "pronoun": "tú", "form": "bebes" },
+          { "pronoun": "él/ella/Ud.", "form": "bebe" },
+          { "pronoun": "nosotros", "form": "bebemos" },
+          { "pronoun": "vosotros", "form": "bebéis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "beben" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "bebí" },
+          { "pronoun": "tú", "form": "bebiste" },
+          { "pronoun": "él/ella/Ud.", "form": "bebió" },
+          { "pronoun": "nosotros", "form": "bebimos" },
+          { "pronoun": "vosotros", "form": "bebisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "bebieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "bebía" },
+          { "pronoun": "tú", "form": "bebías" },
+          { "pronoun": "él/ella/Ud.", "form": "bebía" },
+          { "pronoun": "nosotros", "form": "bebíamos" },
+          { "pronoun": "vosotros", "form": "bebíais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "bebían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "beberé" },
+          { "pronoun": "tú", "form": "beberás" },
+          { "pronoun": "él/ella/Ud.", "form": "beberá" },
+          { "pronoun": "nosotros", "form": "beberemos" },
+          { "pronoun": "vosotros", "form": "beberéis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "beberán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-abrir",
+      "infinitive": "abrir",
+      "english": "to open",
+      "group": "regular",
+      "pattern": "-ir regular",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "abro" },
+          { "pronoun": "tú", "form": "abres" },
+          { "pronoun": "él/ella/Ud.", "form": "abre" },
+          { "pronoun": "nosotros", "form": "abrimos" },
+          { "pronoun": "vosotros", "form": "abrís", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "abren" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "abrí" },
+          { "pronoun": "tú", "form": "abriste" },
+          { "pronoun": "él/ella/Ud.", "form": "abrió" },
+          { "pronoun": "nosotros", "form": "abrimos" },
+          { "pronoun": "vosotros", "form": "abristeis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "abrieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "abría" },
+          { "pronoun": "tú", "form": "abrías" },
+          { "pronoun": "él/ella/Ud.", "form": "abría" },
+          { "pronoun": "nosotros", "form": "abríamos" },
+          { "pronoun": "vosotros", "form": "abríais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "abrían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "abriré" },
+          { "pronoun": "tú", "form": "abrirás" },
+          { "pronoun": "él/ella/Ud.", "form": "abrirá" },
+          { "pronoun": "nosotros", "form": "abriremos" },
+          { "pronoun": "vosotros", "form": "abriréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "abrirán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-trabajar",
+      "infinitive": "trabajar",
+      "english": "to work",
+      "group": "regular",
+      "pattern": "-ar regular",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "trabajo" },
+          { "pronoun": "tú", "form": "trabajas" },
+          { "pronoun": "él/ella/Ud.", "form": "trabaja" },
+          { "pronoun": "nosotros", "form": "trabajamos" },
+          { "pronoun": "vosotros", "form": "trabajáis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "trabajan" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "trabajé" },
+          { "pronoun": "tú", "form": "trabajaste" },
+          { "pronoun": "él/ella/Ud.", "form": "trabajó" },
+          { "pronoun": "nosotros", "form": "trabajamos" },
+          { "pronoun": "vosotros", "form": "trabajasteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "trabajaron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "trabajaba" },
+          { "pronoun": "tú", "form": "trabajabas" },
+          { "pronoun": "él/ella/Ud.", "form": "trabajaba" },
+          { "pronoun": "nosotros", "form": "trabajábamos" },
+          { "pronoun": "vosotros", "form": "trabajabais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "trabajaban" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "trabajaré" },
+          { "pronoun": "tú", "form": "trabajarás" },
+          { "pronoun": "él/ella/Ud.", "form": "trabajará" },
+          { "pronoun": "nosotros", "form": "trabajaremos" },
+          { "pronoun": "vosotros", "form": "trabajaréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "trabajarán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-escribir",
+      "infinitive": "escribir",
+      "english": "to write",
+      "group": "regular",
+      "pattern": "-ir regular",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "escribo" },
+          { "pronoun": "tú", "form": "escribes" },
+          { "pronoun": "él/ella/Ud.", "form": "escribe" },
+          { "pronoun": "nosotros", "form": "escribimos" },
+          { "pronoun": "vosotros", "form": "escribís", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "escriben" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "escribí" },
+          { "pronoun": "tú", "form": "escribiste" },
+          { "pronoun": "él/ella/Ud.", "form": "escribió" },
+          { "pronoun": "nosotros", "form": "escribimos" },
+          { "pronoun": "vosotros", "form": "escribisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "escribieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "escribía" },
+          { "pronoun": "tú", "form": "escribías" },
+          { "pronoun": "él/ella/Ud.", "form": "escribía" },
+          { "pronoun": "nosotros", "form": "escribíamos" },
+          { "pronoun": "vosotros", "form": "escribíais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "escribían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "escribiré" },
+          { "pronoun": "tú", "form": "escribirás" },
+          { "pronoun": "él/ella/Ud.", "form": "escribirá" },
+          { "pronoun": "nosotros", "form": "escribiremos" },
+          { "pronoun": "vosotros", "form": "escribiréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "escribirán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-ser",
+      "infinitive": "ser",
+      "english": "to be (essence / identity)",
+      "group": "irregular",
+      "pattern": "irregular (suppletive)",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "soy" },
+          { "pronoun": "tú", "form": "eres" },
+          { "pronoun": "él/ella/Ud.", "form": "es" },
+          { "pronoun": "nosotros", "form": "somos" },
+          { "pronoun": "vosotros", "form": "sois", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "son" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "fui" },
+          { "pronoun": "tú", "form": "fuiste" },
+          { "pronoun": "él/ella/Ud.", "form": "fue" },
+          { "pronoun": "nosotros", "form": "fuimos" },
+          { "pronoun": "vosotros", "form": "fuisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "fueron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "era" },
+          { "pronoun": "tú", "form": "eras" },
+          { "pronoun": "él/ella/Ud.", "form": "era" },
+          { "pronoun": "nosotros", "form": "éramos" },
+          { "pronoun": "vosotros", "form": "erais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "eran" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "seré" },
+          { "pronoun": "tú", "form": "serás" },
+          { "pronoun": "él/ella/Ud.", "form": "será" },
+          { "pronoun": "nosotros", "form": "seremos" },
+          { "pronoun": "vosotros", "form": "seréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "serán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-estar",
+      "infinitive": "estar",
+      "english": "to be (state / location)",
+      "group": "irregular",
+      "pattern": "irregular (-oy, uv-stem preterite)",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "estoy" },
+          { "pronoun": "tú", "form": "estás" },
+          { "pronoun": "él/ella/Ud.", "form": "está" },
+          { "pronoun": "nosotros", "form": "estamos" },
+          { "pronoun": "vosotros", "form": "estáis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "están" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "estuve" },
+          { "pronoun": "tú", "form": "estuviste" },
+          { "pronoun": "él/ella/Ud.", "form": "estuvo" },
+          { "pronoun": "nosotros", "form": "estuvimos" },
+          { "pronoun": "vosotros", "form": "estuvisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "estuvieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "estaba" },
+          { "pronoun": "tú", "form": "estabas" },
+          { "pronoun": "él/ella/Ud.", "form": "estaba" },
+          { "pronoun": "nosotros", "form": "estábamos" },
+          { "pronoun": "vosotros", "form": "estabais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "estaban" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "estaré" },
+          { "pronoun": "tú", "form": "estarás" },
+          { "pronoun": "él/ella/Ud.", "form": "estará" },
+          { "pronoun": "nosotros", "form": "estaremos" },
+          { "pronoun": "vosotros", "form": "estaréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "estarán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-tener",
+      "infinitive": "tener",
+      "english": "to have",
+      "group": "irregular",
+      "pattern": "go-verb, e→ie, uv-stem preterite, d-epenthetic future",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "tengo" },
+          { "pronoun": "tú", "form": "tienes" },
+          { "pronoun": "él/ella/Ud.", "form": "tiene" },
+          { "pronoun": "nosotros", "form": "tenemos" },
+          { "pronoun": "vosotros", "form": "tenéis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "tienen" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "tuve" },
+          { "pronoun": "tú", "form": "tuviste" },
+          { "pronoun": "él/ella/Ud.", "form": "tuvo" },
+          { "pronoun": "nosotros", "form": "tuvimos" },
+          { "pronoun": "vosotros", "form": "tuvisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "tuvieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "tenía" },
+          { "pronoun": "tú", "form": "tenías" },
+          { "pronoun": "él/ella/Ud.", "form": "tenía" },
+          { "pronoun": "nosotros", "form": "teníamos" },
+          { "pronoun": "vosotros", "form": "teníais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "tenían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "tendré" },
+          { "pronoun": "tú", "form": "tendrás" },
+          { "pronoun": "él/ella/Ud.", "form": "tendrá" },
+          { "pronoun": "nosotros", "form": "tendremos" },
+          { "pronoun": "vosotros", "form": "tendréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "tendrán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-ir",
+      "infinitive": "ir",
+      "english": "to go",
+      "group": "irregular",
+      "pattern": "irregular (suppletive v-/fu-/ib-)",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "voy" },
+          { "pronoun": "tú", "form": "vas" },
+          { "pronoun": "él/ella/Ud.", "form": "va" },
+          { "pronoun": "nosotros", "form": "vamos" },
+          { "pronoun": "vosotros", "form": "vais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "van" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "fui" },
+          { "pronoun": "tú", "form": "fuiste" },
+          { "pronoun": "él/ella/Ud.", "form": "fue" },
+          { "pronoun": "nosotros", "form": "fuimos" },
+          { "pronoun": "vosotros", "form": "fuisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "fueron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "iba" },
+          { "pronoun": "tú", "form": "ibas" },
+          { "pronoun": "él/ella/Ud.", "form": "iba" },
+          { "pronoun": "nosotros", "form": "íbamos" },
+          { "pronoun": "vosotros", "form": "ibais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "iban" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "iré" },
+          { "pronoun": "tú", "form": "irás" },
+          { "pronoun": "él/ella/Ud.", "form": "irá" },
+          { "pronoun": "nosotros", "form": "iremos" },
+          { "pronoun": "vosotros", "form": "iréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "irán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-hacer",
+      "infinitive": "hacer",
+      "english": "to do / to make",
+      "group": "irregular",
+      "pattern": "go-verb, i-stem preterite, har- future",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "hago" },
+          { "pronoun": "tú", "form": "haces" },
+          { "pronoun": "él/ella/Ud.", "form": "hace" },
+          { "pronoun": "nosotros", "form": "hacemos" },
+          { "pronoun": "vosotros", "form": "hacéis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "hacen" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "hice" },
+          { "pronoun": "tú", "form": "hiciste" },
+          { "pronoun": "él/ella/Ud.", "form": "hizo" },
+          { "pronoun": "nosotros", "form": "hicimos" },
+          { "pronoun": "vosotros", "form": "hicisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "hicieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "hacía" },
+          { "pronoun": "tú", "form": "hacías" },
+          { "pronoun": "él/ella/Ud.", "form": "hacía" },
+          { "pronoun": "nosotros", "form": "hacíamos" },
+          { "pronoun": "vosotros", "form": "hacíais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "hacían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "haré" },
+          { "pronoun": "tú", "form": "harás" },
+          { "pronoun": "él/ella/Ud.", "form": "hará" },
+          { "pronoun": "nosotros", "form": "haremos" },
+          { "pronoun": "vosotros", "form": "haréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "harán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-poder",
+      "infinitive": "poder",
+      "english": "to be able to / can",
+      "group": "irregular",
+      "pattern": "o→ue, u-stem preterite, podr- future",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "puedo" },
+          { "pronoun": "tú", "form": "puedes" },
+          { "pronoun": "él/ella/Ud.", "form": "puede" },
+          { "pronoun": "nosotros", "form": "podemos" },
+          { "pronoun": "vosotros", "form": "podéis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "pueden" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "pude" },
+          { "pronoun": "tú", "form": "pudiste" },
+          { "pronoun": "él/ella/Ud.", "form": "pudo" },
+          { "pronoun": "nosotros", "form": "pudimos" },
+          { "pronoun": "vosotros", "form": "pudisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "pudieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "podía" },
+          { "pronoun": "tú", "form": "podías" },
+          { "pronoun": "él/ella/Ud.", "form": "podía" },
+          { "pronoun": "nosotros", "form": "podíamos" },
+          { "pronoun": "vosotros", "form": "podíais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "podían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "podré" },
+          { "pronoun": "tú", "form": "podrás" },
+          { "pronoun": "él/ella/Ud.", "form": "podrá" },
+          { "pronoun": "nosotros", "form": "podremos" },
+          { "pronoun": "vosotros", "form": "podréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "podrán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-decir",
+      "infinitive": "decir",
+      "english": "to say / to tell",
+      "group": "irregular",
+      "pattern": "go-verb, e→i, j-stem preterite, dir- future",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "digo" },
+          { "pronoun": "tú", "form": "dices" },
+          { "pronoun": "él/ella/Ud.", "form": "dice" },
+          { "pronoun": "nosotros", "form": "decimos" },
+          { "pronoun": "vosotros", "form": "decís", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "dicen" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "dije" },
+          { "pronoun": "tú", "form": "dijiste" },
+          { "pronoun": "él/ella/Ud.", "form": "dijo" },
+          { "pronoun": "nosotros", "form": "dijimos" },
+          { "pronoun": "vosotros", "form": "dijisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "dijeron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "decía" },
+          { "pronoun": "tú", "form": "decías" },
+          { "pronoun": "él/ella/Ud.", "form": "decía" },
+          { "pronoun": "nosotros", "form": "decíamos" },
+          { "pronoun": "vosotros", "form": "decíais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "decían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "diré" },
+          { "pronoun": "tú", "form": "dirás" },
+          { "pronoun": "él/ella/Ud.", "form": "dirá" },
+          { "pronoun": "nosotros", "form": "diremos" },
+          { "pronoun": "vosotros", "form": "diréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "dirán" }
+        ]
+      }
+    },
+    {
+      "id": "es-verb-querer",
+      "infinitive": "querer",
+      "english": "to want / to love",
+      "group": "irregular",
+      "pattern": "e→ie, i-stem preterite, querr- future",
+      "conjugations": {
+        "present": [
+          { "pronoun": "yo", "form": "quiero" },
+          { "pronoun": "tú", "form": "quieres" },
+          { "pronoun": "él/ella/Ud.", "form": "quiere" },
+          { "pronoun": "nosotros", "form": "queremos" },
+          { "pronoun": "vosotros", "form": "queréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "quieren" }
+        ],
+        "past": [
+          { "pronoun": "yo", "form": "quise" },
+          { "pronoun": "tú", "form": "quisiste" },
+          { "pronoun": "él/ella/Ud.", "form": "quiso" },
+          { "pronoun": "nosotros", "form": "quisimos" },
+          { "pronoun": "vosotros", "form": "quisisteis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "quisieron" }
+        ],
+        "imperfect": [
+          { "pronoun": "yo", "form": "quería" },
+          { "pronoun": "tú", "form": "querías" },
+          { "pronoun": "él/ella/Ud.", "form": "quería" },
+          { "pronoun": "nosotros", "form": "queríamos" },
+          { "pronoun": "vosotros", "form": "queríais", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "querían" }
+        ],
+        "future": [
+          { "pronoun": "yo", "form": "querré" },
+          { "pronoun": "tú", "form": "querrás" },
+          { "pronoun": "él/ella/Ud.", "form": "querrá" },
+          { "pronoun": "nosotros", "form": "querremos" },
+          { "pronoun": "vosotros", "form": "querréis", "isVosotros": true },
+          { "pronoun": "ellos/ellas/Uds.", "form": "querrán" }
+        ]
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "es-sent-01",
+      "english": "Where is the train station?",
+      "target": "¿Dónde está la estación de tren?",
+      "tokens": ["¿Dónde", "está", "la", "estación", "de", "tren?"],
+      "distractors": ["es", "el", "para"],
+      "grammarNote": "Use estar (not ser) for physical locations."
+    },
+    {
+      "id": "es-sent-02",
+      "english": "I would like a table for two, please.",
+      "target": "Quisiera una mesa para dos, por favor.",
+      "tokens": ["Quisiera", "una", "mesa", "para", "dos,", "por", "favor."],
+      "distractors": ["por", "un", "quiero"],
+      "grammarNote": "Quisiera is a polite imperfect subjunctive form used when ordering or requesting."
+    },
+    {
+      "id": "es-sent-03",
+      "english": "My sister is a doctor in Madrid.",
+      "target": "Mi hermana es médica en Madrid.",
+      "tokens": ["Mi", "hermana", "es", "médica", "en", "Madrid."],
+      "distractors": ["está", "un", "de"],
+      "grammarNote": "Professions use ser without an indefinite article (es médica)."
+    },
+    {
+      "id": "es-sent-04",
+      "english": "Yesterday we ate at a small restaurant.",
+      "target": "Ayer comimos en un restaurante pequeño.",
+      "tokens": ["Ayer", "comimos", "en", "un", "restaurante", "pequeño."],
+      "distractors": ["comíamos", "una", "grande"],
+      "grammarNote": "Completed past actions with ayer take the preterite (comimos); adjectives usually follow the noun."
+    },
+    {
+      "id": "es-sent-05",
+      "english": "I really like Spanish food.",
+      "target": "Me gusta mucho la comida española.",
+      "tokens": ["Me", "gusta", "mucho", "la", "comida", "española."],
+      "distractors": ["gustan", "muy", "el"],
+      "grammarNote": "Gustar agrees with the subject (la comida -> gusta); use mucho, not muy, with verbs."
+    },
+    {
+      "id": "es-sent-06",
+      "english": "Can you speak a little more slowly?",
+      "target": "¿Puedes hablar un poco más despacio?",
+      "tokens": ["¿Puedes", "hablar", "un", "poco", "más", "despacio?"],
+      "distractors": ["hablas", "muy", "menos"],
+      "grammarNote": "Poder + infinitive expresses ability or polite requests."
+    },
+    {
+      "id": "es-sent-07",
+      "english": "We are going to the beach tomorrow morning.",
+      "target": "Vamos a la playa mañana por la mañana.",
+      "tokens": ["Vamos", "a", "la", "playa", "mañana", "por", "la", "mañana."],
+      "distractors": ["para", "el", "ayer"],
+      "grammarNote": "Use por + part of the day (por la mañana) for general times of day."
+    },
+    {
+      "id": "es-sent-08",
+      "english": "I don't have time right now.",
+      "target": "No tengo tiempo ahora mismo.",
+      "tokens": ["No", "tengo", "tiempo", "ahora", "mismo."],
+      "distractors": ["estoy", "nunca", "luego"],
+      "grammarNote": "Place no directly before the conjugated verb."
+    },
+    {
+      "id": "es-sent-09",
+      "english": "They lived in Mexico for three years.",
+      "target": "Ellos vivieron en México durante tres años.",
+      "tokens": ["Ellos", "vivieron", "en", "México", "durante", "tres", "años."],
+      "distractors": ["vivían", "para", "desde"],
+      "grammarNote": "A bounded time period in the past uses the preterite (vivieron)."
+    },
+    {
+      "id": "es-sent-10",
+      "english": "How much does a round-trip ticket cost?",
+      "target": "¿Cuánto cuesta un billete de ida y vuelta?",
+      "tokens": ["¿Cuánto", "cuesta", "un", "billete", "de", "ida", "y", "vuelta?"],
+      "distractors": ["cuestan", "por", "o"],
+      "grammarNote": "Ida y vuelta is the fixed idiom for round-trip."
+    },
+    {
+      "id": "es-sent-11",
+      "english": "When I was a child, I played in the park.",
+      "target": "Cuando era niño, jugaba en el parque.",
+      "tokens": ["Cuando", "era", "niño,", "jugaba", "en", "el", "parque."],
+      "distractors": ["fui", "jugué", "estaba"],
+      "grammarNote": "Habitual past actions and background descriptions use the imperfect (era, jugaba)."
+    },
+    {
+      "id": "es-sent-12",
+      "english": "I am studying Spanish in order to travel.",
+      "target": "Estudio español para viajar.",
+      "tokens": ["Estudio", "español", "para", "viajar."],
+      "distractors": ["por", "viajando", "a"],
+      "grammarNote": "Use para + infinitive to express purpose ('in order to')."
+    },
+    {
+      "id": "es-sent-13",
+      "english": "Could you bring us the bill, please?",
+      "target": "¿Nos puede traer la cuenta, por favor?",
+      "tokens": ["¿Nos", "puede", "traer", "la", "cuenta,", "por", "favor?"],
+      "distractors": ["trae", "el", "para"],
+      "grammarNote": "Indirect object pronouns (nos) precede the conjugated verb."
+    },
+    {
+      "id": "es-sent-14",
+      "english": "I want to leave, but it is raining.",
+      "target": "Quiero salir, pero está lloviendo.",
+      "tokens": ["Quiero", "salir,", "pero", "está", "lloviendo."],
+      "distractors": ["sino", "es", "salgo"],
+      "grammarNote": "Use estar + gerund (-ando/-iendo) for actions happening right now."
+    },
+    {
+      "id": "es-sent-15",
+      "english": "Next year I will live in Valencia.",
+      "target": "El próximo año viviré en Valencia.",
+      "tokens": ["El", "próximo", "año", "viviré", "en", "Valencia."],
+      "distractors": ["vivía", "la", "pasado"],
+      "grammarNote": "The simple future (viviré) attaches endings directly to the infinitive."
+    },
+    {
+      "id": "es-sent-16",
+      "english": "I have lived here since last year.",
+      "target": "Vivo aquí desde el año pasado.",
+      "tokens": ["Vivo", "aquí", "desde", "el", "año", "pasado."],
+      "distractors": ["hasta", "allí", "próximo"],
+      "grammarNote": "Spanish uses present tense + desde for an action that started in the past and continues."
+    },
+    {
+      "id": "es-sent-17",
+      "english": "Thank you very much for your help.",
+      "target": "Muchas gracias por tu ayuda.",
+      "tokens": ["Muchas", "gracias", "por", "tu", "ayuda."],
+      "distractors": ["para", "Muchos", "su"],
+      "grammarNote": "Gratitude and reasons take por (gracias por); gracias is feminine plural (muchas)."
+    },
+    {
+      "id": "es-sent-18",
+      "english": "She always drinks coffee without sugar.",
+      "target": "Ella siempre bebe café sin azúcar.",
+      "tokens": ["Ella", "siempre", "bebe", "café", "sin", "azúcar."],
+      "distractors": ["con", "nunca", "beben"],
+      "grammarNote": "Sin means 'without' and takes no article before uncountable nouns like azúcar."
+    },
+    {
+      "id": "es-sent-19",
+      "english": "We arrived at the airport on time.",
+      "target": "Llegamos al aeropuerto a tiempo.",
+      "tokens": ["Llegamos", "al", "aeropuerto", "a", "tiempo."],
+      "distractors": ["en", "del", "tarde"],
+      "grammarNote": "a + el contracts to al; llegar a means 'to arrive at'."
+    },
+    {
+      "id": "es-sent-20",
+      "english": "I don't know if he will come today.",
+      "target": "No sé si él vendrá hoy.",
+      "tokens": ["No", "sé", "si", "él", "vendrá", "hoy."],
+      "distractors": ["conozco", "sí", "viene"],
+      "grammarNote": "Use saber (sé) for knowing facts/information; si (without accent) means 'if'."
+    }
+  ],
+  "cloze": [
+    {
+      "id": "es-cloze-01",
+      "prompt": "Mi hermano ___ ingeniero en una empresa de energía.",
+      "answer": "es",
+      "acceptedAnswers": ["es"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "My brother is an engineer at an energy company.",
+      "explanation": "Use ser for professions, occupations, and permanent identity."
+    },
+    {
+      "id": "es-cloze-02",
+      "prompt": "El Museo del Prado ___ en el centro de Madrid.",
+      "answer": "está",
+      "acceptedAnswers": ["está"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "The Prado Museum is in the center of Madrid.",
+      "explanation": "Physical locations of people, places, and things always use estar."
+    },
+    {
+      "id": "es-cloze-03",
+      "prompt": "Hoy ___ muy cansado porque dormí poco anoche.",
+      "answer": "estoy",
+      "acceptedAnswers": ["estoy"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "Today I am very tired because I slept little last night.",
+      "explanation": "Temporary physical or emotional states (cansado) take estar."
+    },
+    {
+      "id": "es-cloze-04",
+      "prompt": "La fiesta de cumpleaños ___ en casa de Laura el sábado.",
+      "answer": "es",
+      "acceptedAnswers": ["es"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "The birthday party is at Laura's house on Saturday.",
+      "explanation": "Events (parties, concerts, meetings) take ser to indicate where or when they take place."
+    },
+    {
+      "id": "es-cloze-05",
+      "prompt": "La sopa ___ demasiado caliente; espera un minuto.",
+      "answer": "está",
+      "acceptedAnswers": ["está"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "The soup is too hot; wait a minute.",
+      "explanation": "Use estar for temperatures or conditions that are a current state rather than an inherent trait."
+    },
+    {
+      "id": "es-cloze-06",
+      "prompt": "¿De dónde ___ ustedes?",
+      "answer": "son",
+      "acceptedAnswers": ["son"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "Where are you all from?",
+      "explanation": "Origin and nationality always use ser."
+    },
+    {
+      "id": "es-cloze-07",
+      "prompt": "Mis padres ___ viajando por Andalucía esta semana.",
+      "answer": "están",
+      "acceptedAnswers": ["están"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "My parents are traveling through Andalusia this week.",
+      "explanation": "The present progressive (estar + gerund) always uses estar."
+    },
+    {
+      "id": "es-cloze-08",
+      "prompt": "Esta mesa ___ de madera de roble.",
+      "answer": "es",
+      "acceptedAnswers": ["es"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "This table is made of oak wood.",
+      "explanation": "Use ser + de to describe the material something is made of."
+    },
+    {
+      "id": "es-cloze-09",
+      "prompt": "¿Por qué ___ tan nerviosa antes de la entrevista?",
+      "answer": "estás",
+      "acceptedAnswers": ["estás"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "Why are you so nervous before the interview?",
+      "explanation": "Moods and temporary feelings (nerviosa) use estar."
+    },
+    {
+      "id": "es-cloze-10",
+      "prompt": "___ las tres y media de la tarde.",
+      "answer": "Son",
+      "acceptedAnswers": ["Son", "son"],
+      "contrastTag": "ser vs. estar",
+      "englishHint": "It is three-thirty in the afternoon.",
+      "explanation": "Telling time always uses ser (es la una, son las dos/tres...)."
+    },
+    {
+      "id": "es-cloze-11",
+      "prompt": "Este regalo es ___ ti; ¡feliz cumpleaños!",
+      "answer": "para",
+      "acceptedAnswers": ["para"],
+      "contrastTag": "por vs. para",
+      "englishHint": "This gift is for you; happy birthday!",
+      "explanation": "Use para to indicate the recipient of something."
+    },
+    {
+      "id": "es-cloze-12",
+      "prompt": "Muchas gracias ___ invitarme a tu casa.",
+      "answer": "por",
+      "acceptedAnswers": ["por"],
+      "contrastTag": "por vs. para",
+      "englishHint": "Thank you very much for inviting me to your house.",
+      "explanation": "Gratitude, apologies, and causes/motives take por."
+    },
+    {
+      "id": "es-cloze-13",
+      "prompt": "Necesito terminar este informe ___ el viernes.",
+      "answer": "para",
+      "acceptedAnswers": ["para"],
+      "contrastTag": "por vs. para",
+      "englishHint": "I need to finish this report by Friday.",
+      "explanation": "Deadlines and specific due dates in the future use para."
+    },
+    {
+      "id": "es-cloze-14",
+      "prompt": "Caminamos ___ el parque todas las tardes.",
+      "answer": "por",
+      "acceptedAnswers": ["por"],
+      "contrastTag": "por vs. para",
+      "englishHint": "We walk through the park every afternoon.",
+      "explanation": "Movement through, along, or around a place uses por."
+    },
+    {
+      "id": "es-cloze-15",
+      "prompt": "Estudio todos los días ___ hablar español con fluidez.",
+      "answer": "para",
+      "acceptedAnswers": ["para"],
+      "contrastTag": "por vs. para",
+      "englishHint": "I study every day in order to speak Spanish fluently.",
+      "explanation": "Use para + infinitive to express purpose or goal ('in order to')."
+    },
+    {
+      "id": "es-cloze-16",
+      "prompt": "Pagué veinte euros ___ esta camisa en el mercado.",
+      "answer": "por",
+      "acceptedAnswers": ["por"],
+      "contrastTag": "por vs. para",
+      "englishHint": "I paid twenty euros for this shirt at the market.",
+      "explanation": "Exchanges, prices, and trades always use por."
+    },
+    {
+      "id": "es-cloze-17",
+      "prompt": "El tren ___ Sevilla sale desde el andén cuatro.",
+      "answer": "para",
+      "acceptedAnswers": ["para"],
+      "contrastTag": "por vs. para",
+      "englishHint": "The train for Seville leaves from platform four.",
+      "explanation": "Use para to indicate a destination ('bound for')."
+    },
+    {
+      "id": "es-cloze-18",
+      "prompt": "Te llamo ___ teléfono cuando llegue al hotel.",
+      "answer": "por",
+      "acceptedAnswers": ["por"],
+      "contrastTag": "por vs. para",
+      "englishHint": "I'll call you by phone when I arrive at the hotel.",
+      "explanation": "Means of communication or transportation (por teléfono, por correo) use por."
+    },
+    {
+      "id": "es-cloze-19",
+      "prompt": "___ mí, el verano es la mejor estación del año.",
+      "answer": "Para",
+      "acceptedAnswers": ["Para", "para"],
+      "contrastTag": "por vs. para",
+      "englishHint": "For me, summer is the best season of the year.",
+      "explanation": "Use para to express a personal opinion or point of view ('in my opinion')."
+    },
+    {
+      "id": "es-cloze-20",
+      "prompt": "No pudimos salir ___ la lluvia fuerte.",
+      "answer": "por",
+      "acceptedAnswers": ["por"],
+      "contrastTag": "por vs. para",
+      "englishHint": "We couldn't go out because of the heavy rain.",
+      "explanation": "Use por to express a cause or reason ('because of')."
+    }
+  ]
+}
