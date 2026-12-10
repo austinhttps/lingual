@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-muted: #F3F1EC;
+  --text: #1C1917;
+  --text-muted: #57534E;
+  --border: #E7E5E4;
+
+  /* Default language accent (Spanish terracotta/amber) */
+  --accent: #C2410C;
+  --accent-hover: #EA580C;
+  --accent-soft: rgba(194, 65, 12, 0.10);
+  --accent-border: rgba(194, 65, 12, 0.25);
+  --accent-contrast: #FFFFFF;
+}
+
+.dark {
+  --bg: #0F1115;
+  --surface: #181B22;
+  --surface-muted: #20242D;
+  --text: #F4F4F5;
+  --text-muted: #A1A1AA;
+  --border: #272B36;
+}
+
+[data-lang="es"] {
+  --accent: #C2410C;
+  --accent-hover: #EA580C;
+  --accent-soft: rgba(194, 65, 12, 0.10);
+  --accent-border: rgba(194, 65, 12, 0.28);
+  --accent-contrast: #FFFFFF;
+}
+
+.dark [data-lang="es"],
+[data-lang="es"].dark {
+  --accent: #EA580C;
+  --accent-hover: #F97316;
+  --accent-soft: rgba(234, 88, 12, 0.16);
+  --accent-border: rgba(234, 88, 12, 0.35);
+}
+
+[data-lang="fr"] {
+  --accent: #1D4ED8;
+  --accent-hover: #2563EB;
+  --accent-soft: rgba(29, 78, 216, 0.10);
+  --accent-border: rgba(29, 78, 216, 0.28);
+  --accent-contrast: #FFFFFF;
+}
+
+.dark [data-lang="fr"],
+[data-lang="fr"].dark {
+  --accent: #3B82F6;
+  --accent-hover: #60A5FA;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-border: rgba(59, 130, 246, 0.35);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth editorial focus rings */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
