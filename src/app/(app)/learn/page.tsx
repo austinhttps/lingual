@@ -12,7 +12,7 @@ import { SettingsModal } from '@/components/SettingsModal';
 import { useLingual } from '@/context/LingualContext';
 import type { NavTab } from '@/types/lingual';
 
-export default function HomePage() {
+export default function LearnPage() {
   const { state, setLanguage, updateSettings } = useLingual();
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
   const [settingsOpen, setSettingsOpen] = useState(false);

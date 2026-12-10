@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import {
   BookOpen,
   GitCompareArrows,
@@ -54,21 +55,25 @@ export function AppShell({
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Brand */}
           <div className="flex items-center gap-2.5">
-            <div
-              className="flex h-9 w-9 items-center justify-center rounded-lg font-serif text-lg font-semibold text-[var(--accent-contrast)] shadow-xs"
-              style={{ backgroundColor: 'var(--accent)' }}
-              aria-hidden="true"
+            <Link
+              href="/"
+              aria-label="Back to Lingual home"
+              className="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
-              L
-            </div>
-            <div>
+              <div
+                className="flex h-9 w-9 items-center justify-center rounded-lg font-serif text-lg font-semibold text-[var(--accent-contrast)] shadow-xs"
+                style={{ backgroundColor: 'var(--accent)' }}
+                aria-hidden="true"
+              >
+                L
+              </div>
               <span className="font-serif text-xl font-semibold tracking-tight text-[var(--text)]">
                 Lingual
               </span>
-              <span className="ml-2 hidden rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-[var(--accent)] sm:inline-block">
-                {activeLang === 'es' ? 'Español' : 'Français'}
-              </span>
-            </div>
+            </Link>
+            <span className="hidden rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-[var(--accent)] sm:inline-block">
+              {activeLang === 'es' ? 'Español' : 'Français'}
+            </span>
           </div>
 
           {/* Right Controls: Language Switcher, Theme Toggle, Settings */}
