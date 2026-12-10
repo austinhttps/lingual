@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -86,6 +86,12 @@ export function CognatesView() {
   );
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [quizStats, setQuizStats] = useState({ answered: 0, correct: 0, streak: 0 });
+
+  useEffect(() => {
+    if (!quizQuestion && cognates.length > 0) {
+      setQuizQuestion(buildQuizQuestion(cognates));
+    }
+  }, [cognates, quizQuestion]);
 
   const counts = useMemo(() => {
     const trueCount = cognates.filter((c) => !c.isFalseFriend).length;

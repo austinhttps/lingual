@@ -1,7 +1,13 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { getCognates, getLanguagePack } from '@/lib/data';
+import {
+  createEmptyLanguagePack,
+  getCachedCognates,
+  getCachedLanguagePack,
+  loadCognates,
+  loadLanguagePack,
+} from '@/lib/data';
 import { rateCard } from '@/lib/sm2';
 import {
   awardXpToProgress,
@@ -32,7 +38,9 @@ export interface LingualContextValue {
   state: LingualState;
   hydrated: boolean;
   pack: LanguagePack;
+  packLoading: boolean;
   cognates: CognatePair[];
+  cognatesLoading: boolean;
   setLanguage: (lang: LanguageCode) => void;
   updateSettings: (patch: Partial<UserSettings>) => void;
   recordFlashcardRating: (cardId: string, rating: SM2Rating) => void;
@@ -57,12 +65,62 @@ const XP_BY_RATING: Record<SM2Rating, number> = {
 export function LingualProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<LingualState>(() => createDefaultState());
   const [hydrated, setHydrated] = useState(false);
+  const [pack, setPack] = useState<LanguagePack>(() => createEmptyLanguagePack('es'));
+  const [packLoading, setPackLoading] = useState(true);
+  const [cognates, setCognates] = useState<CognatePair[]>(() => getCachedCognates() ?? []);
+  const [cognatesLoading, setCognatesLoading] = useState(() => getCachedCognates() === null);
 
   useEffect(() => {
     const loaded = loadState();
     setState(loaded);
     setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const lang = state.settings.activeLang;
+    const cached = getCachedLanguagePack(lang);
+    if (cached) {
+      setPack(cached);
+      setPackLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setPackLoading(true);
+    void loadLanguagePack(lang).then((loadedPack) => {
+      if (!cancelled) {
+        setPack(loadedPack);
+        setPackLoading(false);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [hydrated, state.settings.activeLang]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const cached = getCachedCognates();
+    if (cached) {
+      setCognates(cached);
+      setCognatesLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    void loadCognates().then((loadedCognates) => {
+      if (!cancelled) {
+        setCognates(loadedCognates);
+        setCognatesLoading(false);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -190,19 +248,14 @@ export function LingualProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  const pack = useMemo(
-    () => getLanguagePack(state.settings.activeLang),
-    [state.settings.activeLang],
-  );
-
-  const cognates = useMemo(() => getCognates(), []);
-
   const value = useMemo<LingualContextValue>(
     () => ({
       state,
       hydrated,
       pack,
+      packLoading,
       cognates,
+      cognatesLoading,
       setLanguage,
       updateSettings,
       recordFlashcardRating,
@@ -215,7 +268,9 @@ export function LingualProvider({ children }: { children: React.ReactNode }) {
       state,
       hydrated,
       pack,
+      packLoading,
       cognates,
+      cognatesLoading,
       setLanguage,
       updateSettings,
       recordFlashcardRating,

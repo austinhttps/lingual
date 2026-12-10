@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
+  Brain,
   Languages,
   Loader2,
   MessageSquare,
@@ -17,6 +18,7 @@ import {
 import { SpeechControls } from '@/components/SpeechControls';
 import { useLingual } from '@/context/LingualContext';
 import {
+  buildLearnerWeaknessSummary,
   checkBuiltinAIAvailability,
   destroyBuiltinAISession,
   getProviderLabel,
@@ -83,6 +85,14 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
   const [downloadingBuiltin, setDownloadingBuiltin] = useState(false);
   const [downloadProgress, setDownloadProgress] = useState<number | null>(null);
   const [downloadAnnouncement, setDownloadAnnouncement] = useState('');
+  const [adaptiveFocus, setAdaptiveFocus] = useState(true);
+
+  const weaknessSummary = useMemo(
+    () => buildLearnerWeaknessSummary(pack, state.progress[activeLang]),
+    [pack, state.progress, activeLang],
+  );
+  const activeLearnerContext =
+    adaptiveFocus && weaknessSummary.promptNote ? weaknessSummary.promptNote : undefined;
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const threadEndRef = useRef<HTMLDivElement | null>(null);
@@ -125,6 +135,7 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
         const ok = await prepareBuiltinAISession({
           lang: activeLang,
           scenario: scenarioId,
+          learnerContext: activeLearnerContext,
         });
         if (!cancelled) {
           setBuiltinReady(ok);
@@ -135,7 +146,7 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
     return () => {
       cancelled = true;
     };
-  }, [aiSettings.provider, activeLang, scenarioId]);
+  }, [aiSettings.provider, activeLang, scenarioId, activeLearnerContext]);
 
   useEffect(() => {
     stopMicRef.current?.();
@@ -162,6 +173,7 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
     const ok = await prepareBuiltinAISession({
       lang: activeLang,
       scenario: scenarioId,
+      learnerContext: activeLearnerContext,
       onDownloadProgress: (loaded) => setDownloadProgress(loaded),
     });
 
@@ -195,9 +207,11 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
     setMicError(null);
 
     if (aiSettings.provider === 'demo' && builtinStatus === 'available') {
-      void prepareBuiltinAISession({ lang: activeLang, scenario: scenarioId }).then(
-        (ok) => setBuiltinReady(ok),
-      );
+      void prepareBuiltinAISession({
+        lang: activeLang,
+        scenario: scenarioId,
+        learnerContext: activeLearnerContext,
+      }).then((ok) => setBuiltinReady(ok));
     }
   };
 
@@ -297,6 +311,7 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
         aiSettings,
         signal: controller.signal,
         useBuiltinAI: builtinReady,
+        learnerContext: activeLearnerContext,
       });
 
       if (aiSettings.provider === 'demo' && response.source === 'scripted-demo' && builtinReady) {
@@ -465,6 +480,28 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
           <span className="sr-only" role="status" aria-live="polite">
             {downloadAnnouncement}
           </span>
+          {weaknessSummary.focusWords.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setAdaptiveFocus((prev) => !prev)}
+              aria-pressed={adaptiveFocus}
+              title={`Review words: ${weaknessSummary.focusWords.map((w) => w.target).join(', ')}`}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                adaptiveFocus
+                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                  : 'border-[var(--border)] bg-[var(--surface-muted)] text-[var(--text-muted)]'
+              }`}
+            >
+              <Brain className="h-3 w-3" />
+              <span>
+                {adaptiveFocus
+                  ? `Focusing on ${weaknessSummary.focusWords.length} review word${
+                      weaknessSummary.focusWords.length === 1 ? '' : 's'
+                    }`
+                  : 'Adaptive focus off'}
+              </span>
+            </button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

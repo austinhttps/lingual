@@ -1,4 +1,11 @@
-import type { AIProvider, AISettings, LanguageCode } from '@/types/lingual';
+import { getMasteredCount } from '@/lib/sm2';
+import type {
+  AIProvider,
+  AISettings,
+  LanguageCode,
+  LanguagePack,
+  LanguageProgress,
+} from '@/types/lingual';
 
 export type RoleplayScenarioId = 'cafe' | 'directions' | 'small_talk';
 
@@ -156,17 +163,86 @@ export function destroyBuiltinAISession(): void {
   }
 }
 
+export interface LearnerWeaknessItem {
+  target: string;
+  english: string;
+  lapses: number;
+  easeFactor: number;
+}
+
+export interface LearnerWeaknessSummary {
+  focusWords: LearnerWeaknessItem[];
+  reviewedCount: number;
+  masteredCount: number;
+  levelLabel: 'A1' | 'A2' | 'B1';
+  promptNote: string;
+}
+
+export function buildLearnerWeaknessSummary(
+  pack: LanguagePack,
+  progress: LanguageProgress,
+): LearnerWeaknessSummary {
+  const vocabById = new Map(pack.vocab.map((item) => [item.id, item]));
+  const reviewedEntries = Object.values(progress.cards).filter((card) =>
+    vocabById.has(card.cardId),
+  );
+  const reviewedCount = reviewedEntries.length;
+  const masteredCount = getMasteredCount(progress.cards);
+  const levelLabel: 'A1' | 'A2' | 'B1' =
+    masteredCount < 15 ? 'A1' : masteredCount < 50 ? 'A2' : 'B1';
+
+  const weakCandidates = reviewedEntries
+    .filter((card) => card.lapses > 0 || card.easeFactor < 2.5)
+    .sort((a, b) => {
+      if (b.lapses !== a.lapses) return b.lapses - a.lapses;
+      if (a.easeFactor !== b.easeFactor) return a.easeFactor - b.easeFactor;
+      return a.intervalMinutes - b.intervalMinutes;
+    })
+    .slice(0, 6);
+
+  const focusWords: LearnerWeaknessItem[] = [];
+  for (const card of weakCandidates) {
+    const vocab = vocabById.get(card.cardId);
+    if (!vocab) continue;
+    focusWords.push({
+      target: vocab.target,
+      english: vocab.english,
+      lapses: card.lapses,
+      easeFactor: card.easeFactor,
+    });
+  }
+
+  let promptNote = '';
+  if (focusWords.length > 0) {
+    const wordList = focusWords.map((w) => w.target).join(', ');
+    promptNote = `Learner level: ${levelLabel} (${masteredCount} mastered). Naturally weave 1-2 of these review words into your replies and focus corrections on them: ${wordList}.`;
+    if (promptNote.length > 240) {
+      promptNote = `${promptNote.slice(0, 237)}...`;
+    }
+  }
+
+  return {
+    focusWords,
+    reviewedCount,
+    masteredCount,
+    levelLabel,
+    promptNote,
+  };
+}
+
 export async function prepareBuiltinAISession(params: {
   lang: LanguageCode;
   scenario: RoleplayScenarioId;
+  learnerContext?: string;
   onDownloadProgress?: (loaded: number) => void;
 }): Promise<boolean> {
-  const { lang, scenario, onDownloadProgress } = params;
+  const { lang, scenario, learnerContext, onDownloadProgress } = params;
   if (!isDesktopBrowser()) return false;
   const lm = getLanguageModelGlobal();
   if (!lm) return false;
 
-  const key = `${lang}:${scenario}`;
+  const normalizedContext = learnerContext?.trim() ?? '';
+  const key = `${lang}:${scenario}:${normalizedContext}`;
   if (activeBuiltinSession && activeBuiltinSessionKey === key) {
     return true;
   }
@@ -176,7 +252,9 @@ export async function prepareBuiltinAISession(params: {
   try {
     const session = await lm.create({
       ...BUILTIN_AI_IO_OPTIONS,
-      initialPrompts: [{ role: 'system', content: buildSystemPrompt(lang, scenario) }],
+      initialPrompts: [
+        { role: 'system', content: buildSystemPrompt(lang, scenario, normalizedContext) },
+      ],
       monitor(m) {
         m.addEventListener('downloadprogress', (e) => {
           if (typeof e.loaded === 'number') {
@@ -477,19 +555,29 @@ function runDemoTutor(
   };
 }
 
-function buildSystemPrompt(lang: LanguageCode, scenario: RoleplayScenarioId): string {
+function buildSystemPrompt(
+  lang: LanguageCode,
+  scenario: RoleplayScenarioId,
+  learnerContext?: string,
+): string {
   const langName = lang === 'es' ? 'Spanish' : 'French';
   const scenarioTitle =
     ROLEPLAY_SCENARIOS.find((s) => s.id === scenario)?.title ?? 'Everyday conversation';
 
-  return [
+  const lines = [
     `You are a friendly, natural ${langName} conversation partner for a language learner.`,
     `Current roleplay scenario: "${scenarioTitle}".`,
     `Keep your ${langName} reply concise (1-3 sentences) at an accessible A2-B1 level and keep the conversation moving naturally.`,
     `If the user's latest message has a grammar, spelling, or phrasing mistake in ${langName}, provide a gentle correction; otherwise set correction to null.`,
+  ];
+  if (learnerContext && learnerContext.trim()) {
+    lines.push(learnerContext.trim());
+  }
+  lines.push(
     `Respond ONLY with valid JSON matching this exact schema (no markdown, no extra text):`,
     `{"reply":"<your ${langName} reply>","translation":"<natural English translation of your reply>","correction":{"original":"<mistaken phrase>","corrected":"<corrected phrase>","explanation":"<brief 1-sentence English explanation>"} | null}`,
-  ].join('\n');
+  );
+  return lines.join('\n');
 }
 
 function parseTutorJson(rawText: string): TutorResponse {
@@ -663,8 +751,18 @@ export async function sendTutorMessage(params: {
   aiSettings: AISettings;
   signal?: AbortSignal;
   useBuiltinAI?: boolean;
+  learnerContext?: string;
 }): Promise<TutorResponse> {
-  const { lang, scenario, history, userMessage, aiSettings, signal, useBuiltinAI } = params;
+  const {
+    lang,
+    scenario,
+    history,
+    userMessage,
+    aiSettings,
+    signal,
+    useBuiltinAI,
+    learnerContext,
+  } = params;
   const trimmedMessage = userMessage.trim();
   if (!trimmedMessage) {
     throw new Error('Please enter a message first.');
@@ -672,7 +770,7 @@ export async function sendTutorMessage(params: {
 
   if (aiSettings.provider === 'demo') {
     if (useBuiltinAI && isDesktopBrowser() && getLanguageModelGlobal()) {
-      const ready = await prepareBuiltinAISession({ lang, scenario });
+      const ready = await prepareBuiltinAISession({ lang, scenario, learnerContext });
       if (ready && activeBuiltinSession) {
         try {
           const raw = await activeBuiltinSession.prompt(trimmedMessage, {
@@ -696,7 +794,7 @@ export async function sendTutorMessage(params: {
     };
   }
 
-  const systemPrompt = buildSystemPrompt(lang, scenario);
+  const systemPrompt = buildSystemPrompt(lang, scenario, learnerContext);
   const apiKey = aiSettings.apiKey.trim();
 
   if (aiSettings.provider === 'openai') {

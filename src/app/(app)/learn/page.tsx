@@ -13,7 +13,7 @@ import { useLingual } from '@/context/LingualContext';
 import type { NavTab } from '@/types/lingual';
 
 export default function LearnPage() {
-  const { state, setLanguage, updateSettings } = useLingual();
+  const { state, packLoading, setLanguage, updateSettings } = useLingual();
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -33,12 +33,34 @@ export default function LearnPage() {
       onThemeToggle={handleThemeToggle}
       onOpenSettings={() => setSettingsOpen(true)}
     >
-      {activeTab === 'dashboard' && <DashboardView onNavigate={setActiveTab} />}
-      {activeTab === 'flashcards' && <FlashcardsView onNavigate={setActiveTab} />}
-      {activeTab === 'cognates' && <CognatesView />}
-      {activeTab === 'conjugation' && <ConjugationView />}
-      {activeTab === 'drills' && <DrillsView />}
-      {activeTab === 'roleplay' && <RoleplayView onOpenSettings={() => setSettingsOpen(true)} />}
+      {packLoading ? (
+        <div
+          aria-busy="true"
+          aria-label="Loading language pack"
+          className="space-y-5 animate-pulse"
+        >
+          <div className="h-32 rounded-2xl border border-[var(--border)] bg-[var(--surface)]" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[0, 1, 2, 3].map((idx) => (
+              <div
+                key={idx}
+                className="h-24 rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <>
+          {activeTab === 'dashboard' && <DashboardView onNavigate={setActiveTab} />}
+          {activeTab === 'flashcards' && <FlashcardsView onNavigate={setActiveTab} />}
+          {activeTab === 'cognates' && <CognatesView />}
+          {activeTab === 'conjugation' && <ConjugationView />}
+          {activeTab === 'drills' && <DrillsView />}
+          {activeTab === 'roleplay' && (
+            <RoleplayView onOpenSettings={() => setSettingsOpen(true)} />
+          )}
+        </>
+      )}
 
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </AppShell>
