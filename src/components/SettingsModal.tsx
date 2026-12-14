@@ -2,7 +2,9 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  AlertCircle,
   CheckCircle2,
+  Cloud,
   Download,
   Eye,
   EyeOff,
@@ -10,9 +12,10 @@ import {
   RotateCcw,
   Upload,
   X,
-  AlertCircle,
 } from 'lucide-react';
 import { useLingual } from '@/context/LingualContext';
+import { pullStateFromCloud, pushStateToCloud } from '@/lib/cloudSync';
+import { exportBackupJson } from '@/lib/storage';
 import type { AIProvider } from '@/types/lingual';
 
 export interface SettingsModalProps {
@@ -33,6 +36,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
 
   const [showKey, setShowKey] = useState(false);
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
+  const [syncBusy, setSyncBusy] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null,
   );
@@ -78,6 +82,45 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
     a.remove();
     URL.revokeObjectURL(url);
     setStatusMsg({ type: 'success', text: 'Backup downloaded as JSON.' });
+  };
+
+  const handleCloudPush = async () => {
+    setSyncBusy(true);
+    try {
+      const syncedAt = await pushStateToCloud(state, settings.sync.endpoint, settings.sync.token);
+      updateSettings({ sync: { ...settings.sync, lastSyncedAt: syncedAt } });
+      setStatusMsg({ type: 'success', text: 'Progress pushed to your Cloudflare Sync Worker.' });
+    } catch (err) {
+      setStatusMsg({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Cloud sync push failed.',
+      });
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleCloudPull = async () => {
+    setSyncBusy(true);
+    try {
+      const result = await pullStateFromCloud(state, settings.sync.endpoint, settings.sync.token);
+      const importRes = importBackup(exportBackupJson(result.state), 'merge');
+      if (!importRes.ok) {
+        throw new Error(importRes.error);
+      }
+      updateSettings({ sync: { ...settings.sync, lastSyncedAt: result.syncedAt } });
+      setStatusMsg({
+        type: 'success',
+        text: 'Cloud backup pulled and merged (kept newest reviews & highest progress).',
+      });
+    } catch (err) {
+      setStatusMsg({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Cloud sync pull failed.',
+      });
+    } finally {
+      setSyncBusy(false);
+    }
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -453,6 +496,78 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 <span>{statusMsg.text}</span>
               </div>
             )}
+
+            {/* Optional Cloud Sync (Workers + KV) */}
+            <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]">
+                  <Cloud className="h-4 w-4 text-[var(--accent)]" />
+                  Optional Cloud Sync (Cloudflare Worker + KV)
+                </span>
+                {settings.sync.lastSyncedAt && (
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    Last synced: {new Date(settings.sync.lastSyncedAt).toLocaleString()}
+                  </span>
+                )}
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="block space-y-1">
+                  <span className="text-[11px] font-medium text-[var(--text-muted)]">
+                    Sync Worker URL
+                  </span>
+                  <input
+                    type="url"
+                    value={settings.sync.endpoint}
+                    onChange={(e) =>
+                      updateSettings({
+                        sync: { ...settings.sync, endpoint: e.target.value },
+                      })
+                    }
+                    placeholder="https://lingual-sync.you.workers.dev"
+                    className="min-h-[40px] w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 font-mono text-xs text-[var(--text)]"
+                  />
+                </label>
+
+                <label className="block space-y-1">
+                  <span className="text-[11px] font-medium text-[var(--text-muted)]">
+                    Sync Passphrase / Token
+                  </span>
+                  <input
+                    type="password"
+                    value={settings.sync.token}
+                    onChange={(e) =>
+                      updateSettings({
+                        sync: { ...settings.sync, token: e.target.value },
+                      })
+                    }
+                    placeholder="Private sync passphrase"
+                    className="min-h-[40px] w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 font-mono text-xs text-[var(--text)]"
+                  />
+                </label>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={syncBusy}
+                  onClick={() => void handleCloudPush()}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 text-xs font-semibold text-[var(--accent)] disabled:opacity-50 cursor-pointer"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  Push to Cloud
+                </button>
+                <button
+                  type="button"
+                  disabled={syncBusy}
+                  onClick={() => void handleCloudPull()}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--text)] hover:border-[var(--accent-border)] disabled:opacity-50 cursor-pointer"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Pull &amp; Merge
+                </button>
+              </div>
+            </div>
 
             {/* Reset active language progress */}
             <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-3">
