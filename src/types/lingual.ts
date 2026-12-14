@@ -11,6 +11,7 @@ export interface VocabItem {
   example: string;
   exampleTranslation: string;
   notes?: string;
+  isCustom?: boolean;
 }
 
 export type VerbTense = 'present' | 'past' | 'imperfect' | 'future';
@@ -51,6 +52,26 @@ export interface ClozeExercise {
   explanation: string;
 }
 
+export interface StoryToken {
+  word: string;
+  gloss: string;
+  base?: string;
+}
+
+export interface StorySentence {
+  text: string;
+  translation: string;
+  tokens: StoryToken[];
+}
+
+export interface StoryEntry {
+  id: string;
+  title: string;
+  theme: string;
+  level: 'A1' | 'A2' | 'B1';
+  sentences: StorySentence[];
+}
+
 export interface LanguagePack {
   code: LanguageCode;
   name: string;
@@ -60,6 +81,7 @@ export interface LanguagePack {
   verbs: VerbEntry[];
   sentences: SentenceExercise[];
   cloze: ClozeExercise[];
+  stories?: StoryEntry[];
 }
 
 export interface CognatePair {
@@ -97,6 +119,12 @@ export interface AISettings {
   customBaseUrl: string;
 }
 
+export interface SyncSettings {
+  endpoint: string;
+  token: string;
+  lastSyncedAt: number | null;
+}
+
 export interface UserSettings {
   theme: 'light' | 'dark';
   activeLang: LanguageCode;
@@ -109,8 +137,9 @@ export interface UserSettings {
   dailyXpGoal: number;
   slowAudio: boolean;
   lenientAccents: boolean;
-  flashcardDirection: 'target-to-en' | 'en-to-target';
+  flashcardDirection: 'target-to-en' | 'en-to-target' | 'audio-to-en';
   ai: AISettings;
+  sync: SyncSettings;
 }
 
 export interface LanguageProgress {
@@ -120,6 +149,10 @@ export interface LanguageProgress {
   dailyXpDate: string | null;
   dailyXp: number;
   cards: Record<string, SM2CardState>;
+  verbCards: Record<string, SM2CardState>;
+  cognateCards: Record<string, SM2CardState>;
+  customVocab: VocabItem[];
+  activityLog: Record<string, number>;
   newCardsDate: string | null;
   newCardsStudiedToday: number;
   drillsCompleted: number;
@@ -140,4 +173,5 @@ export type NavTab =
   | 'cognates'
   | 'conjugation'
   | 'drills'
+  | 'stories'
   | 'roleplay';

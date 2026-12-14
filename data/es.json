@@ -2,7 +2,16 @@
   "code": "es",
   "name": "Spanish",
   "nativeName": "Español",
-  "accentChars": ["á", "é", "í", "ó", "ú", "ñ", "¿", "¡"],
+  "accentChars": [
+    "á",
+    "é",
+    "í",
+    "ó",
+    "ú",
+    "ñ",
+    "¿",
+    "¡"
+  ],
   "vocab": [
     {
       "id": "es-ess-01",
@@ -1094,36 +1103,112 @@
       "pattern": "-ar regular",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "hablo" },
-          { "pronoun": "tú", "form": "hablas" },
-          { "pronoun": "él/ella/Ud.", "form": "habla" },
-          { "pronoun": "nosotros", "form": "hablamos" },
-          { "pronoun": "vosotros", "form": "habláis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "hablan" }
+          {
+            "pronoun": "yo",
+            "form": "hablo"
+          },
+          {
+            "pronoun": "tú",
+            "form": "hablas"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "habla"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "hablamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "habláis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "hablan"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "hablé" },
-          { "pronoun": "tú", "form": "hablaste" },
-          { "pronoun": "él/ella/Ud.", "form": "habló" },
-          { "pronoun": "nosotros", "form": "hablamos" },
-          { "pronoun": "vosotros", "form": "hablasteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "hablaron" }
+          {
+            "pronoun": "yo",
+            "form": "hablé"
+          },
+          {
+            "pronoun": "tú",
+            "form": "hablaste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "habló"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "hablamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "hablasteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "hablaron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "hablaba" },
-          { "pronoun": "tú", "form": "hablabas" },
-          { "pronoun": "él/ella/Ud.", "form": "hablaba" },
-          { "pronoun": "nosotros", "form": "hablábamos" },
-          { "pronoun": "vosotros", "form": "hablabais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "hablaban" }
+          {
+            "pronoun": "yo",
+            "form": "hablaba"
+          },
+          {
+            "pronoun": "tú",
+            "form": "hablabas"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "hablaba"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "hablábamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "hablabais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "hablaban"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "hablaré" },
-          { "pronoun": "tú", "form": "hablarás" },
-          { "pronoun": "él/ella/Ud.", "form": "hablará" },
-          { "pronoun": "nosotros", "form": "hablaremos" },
-          { "pronoun": "vosotros", "form": "hablaréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "hablarán" }
+          {
+            "pronoun": "yo",
+            "form": "hablaré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "hablarás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "hablará"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "hablaremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "hablaréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "hablarán"
+          }
         ]
       }
     },
@@ -1135,36 +1220,112 @@
       "pattern": "-er regular",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "como" },
-          { "pronoun": "tú", "form": "comes" },
-          { "pronoun": "él/ella/Ud.", "form": "come" },
-          { "pronoun": "nosotros", "form": "comemos" },
-          { "pronoun": "vosotros", "form": "coméis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "comen" }
+          {
+            "pronoun": "yo",
+            "form": "como"
+          },
+          {
+            "pronoun": "tú",
+            "form": "comes"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "come"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "comemos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "coméis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "comen"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "comí" },
-          { "pronoun": "tú", "form": "comiste" },
-          { "pronoun": "él/ella/Ud.", "form": "comió" },
-          { "pronoun": "nosotros", "form": "comimos" },
-          { "pronoun": "vosotros", "form": "comisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "comieron" }
+          {
+            "pronoun": "yo",
+            "form": "comí"
+          },
+          {
+            "pronoun": "tú",
+            "form": "comiste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "comió"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "comimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "comisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "comieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "comía" },
-          { "pronoun": "tú", "form": "comías" },
-          { "pronoun": "él/ella/Ud.", "form": "comía" },
-          { "pronoun": "nosotros", "form": "comíamos" },
-          { "pronoun": "vosotros", "form": "comíais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "comían" }
+          {
+            "pronoun": "yo",
+            "form": "comía"
+          },
+          {
+            "pronoun": "tú",
+            "form": "comías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "comía"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "comíamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "comíais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "comían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "comeré" },
-          { "pronoun": "tú", "form": "comerás" },
-          { "pronoun": "él/ella/Ud.", "form": "comerá" },
-          { "pronoun": "nosotros", "form": "comeremos" },
-          { "pronoun": "vosotros", "form": "comeréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "comerán" }
+          {
+            "pronoun": "yo",
+            "form": "comeré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "comerás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "comerá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "comeremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "comeréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "comerán"
+          }
         ]
       }
     },
@@ -1176,36 +1337,112 @@
       "pattern": "-ir regular",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "vivo" },
-          { "pronoun": "tú", "form": "vives" },
-          { "pronoun": "él/ella/Ud.", "form": "vive" },
-          { "pronoun": "nosotros", "form": "vivimos" },
-          { "pronoun": "vosotros", "form": "vivís", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "viven" }
+          {
+            "pronoun": "yo",
+            "form": "vivo"
+          },
+          {
+            "pronoun": "tú",
+            "form": "vives"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "vive"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "vivimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "vivís",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "viven"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "viví" },
-          { "pronoun": "tú", "form": "viviste" },
-          { "pronoun": "él/ella/Ud.", "form": "vivió" },
-          { "pronoun": "nosotros", "form": "vivimos" },
-          { "pronoun": "vosotros", "form": "vivisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "vivieron" }
+          {
+            "pronoun": "yo",
+            "form": "viví"
+          },
+          {
+            "pronoun": "tú",
+            "form": "viviste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "vivió"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "vivimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "vivisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "vivieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "vivía" },
-          { "pronoun": "tú", "form": "vivías" },
-          { "pronoun": "él/ella/Ud.", "form": "vivía" },
-          { "pronoun": "nosotros", "form": "vivíamos" },
-          { "pronoun": "vosotros", "form": "vivíais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "vivían" }
+          {
+            "pronoun": "yo",
+            "form": "vivía"
+          },
+          {
+            "pronoun": "tú",
+            "form": "vivías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "vivía"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "vivíamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "vivíais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "vivían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "viviré" },
-          { "pronoun": "tú", "form": "vivirás" },
-          { "pronoun": "él/ella/Ud.", "form": "vivirá" },
-          { "pronoun": "nosotros", "form": "viviremos" },
-          { "pronoun": "vosotros", "form": "viviréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "vivirán" }
+          {
+            "pronoun": "yo",
+            "form": "viviré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "vivirás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "vivirá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "viviremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "viviréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "vivirán"
+          }
         ]
       }
     },
@@ -1217,36 +1454,112 @@
       "pattern": "-ar regular",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "estudio" },
-          { "pronoun": "tú", "form": "estudias" },
-          { "pronoun": "él/ella/Ud.", "form": "estudia" },
-          { "pronoun": "nosotros", "form": "estudiamos" },
-          { "pronoun": "vosotros", "form": "estudiáis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "estudian" }
+          {
+            "pronoun": "yo",
+            "form": "estudio"
+          },
+          {
+            "pronoun": "tú",
+            "form": "estudias"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "estudia"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "estudiamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "estudiáis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "estudian"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "estudié" },
-          { "pronoun": "tú", "form": "estudiaste" },
-          { "pronoun": "él/ella/Ud.", "form": "estudió" },
-          { "pronoun": "nosotros", "form": "estudiamos" },
-          { "pronoun": "vosotros", "form": "estudiasteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "estudiaron" }
+          {
+            "pronoun": "yo",
+            "form": "estudié"
+          },
+          {
+            "pronoun": "tú",
+            "form": "estudiaste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "estudió"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "estudiamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "estudiasteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "estudiaron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "estudiaba" },
-          { "pronoun": "tú", "form": "estudiabas" },
-          { "pronoun": "él/ella/Ud.", "form": "estudiaba" },
-          { "pronoun": "nosotros", "form": "estudiábamos" },
-          { "pronoun": "vosotros", "form": "estudiabais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "estudiaban" }
+          {
+            "pronoun": "yo",
+            "form": "estudiaba"
+          },
+          {
+            "pronoun": "tú",
+            "form": "estudiabas"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "estudiaba"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "estudiábamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "estudiabais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "estudiaban"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "estudiaré" },
-          { "pronoun": "tú", "form": "estudiarás" },
-          { "pronoun": "él/ella/Ud.", "form": "estudiará" },
-          { "pronoun": "nosotros", "form": "estudiaremos" },
-          { "pronoun": "vosotros", "form": "estudiaréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "estudiarán" }
+          {
+            "pronoun": "yo",
+            "form": "estudiaré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "estudiarás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "estudiará"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "estudiaremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "estudiaréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "estudiarán"
+          }
         ]
       }
     },
@@ -1258,36 +1571,112 @@
       "pattern": "-er regular",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "bebo" },
-          { "pronoun": "tú", "form": "bebes" },
-          { "pronoun": "él/ella/Ud.", "form": "bebe" },
-          { "pronoun": "nosotros", "form": "bebemos" },
-          { "pronoun": "vosotros", "form": "bebéis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "beben" }
+          {
+            "pronoun": "yo",
+            "form": "bebo"
+          },
+          {
+            "pronoun": "tú",
+            "form": "bebes"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "bebe"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "bebemos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "bebéis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "beben"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "bebí" },
-          { "pronoun": "tú", "form": "bebiste" },
-          { "pronoun": "él/ella/Ud.", "form": "bebió" },
-          { "pronoun": "nosotros", "form": "bebimos" },
-          { "pronoun": "vosotros", "form": "bebisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "bebieron" }
+          {
+            "pronoun": "yo",
+            "form": "bebí"
+          },
+          {
+            "pronoun": "tú",
+            "form": "bebiste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "bebió"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "bebimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "bebisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "bebieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "bebía" },
-          { "pronoun": "tú", "form": "bebías" },
-          { "pronoun": "él/ella/Ud.", "form": "bebía" },
-          { "pronoun": "nosotros", "form": "bebíamos" },
-          { "pronoun": "vosotros", "form": "bebíais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "bebían" }
+          {
+            "pronoun": "yo",
+            "form": "bebía"
+          },
+          {
+            "pronoun": "tú",
+            "form": "bebías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "bebía"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "bebíamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "bebíais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "bebían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "beberé" },
-          { "pronoun": "tú", "form": "beberás" },
-          { "pronoun": "él/ella/Ud.", "form": "beberá" },
-          { "pronoun": "nosotros", "form": "beberemos" },
-          { "pronoun": "vosotros", "form": "beberéis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "beberán" }
+          {
+            "pronoun": "yo",
+            "form": "beberé"
+          },
+          {
+            "pronoun": "tú",
+            "form": "beberás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "beberá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "beberemos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "beberéis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "beberán"
+          }
         ]
       }
     },
@@ -1299,36 +1688,112 @@
       "pattern": "-ir regular",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "abro" },
-          { "pronoun": "tú", "form": "abres" },
-          { "pronoun": "él/ella/Ud.", "form": "abre" },
-          { "pronoun": "nosotros", "form": "abrimos" },
-          { "pronoun": "vosotros", "form": "abrís", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "abren" }
+          {
+            "pronoun": "yo",
+            "form": "abro"
+          },
+          {
+            "pronoun": "tú",
+            "form": "abres"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "abre"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "abrimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "abrís",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "abren"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "abrí" },
-          { "pronoun": "tú", "form": "abriste" },
-          { "pronoun": "él/ella/Ud.", "form": "abrió" },
-          { "pronoun": "nosotros", "form": "abrimos" },
-          { "pronoun": "vosotros", "form": "abristeis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "abrieron" }
+          {
+            "pronoun": "yo",
+            "form": "abrí"
+          },
+          {
+            "pronoun": "tú",
+            "form": "abriste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "abrió"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "abrimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "abristeis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "abrieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "abría" },
-          { "pronoun": "tú", "form": "abrías" },
-          { "pronoun": "él/ella/Ud.", "form": "abría" },
-          { "pronoun": "nosotros", "form": "abríamos" },
-          { "pronoun": "vosotros", "form": "abríais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "abrían" }
+          {
+            "pronoun": "yo",
+            "form": "abría"
+          },
+          {
+            "pronoun": "tú",
+            "form": "abrías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "abría"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "abríamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "abríais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "abrían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "abriré" },
-          { "pronoun": "tú", "form": "abrirás" },
-          { "pronoun": "él/ella/Ud.", "form": "abrirá" },
-          { "pronoun": "nosotros", "form": "abriremos" },
-          { "pronoun": "vosotros", "form": "abriréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "abrirán" }
+          {
+            "pronoun": "yo",
+            "form": "abriré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "abrirás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "abrirá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "abriremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "abriréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "abrirán"
+          }
         ]
       }
     },
@@ -1340,36 +1805,112 @@
       "pattern": "-ar regular",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "trabajo" },
-          { "pronoun": "tú", "form": "trabajas" },
-          { "pronoun": "él/ella/Ud.", "form": "trabaja" },
-          { "pronoun": "nosotros", "form": "trabajamos" },
-          { "pronoun": "vosotros", "form": "trabajáis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "trabajan" }
+          {
+            "pronoun": "yo",
+            "form": "trabajo"
+          },
+          {
+            "pronoun": "tú",
+            "form": "trabajas"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "trabaja"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "trabajamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "trabajáis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "trabajan"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "trabajé" },
-          { "pronoun": "tú", "form": "trabajaste" },
-          { "pronoun": "él/ella/Ud.", "form": "trabajó" },
-          { "pronoun": "nosotros", "form": "trabajamos" },
-          { "pronoun": "vosotros", "form": "trabajasteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "trabajaron" }
+          {
+            "pronoun": "yo",
+            "form": "trabajé"
+          },
+          {
+            "pronoun": "tú",
+            "form": "trabajaste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "trabajó"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "trabajamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "trabajasteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "trabajaron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "trabajaba" },
-          { "pronoun": "tú", "form": "trabajabas" },
-          { "pronoun": "él/ella/Ud.", "form": "trabajaba" },
-          { "pronoun": "nosotros", "form": "trabajábamos" },
-          { "pronoun": "vosotros", "form": "trabajabais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "trabajaban" }
+          {
+            "pronoun": "yo",
+            "form": "trabajaba"
+          },
+          {
+            "pronoun": "tú",
+            "form": "trabajabas"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "trabajaba"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "trabajábamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "trabajabais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "trabajaban"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "trabajaré" },
-          { "pronoun": "tú", "form": "trabajarás" },
-          { "pronoun": "él/ella/Ud.", "form": "trabajará" },
-          { "pronoun": "nosotros", "form": "trabajaremos" },
-          { "pronoun": "vosotros", "form": "trabajaréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "trabajarán" }
+          {
+            "pronoun": "yo",
+            "form": "trabajaré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "trabajarás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "trabajará"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "trabajaremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "trabajaréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "trabajarán"
+          }
         ]
       }
     },
@@ -1381,36 +1922,112 @@
       "pattern": "-ir regular",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "escribo" },
-          { "pronoun": "tú", "form": "escribes" },
-          { "pronoun": "él/ella/Ud.", "form": "escribe" },
-          { "pronoun": "nosotros", "form": "escribimos" },
-          { "pronoun": "vosotros", "form": "escribís", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "escriben" }
+          {
+            "pronoun": "yo",
+            "form": "escribo"
+          },
+          {
+            "pronoun": "tú",
+            "form": "escribes"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "escribe"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "escribimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "escribís",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "escriben"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "escribí" },
-          { "pronoun": "tú", "form": "escribiste" },
-          { "pronoun": "él/ella/Ud.", "form": "escribió" },
-          { "pronoun": "nosotros", "form": "escribimos" },
-          { "pronoun": "vosotros", "form": "escribisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "escribieron" }
+          {
+            "pronoun": "yo",
+            "form": "escribí"
+          },
+          {
+            "pronoun": "tú",
+            "form": "escribiste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "escribió"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "escribimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "escribisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "escribieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "escribía" },
-          { "pronoun": "tú", "form": "escribías" },
-          { "pronoun": "él/ella/Ud.", "form": "escribía" },
-          { "pronoun": "nosotros", "form": "escribíamos" },
-          { "pronoun": "vosotros", "form": "escribíais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "escribían" }
+          {
+            "pronoun": "yo",
+            "form": "escribía"
+          },
+          {
+            "pronoun": "tú",
+            "form": "escribías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "escribía"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "escribíamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "escribíais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "escribían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "escribiré" },
-          { "pronoun": "tú", "form": "escribirás" },
-          { "pronoun": "él/ella/Ud.", "form": "escribirá" },
-          { "pronoun": "nosotros", "form": "escribiremos" },
-          { "pronoun": "vosotros", "form": "escribiréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "escribirán" }
+          {
+            "pronoun": "yo",
+            "form": "escribiré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "escribirás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "escribirá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "escribiremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "escribiréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "escribirán"
+          }
         ]
       }
     },
@@ -1422,36 +2039,112 @@
       "pattern": "irregular (suppletive)",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "soy" },
-          { "pronoun": "tú", "form": "eres" },
-          { "pronoun": "él/ella/Ud.", "form": "es" },
-          { "pronoun": "nosotros", "form": "somos" },
-          { "pronoun": "vosotros", "form": "sois", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "son" }
+          {
+            "pronoun": "yo",
+            "form": "soy"
+          },
+          {
+            "pronoun": "tú",
+            "form": "eres"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "es"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "somos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "sois",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "son"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "fui" },
-          { "pronoun": "tú", "form": "fuiste" },
-          { "pronoun": "él/ella/Ud.", "form": "fue" },
-          { "pronoun": "nosotros", "form": "fuimos" },
-          { "pronoun": "vosotros", "form": "fuisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "fueron" }
+          {
+            "pronoun": "yo",
+            "form": "fui"
+          },
+          {
+            "pronoun": "tú",
+            "form": "fuiste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "fue"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "fuimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "fuisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "fueron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "era" },
-          { "pronoun": "tú", "form": "eras" },
-          { "pronoun": "él/ella/Ud.", "form": "era" },
-          { "pronoun": "nosotros", "form": "éramos" },
-          { "pronoun": "vosotros", "form": "erais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "eran" }
+          {
+            "pronoun": "yo",
+            "form": "era"
+          },
+          {
+            "pronoun": "tú",
+            "form": "eras"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "era"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "éramos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "erais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "eran"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "seré" },
-          { "pronoun": "tú", "form": "serás" },
-          { "pronoun": "él/ella/Ud.", "form": "será" },
-          { "pronoun": "nosotros", "form": "seremos" },
-          { "pronoun": "vosotros", "form": "seréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "serán" }
+          {
+            "pronoun": "yo",
+            "form": "seré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "serás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "será"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "seremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "seréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "serán"
+          }
         ]
       }
     },
@@ -1463,36 +2156,112 @@
       "pattern": "irregular (-oy, uv-stem preterite)",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "estoy" },
-          { "pronoun": "tú", "form": "estás" },
-          { "pronoun": "él/ella/Ud.", "form": "está" },
-          { "pronoun": "nosotros", "form": "estamos" },
-          { "pronoun": "vosotros", "form": "estáis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "están" }
+          {
+            "pronoun": "yo",
+            "form": "estoy"
+          },
+          {
+            "pronoun": "tú",
+            "form": "estás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "está"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "estamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "estáis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "están"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "estuve" },
-          { "pronoun": "tú", "form": "estuviste" },
-          { "pronoun": "él/ella/Ud.", "form": "estuvo" },
-          { "pronoun": "nosotros", "form": "estuvimos" },
-          { "pronoun": "vosotros", "form": "estuvisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "estuvieron" }
+          {
+            "pronoun": "yo",
+            "form": "estuve"
+          },
+          {
+            "pronoun": "tú",
+            "form": "estuviste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "estuvo"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "estuvimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "estuvisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "estuvieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "estaba" },
-          { "pronoun": "tú", "form": "estabas" },
-          { "pronoun": "él/ella/Ud.", "form": "estaba" },
-          { "pronoun": "nosotros", "form": "estábamos" },
-          { "pronoun": "vosotros", "form": "estabais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "estaban" }
+          {
+            "pronoun": "yo",
+            "form": "estaba"
+          },
+          {
+            "pronoun": "tú",
+            "form": "estabas"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "estaba"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "estábamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "estabais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "estaban"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "estaré" },
-          { "pronoun": "tú", "form": "estarás" },
-          { "pronoun": "él/ella/Ud.", "form": "estará" },
-          { "pronoun": "nosotros", "form": "estaremos" },
-          { "pronoun": "vosotros", "form": "estaréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "estarán" }
+          {
+            "pronoun": "yo",
+            "form": "estaré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "estarás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "estará"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "estaremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "estaréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "estarán"
+          }
         ]
       }
     },
@@ -1504,36 +2273,112 @@
       "pattern": "go-verb, e→ie, uv-stem preterite, d-epenthetic future",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "tengo" },
-          { "pronoun": "tú", "form": "tienes" },
-          { "pronoun": "él/ella/Ud.", "form": "tiene" },
-          { "pronoun": "nosotros", "form": "tenemos" },
-          { "pronoun": "vosotros", "form": "tenéis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "tienen" }
+          {
+            "pronoun": "yo",
+            "form": "tengo"
+          },
+          {
+            "pronoun": "tú",
+            "form": "tienes"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "tiene"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "tenemos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "tenéis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "tienen"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "tuve" },
-          { "pronoun": "tú", "form": "tuviste" },
-          { "pronoun": "él/ella/Ud.", "form": "tuvo" },
-          { "pronoun": "nosotros", "form": "tuvimos" },
-          { "pronoun": "vosotros", "form": "tuvisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "tuvieron" }
+          {
+            "pronoun": "yo",
+            "form": "tuve"
+          },
+          {
+            "pronoun": "tú",
+            "form": "tuviste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "tuvo"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "tuvimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "tuvisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "tuvieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "tenía" },
-          { "pronoun": "tú", "form": "tenías" },
-          { "pronoun": "él/ella/Ud.", "form": "tenía" },
-          { "pronoun": "nosotros", "form": "teníamos" },
-          { "pronoun": "vosotros", "form": "teníais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "tenían" }
+          {
+            "pronoun": "yo",
+            "form": "tenía"
+          },
+          {
+            "pronoun": "tú",
+            "form": "tenías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "tenía"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "teníamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "teníais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "tenían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "tendré" },
-          { "pronoun": "tú", "form": "tendrás" },
-          { "pronoun": "él/ella/Ud.", "form": "tendrá" },
-          { "pronoun": "nosotros", "form": "tendremos" },
-          { "pronoun": "vosotros", "form": "tendréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "tendrán" }
+          {
+            "pronoun": "yo",
+            "form": "tendré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "tendrás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "tendrá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "tendremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "tendréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "tendrán"
+          }
         ]
       }
     },
@@ -1545,36 +2390,112 @@
       "pattern": "irregular (suppletive v-/fu-/ib-)",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "voy" },
-          { "pronoun": "tú", "form": "vas" },
-          { "pronoun": "él/ella/Ud.", "form": "va" },
-          { "pronoun": "nosotros", "form": "vamos" },
-          { "pronoun": "vosotros", "form": "vais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "van" }
+          {
+            "pronoun": "yo",
+            "form": "voy"
+          },
+          {
+            "pronoun": "tú",
+            "form": "vas"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "va"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "vamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "vais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "van"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "fui" },
-          { "pronoun": "tú", "form": "fuiste" },
-          { "pronoun": "él/ella/Ud.", "form": "fue" },
-          { "pronoun": "nosotros", "form": "fuimos" },
-          { "pronoun": "vosotros", "form": "fuisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "fueron" }
+          {
+            "pronoun": "yo",
+            "form": "fui"
+          },
+          {
+            "pronoun": "tú",
+            "form": "fuiste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "fue"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "fuimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "fuisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "fueron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "iba" },
-          { "pronoun": "tú", "form": "ibas" },
-          { "pronoun": "él/ella/Ud.", "form": "iba" },
-          { "pronoun": "nosotros", "form": "íbamos" },
-          { "pronoun": "vosotros", "form": "ibais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "iban" }
+          {
+            "pronoun": "yo",
+            "form": "iba"
+          },
+          {
+            "pronoun": "tú",
+            "form": "ibas"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "iba"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "íbamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "ibais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "iban"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "iré" },
-          { "pronoun": "tú", "form": "irás" },
-          { "pronoun": "él/ella/Ud.", "form": "irá" },
-          { "pronoun": "nosotros", "form": "iremos" },
-          { "pronoun": "vosotros", "form": "iréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "irán" }
+          {
+            "pronoun": "yo",
+            "form": "iré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "irás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "irá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "iremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "iréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "irán"
+          }
         ]
       }
     },
@@ -1586,36 +2507,112 @@
       "pattern": "go-verb, i-stem preterite, har- future",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "hago" },
-          { "pronoun": "tú", "form": "haces" },
-          { "pronoun": "él/ella/Ud.", "form": "hace" },
-          { "pronoun": "nosotros", "form": "hacemos" },
-          { "pronoun": "vosotros", "form": "hacéis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "hacen" }
+          {
+            "pronoun": "yo",
+            "form": "hago"
+          },
+          {
+            "pronoun": "tú",
+            "form": "haces"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "hace"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "hacemos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "hacéis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "hacen"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "hice" },
-          { "pronoun": "tú", "form": "hiciste" },
-          { "pronoun": "él/ella/Ud.", "form": "hizo" },
-          { "pronoun": "nosotros", "form": "hicimos" },
-          { "pronoun": "vosotros", "form": "hicisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "hicieron" }
+          {
+            "pronoun": "yo",
+            "form": "hice"
+          },
+          {
+            "pronoun": "tú",
+            "form": "hiciste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "hizo"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "hicimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "hicisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "hicieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "hacía" },
-          { "pronoun": "tú", "form": "hacías" },
-          { "pronoun": "él/ella/Ud.", "form": "hacía" },
-          { "pronoun": "nosotros", "form": "hacíamos" },
-          { "pronoun": "vosotros", "form": "hacíais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "hacían" }
+          {
+            "pronoun": "yo",
+            "form": "hacía"
+          },
+          {
+            "pronoun": "tú",
+            "form": "hacías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "hacía"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "hacíamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "hacíais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "hacían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "haré" },
-          { "pronoun": "tú", "form": "harás" },
-          { "pronoun": "él/ella/Ud.", "form": "hará" },
-          { "pronoun": "nosotros", "form": "haremos" },
-          { "pronoun": "vosotros", "form": "haréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "harán" }
+          {
+            "pronoun": "yo",
+            "form": "haré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "harás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "hará"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "haremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "haréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "harán"
+          }
         ]
       }
     },
@@ -1627,36 +2624,112 @@
       "pattern": "o→ue, u-stem preterite, podr- future",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "puedo" },
-          { "pronoun": "tú", "form": "puedes" },
-          { "pronoun": "él/ella/Ud.", "form": "puede" },
-          { "pronoun": "nosotros", "form": "podemos" },
-          { "pronoun": "vosotros", "form": "podéis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "pueden" }
+          {
+            "pronoun": "yo",
+            "form": "puedo"
+          },
+          {
+            "pronoun": "tú",
+            "form": "puedes"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "puede"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "podemos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "podéis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "pueden"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "pude" },
-          { "pronoun": "tú", "form": "pudiste" },
-          { "pronoun": "él/ella/Ud.", "form": "pudo" },
-          { "pronoun": "nosotros", "form": "pudimos" },
-          { "pronoun": "vosotros", "form": "pudisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "pudieron" }
+          {
+            "pronoun": "yo",
+            "form": "pude"
+          },
+          {
+            "pronoun": "tú",
+            "form": "pudiste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "pudo"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "pudimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "pudisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "pudieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "podía" },
-          { "pronoun": "tú", "form": "podías" },
-          { "pronoun": "él/ella/Ud.", "form": "podía" },
-          { "pronoun": "nosotros", "form": "podíamos" },
-          { "pronoun": "vosotros", "form": "podíais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "podían" }
+          {
+            "pronoun": "yo",
+            "form": "podía"
+          },
+          {
+            "pronoun": "tú",
+            "form": "podías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "podía"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "podíamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "podíais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "podían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "podré" },
-          { "pronoun": "tú", "form": "podrás" },
-          { "pronoun": "él/ella/Ud.", "form": "podrá" },
-          { "pronoun": "nosotros", "form": "podremos" },
-          { "pronoun": "vosotros", "form": "podréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "podrán" }
+          {
+            "pronoun": "yo",
+            "form": "podré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "podrás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "podrá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "podremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "podréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "podrán"
+          }
         ]
       }
     },
@@ -1668,36 +2741,112 @@
       "pattern": "go-verb, e→i, j-stem preterite, dir- future",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "digo" },
-          { "pronoun": "tú", "form": "dices" },
-          { "pronoun": "él/ella/Ud.", "form": "dice" },
-          { "pronoun": "nosotros", "form": "decimos" },
-          { "pronoun": "vosotros", "form": "decís", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "dicen" }
+          {
+            "pronoun": "yo",
+            "form": "digo"
+          },
+          {
+            "pronoun": "tú",
+            "form": "dices"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "dice"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "decimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "decís",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "dicen"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "dije" },
-          { "pronoun": "tú", "form": "dijiste" },
-          { "pronoun": "él/ella/Ud.", "form": "dijo" },
-          { "pronoun": "nosotros", "form": "dijimos" },
-          { "pronoun": "vosotros", "form": "dijisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "dijeron" }
+          {
+            "pronoun": "yo",
+            "form": "dije"
+          },
+          {
+            "pronoun": "tú",
+            "form": "dijiste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "dijo"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "dijimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "dijisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "dijeron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "decía" },
-          { "pronoun": "tú", "form": "decías" },
-          { "pronoun": "él/ella/Ud.", "form": "decía" },
-          { "pronoun": "nosotros", "form": "decíamos" },
-          { "pronoun": "vosotros", "form": "decíais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "decían" }
+          {
+            "pronoun": "yo",
+            "form": "decía"
+          },
+          {
+            "pronoun": "tú",
+            "form": "decías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "decía"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "decíamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "decíais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "decían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "diré" },
-          { "pronoun": "tú", "form": "dirás" },
-          { "pronoun": "él/ella/Ud.", "form": "dirá" },
-          { "pronoun": "nosotros", "form": "diremos" },
-          { "pronoun": "vosotros", "form": "diréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "dirán" }
+          {
+            "pronoun": "yo",
+            "form": "diré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "dirás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "dirá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "diremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "diréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "dirán"
+          }
         ]
       }
     },
@@ -1709,36 +2858,112 @@
       "pattern": "e→ie, i-stem preterite, querr- future",
       "conjugations": {
         "present": [
-          { "pronoun": "yo", "form": "quiero" },
-          { "pronoun": "tú", "form": "quieres" },
-          { "pronoun": "él/ella/Ud.", "form": "quiere" },
-          { "pronoun": "nosotros", "form": "queremos" },
-          { "pronoun": "vosotros", "form": "queréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "quieren" }
+          {
+            "pronoun": "yo",
+            "form": "quiero"
+          },
+          {
+            "pronoun": "tú",
+            "form": "quieres"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "quiere"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "queremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "queréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "quieren"
+          }
         ],
         "past": [
-          { "pronoun": "yo", "form": "quise" },
-          { "pronoun": "tú", "form": "quisiste" },
-          { "pronoun": "él/ella/Ud.", "form": "quiso" },
-          { "pronoun": "nosotros", "form": "quisimos" },
-          { "pronoun": "vosotros", "form": "quisisteis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "quisieron" }
+          {
+            "pronoun": "yo",
+            "form": "quise"
+          },
+          {
+            "pronoun": "tú",
+            "form": "quisiste"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "quiso"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "quisimos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "quisisteis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "quisieron"
+          }
         ],
         "imperfect": [
-          { "pronoun": "yo", "form": "quería" },
-          { "pronoun": "tú", "form": "querías" },
-          { "pronoun": "él/ella/Ud.", "form": "quería" },
-          { "pronoun": "nosotros", "form": "queríamos" },
-          { "pronoun": "vosotros", "form": "queríais", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "querían" }
+          {
+            "pronoun": "yo",
+            "form": "quería"
+          },
+          {
+            "pronoun": "tú",
+            "form": "querías"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "quería"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "queríamos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "queríais",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "querían"
+          }
         ],
         "future": [
-          { "pronoun": "yo", "form": "querré" },
-          { "pronoun": "tú", "form": "querrás" },
-          { "pronoun": "él/ella/Ud.", "form": "querrá" },
-          { "pronoun": "nosotros", "form": "querremos" },
-          { "pronoun": "vosotros", "form": "querréis", "isVosotros": true },
-          { "pronoun": "ellos/ellas/Uds.", "form": "querrán" }
+          {
+            "pronoun": "yo",
+            "form": "querré"
+          },
+          {
+            "pronoun": "tú",
+            "form": "querrás"
+          },
+          {
+            "pronoun": "él/ella/Ud.",
+            "form": "querrá"
+          },
+          {
+            "pronoun": "nosotros",
+            "form": "querremos"
+          },
+          {
+            "pronoun": "vosotros",
+            "form": "querréis",
+            "isVosotros": true
+          },
+          {
+            "pronoun": "ellos/ellas/Uds.",
+            "form": "querrán"
+          }
         ]
       }
     }
@@ -1748,160 +2973,382 @@
       "id": "es-sent-01",
       "english": "Where is the train station?",
       "target": "¿Dónde está la estación de tren?",
-      "tokens": ["¿Dónde", "está", "la", "estación", "de", "tren?"],
-      "distractors": ["es", "el", "para"],
+      "tokens": [
+        "¿Dónde",
+        "está",
+        "la",
+        "estación",
+        "de",
+        "tren?"
+      ],
+      "distractors": [
+        "es",
+        "el",
+        "para"
+      ],
       "grammarNote": "Use estar (not ser) for physical locations."
     },
     {
       "id": "es-sent-02",
       "english": "I would like a table for two, please.",
       "target": "Quisiera una mesa para dos, por favor.",
-      "tokens": ["Quisiera", "una", "mesa", "para", "dos,", "por", "favor."],
-      "distractors": ["por", "un", "quiero"],
+      "tokens": [
+        "Quisiera",
+        "una",
+        "mesa",
+        "para",
+        "dos,",
+        "por",
+        "favor."
+      ],
+      "distractors": [
+        "por",
+        "un",
+        "quiero"
+      ],
       "grammarNote": "Quisiera is a polite imperfect subjunctive form used when ordering or requesting."
     },
     {
       "id": "es-sent-03",
       "english": "My sister is a doctor in Madrid.",
       "target": "Mi hermana es médica en Madrid.",
-      "tokens": ["Mi", "hermana", "es", "médica", "en", "Madrid."],
-      "distractors": ["está", "un", "de"],
+      "tokens": [
+        "Mi",
+        "hermana",
+        "es",
+        "médica",
+        "en",
+        "Madrid."
+      ],
+      "distractors": [
+        "está",
+        "un",
+        "de"
+      ],
       "grammarNote": "Professions use ser without an indefinite article (es médica)."
     },
     {
       "id": "es-sent-04",
       "english": "Yesterday we ate at a small restaurant.",
       "target": "Ayer comimos en un restaurante pequeño.",
-      "tokens": ["Ayer", "comimos", "en", "un", "restaurante", "pequeño."],
-      "distractors": ["comíamos", "una", "grande"],
+      "tokens": [
+        "Ayer",
+        "comimos",
+        "en",
+        "un",
+        "restaurante",
+        "pequeño."
+      ],
+      "distractors": [
+        "comíamos",
+        "una",
+        "grande"
+      ],
       "grammarNote": "Completed past actions with ayer take the preterite (comimos); adjectives usually follow the noun."
     },
     {
       "id": "es-sent-05",
       "english": "I really like Spanish food.",
       "target": "Me gusta mucho la comida española.",
-      "tokens": ["Me", "gusta", "mucho", "la", "comida", "española."],
-      "distractors": ["gustan", "muy", "el"],
+      "tokens": [
+        "Me",
+        "gusta",
+        "mucho",
+        "la",
+        "comida",
+        "española."
+      ],
+      "distractors": [
+        "gustan",
+        "muy",
+        "el"
+      ],
       "grammarNote": "Gustar agrees with the subject (la comida -> gusta); use mucho, not muy, with verbs."
     },
     {
       "id": "es-sent-06",
       "english": "Can you speak a little more slowly?",
       "target": "¿Puedes hablar un poco más despacio?",
-      "tokens": ["¿Puedes", "hablar", "un", "poco", "más", "despacio?"],
-      "distractors": ["hablas", "muy", "menos"],
+      "tokens": [
+        "¿Puedes",
+        "hablar",
+        "un",
+        "poco",
+        "más",
+        "despacio?"
+      ],
+      "distractors": [
+        "hablas",
+        "muy",
+        "menos"
+      ],
       "grammarNote": "Poder + infinitive expresses ability or polite requests."
     },
     {
       "id": "es-sent-07",
       "english": "We are going to the beach tomorrow morning.",
       "target": "Vamos a la playa mañana por la mañana.",
-      "tokens": ["Vamos", "a", "la", "playa", "mañana", "por", "la", "mañana."],
-      "distractors": ["para", "el", "ayer"],
+      "tokens": [
+        "Vamos",
+        "a",
+        "la",
+        "playa",
+        "mañana",
+        "por",
+        "la",
+        "mañana."
+      ],
+      "distractors": [
+        "para",
+        "el",
+        "ayer"
+      ],
       "grammarNote": "Use por + part of the day (por la mañana) for general times of day."
     },
     {
       "id": "es-sent-08",
       "english": "I don't have time right now.",
       "target": "No tengo tiempo ahora mismo.",
-      "tokens": ["No", "tengo", "tiempo", "ahora", "mismo."],
-      "distractors": ["estoy", "nunca", "luego"],
+      "tokens": [
+        "No",
+        "tengo",
+        "tiempo",
+        "ahora",
+        "mismo."
+      ],
+      "distractors": [
+        "estoy",
+        "nunca",
+        "luego"
+      ],
       "grammarNote": "Place no directly before the conjugated verb."
     },
     {
       "id": "es-sent-09",
       "english": "They lived in Mexico for three years.",
       "target": "Ellos vivieron en México durante tres años.",
-      "tokens": ["Ellos", "vivieron", "en", "México", "durante", "tres", "años."],
-      "distractors": ["vivían", "para", "desde"],
+      "tokens": [
+        "Ellos",
+        "vivieron",
+        "en",
+        "México",
+        "durante",
+        "tres",
+        "años."
+      ],
+      "distractors": [
+        "vivían",
+        "para",
+        "desde"
+      ],
       "grammarNote": "A bounded time period in the past uses the preterite (vivieron)."
     },
     {
       "id": "es-sent-10",
       "english": "How much does a round-trip ticket cost?",
       "target": "¿Cuánto cuesta un billete de ida y vuelta?",
-      "tokens": ["¿Cuánto", "cuesta", "un", "billete", "de", "ida", "y", "vuelta?"],
-      "distractors": ["cuestan", "por", "o"],
+      "tokens": [
+        "¿Cuánto",
+        "cuesta",
+        "un",
+        "billete",
+        "de",
+        "ida",
+        "y",
+        "vuelta?"
+      ],
+      "distractors": [
+        "cuestan",
+        "por",
+        "o"
+      ],
       "grammarNote": "Ida y vuelta is the fixed idiom for round-trip."
     },
     {
       "id": "es-sent-11",
       "english": "When I was a child, I played in the park.",
       "target": "Cuando era niño, jugaba en el parque.",
-      "tokens": ["Cuando", "era", "niño,", "jugaba", "en", "el", "parque."],
-      "distractors": ["fui", "jugué", "estaba"],
+      "tokens": [
+        "Cuando",
+        "era",
+        "niño,",
+        "jugaba",
+        "en",
+        "el",
+        "parque."
+      ],
+      "distractors": [
+        "fui",
+        "jugué",
+        "estaba"
+      ],
       "grammarNote": "Habitual past actions and background descriptions use the imperfect (era, jugaba)."
     },
     {
       "id": "es-sent-12",
       "english": "I am studying Spanish in order to travel.",
       "target": "Estudio español para viajar.",
-      "tokens": ["Estudio", "español", "para", "viajar."],
-      "distractors": ["por", "viajando", "a"],
+      "tokens": [
+        "Estudio",
+        "español",
+        "para",
+        "viajar."
+      ],
+      "distractors": [
+        "por",
+        "viajando",
+        "a"
+      ],
       "grammarNote": "Use para + infinitive to express purpose ('in order to')."
     },
     {
       "id": "es-sent-13",
       "english": "Could you bring us the bill, please?",
       "target": "¿Nos puede traer la cuenta, por favor?",
-      "tokens": ["¿Nos", "puede", "traer", "la", "cuenta,", "por", "favor?"],
-      "distractors": ["trae", "el", "para"],
+      "tokens": [
+        "¿Nos",
+        "puede",
+        "traer",
+        "la",
+        "cuenta,",
+        "por",
+        "favor?"
+      ],
+      "distractors": [
+        "trae",
+        "el",
+        "para"
+      ],
       "grammarNote": "Indirect object pronouns (nos) precede the conjugated verb."
     },
     {
       "id": "es-sent-14",
       "english": "I want to leave, but it is raining.",
       "target": "Quiero salir, pero está lloviendo.",
-      "tokens": ["Quiero", "salir,", "pero", "está", "lloviendo."],
-      "distractors": ["sino", "es", "salgo"],
+      "tokens": [
+        "Quiero",
+        "salir,",
+        "pero",
+        "está",
+        "lloviendo."
+      ],
+      "distractors": [
+        "sino",
+        "es",
+        "salgo"
+      ],
       "grammarNote": "Use estar + gerund (-ando/-iendo) for actions happening right now."
     },
     {
       "id": "es-sent-15",
       "english": "Next year I will live in Valencia.",
       "target": "El próximo año viviré en Valencia.",
-      "tokens": ["El", "próximo", "año", "viviré", "en", "Valencia."],
-      "distractors": ["vivía", "la", "pasado"],
+      "tokens": [
+        "El",
+        "próximo",
+        "año",
+        "viviré",
+        "en",
+        "Valencia."
+      ],
+      "distractors": [
+        "vivía",
+        "la",
+        "pasado"
+      ],
       "grammarNote": "The simple future (viviré) attaches endings directly to the infinitive."
     },
     {
       "id": "es-sent-16",
       "english": "I have lived here since last year.",
       "target": "Vivo aquí desde el año pasado.",
-      "tokens": ["Vivo", "aquí", "desde", "el", "año", "pasado."],
-      "distractors": ["hasta", "allí", "próximo"],
+      "tokens": [
+        "Vivo",
+        "aquí",
+        "desde",
+        "el",
+        "año",
+        "pasado."
+      ],
+      "distractors": [
+        "hasta",
+        "allí",
+        "próximo"
+      ],
       "grammarNote": "Spanish uses present tense + desde for an action that started in the past and continues."
     },
     {
       "id": "es-sent-17",
       "english": "Thank you very much for your help.",
       "target": "Muchas gracias por tu ayuda.",
-      "tokens": ["Muchas", "gracias", "por", "tu", "ayuda."],
-      "distractors": ["para", "Muchos", "su"],
+      "tokens": [
+        "Muchas",
+        "gracias",
+        "por",
+        "tu",
+        "ayuda."
+      ],
+      "distractors": [
+        "para",
+        "Muchos",
+        "su"
+      ],
       "grammarNote": "Gratitude and reasons take por (gracias por); gracias is feminine plural (muchas)."
     },
     {
       "id": "es-sent-18",
       "english": "She always drinks coffee without sugar.",
       "target": "Ella siempre bebe café sin azúcar.",
-      "tokens": ["Ella", "siempre", "bebe", "café", "sin", "azúcar."],
-      "distractors": ["con", "nunca", "beben"],
+      "tokens": [
+        "Ella",
+        "siempre",
+        "bebe",
+        "café",
+        "sin",
+        "azúcar."
+      ],
+      "distractors": [
+        "con",
+        "nunca",
+        "beben"
+      ],
       "grammarNote": "Sin means 'without' and takes no article before uncountable nouns like azúcar."
     },
     {
       "id": "es-sent-19",
       "english": "We arrived at the airport on time.",
       "target": "Llegamos al aeropuerto a tiempo.",
-      "tokens": ["Llegamos", "al", "aeropuerto", "a", "tiempo."],
-      "distractors": ["en", "del", "tarde"],
+      "tokens": [
+        "Llegamos",
+        "al",
+        "aeropuerto",
+        "a",
+        "tiempo."
+      ],
+      "distractors": [
+        "en",
+        "del",
+        "tarde"
+      ],
       "grammarNote": "a + el contracts to al; llegar a means 'to arrive at'."
     },
     {
       "id": "es-sent-20",
       "english": "I don't know if he will come today.",
       "target": "No sé si él vendrá hoy.",
-      "tokens": ["No", "sé", "si", "él", "vendrá", "hoy."],
-      "distractors": ["conozco", "sí", "viene"],
+      "tokens": [
+        "No",
+        "sé",
+        "si",
+        "él",
+        "vendrá",
+        "hoy."
+      ],
+      "distractors": [
+        "conozco",
+        "sí",
+        "viene"
+      ],
       "grammarNote": "Use saber (sé) for knowing facts/information; si (without accent) means 'if'."
     }
   ],
@@ -1910,7 +3357,9 @@
       "id": "es-cloze-01",
       "prompt": "Mi hermano ___ ingeniero en una empresa de energía.",
       "answer": "es",
-      "acceptedAnswers": ["es"],
+      "acceptedAnswers": [
+        "es"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "My brother is an engineer at an energy company.",
       "explanation": "Use ser for professions, occupations, and permanent identity."
@@ -1919,7 +3368,9 @@
       "id": "es-cloze-02",
       "prompt": "El Museo del Prado ___ en el centro de Madrid.",
       "answer": "está",
-      "acceptedAnswers": ["está"],
+      "acceptedAnswers": [
+        "está"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "The Prado Museum is in the center of Madrid.",
       "explanation": "Physical locations of people, places, and things always use estar."
@@ -1928,7 +3379,9 @@
       "id": "es-cloze-03",
       "prompt": "Hoy ___ muy cansado porque dormí poco anoche.",
       "answer": "estoy",
-      "acceptedAnswers": ["estoy"],
+      "acceptedAnswers": [
+        "estoy"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "Today I am very tired because I slept little last night.",
       "explanation": "Temporary physical or emotional states (cansado) take estar."
@@ -1937,7 +3390,9 @@
       "id": "es-cloze-04",
       "prompt": "La fiesta de cumpleaños ___ en casa de Laura el sábado.",
       "answer": "es",
-      "acceptedAnswers": ["es"],
+      "acceptedAnswers": [
+        "es"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "The birthday party is at Laura's house on Saturday.",
       "explanation": "Events (parties, concerts, meetings) take ser to indicate where or when they take place."
@@ -1946,7 +3401,9 @@
       "id": "es-cloze-05",
       "prompt": "La sopa ___ demasiado caliente; espera un minuto.",
       "answer": "está",
-      "acceptedAnswers": ["está"],
+      "acceptedAnswers": [
+        "está"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "The soup is too hot; wait a minute.",
       "explanation": "Use estar for temperatures or conditions that are a current state rather than an inherent trait."
@@ -1955,7 +3412,9 @@
       "id": "es-cloze-06",
       "prompt": "¿De dónde ___ ustedes?",
       "answer": "son",
-      "acceptedAnswers": ["son"],
+      "acceptedAnswers": [
+        "son"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "Where are you all from?",
       "explanation": "Origin and nationality always use ser."
@@ -1964,7 +3423,9 @@
       "id": "es-cloze-07",
       "prompt": "Mis padres ___ viajando por Andalucía esta semana.",
       "answer": "están",
-      "acceptedAnswers": ["están"],
+      "acceptedAnswers": [
+        "están"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "My parents are traveling through Andalusia this week.",
       "explanation": "The present progressive (estar + gerund) always uses estar."
@@ -1973,7 +3434,9 @@
       "id": "es-cloze-08",
       "prompt": "Esta mesa ___ de madera de roble.",
       "answer": "es",
-      "acceptedAnswers": ["es"],
+      "acceptedAnswers": [
+        "es"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "This table is made of oak wood.",
       "explanation": "Use ser + de to describe the material something is made of."
@@ -1982,7 +3445,9 @@
       "id": "es-cloze-09",
       "prompt": "¿Por qué ___ tan nerviosa antes de la entrevista?",
       "answer": "estás",
-      "acceptedAnswers": ["estás"],
+      "acceptedAnswers": [
+        "estás"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "Why are you so nervous before the interview?",
       "explanation": "Moods and temporary feelings (nerviosa) use estar."
@@ -1991,7 +3456,10 @@
       "id": "es-cloze-10",
       "prompt": "___ las tres y media de la tarde.",
       "answer": "Son",
-      "acceptedAnswers": ["Son", "son"],
+      "acceptedAnswers": [
+        "Son",
+        "son"
+      ],
       "contrastTag": "ser vs. estar",
       "englishHint": "It is three-thirty in the afternoon.",
       "explanation": "Telling time always uses ser (es la una, son las dos/tres...)."
@@ -2000,7 +3468,9 @@
       "id": "es-cloze-11",
       "prompt": "Este regalo es ___ ti; ¡feliz cumpleaños!",
       "answer": "para",
-      "acceptedAnswers": ["para"],
+      "acceptedAnswers": [
+        "para"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "This gift is for you; happy birthday!",
       "explanation": "Use para to indicate the recipient of something."
@@ -2009,7 +3479,9 @@
       "id": "es-cloze-12",
       "prompt": "Muchas gracias ___ invitarme a tu casa.",
       "answer": "por",
-      "acceptedAnswers": ["por"],
+      "acceptedAnswers": [
+        "por"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "Thank you very much for inviting me to your house.",
       "explanation": "Gratitude, apologies, and causes/motives take por."
@@ -2018,7 +3490,9 @@
       "id": "es-cloze-13",
       "prompt": "Necesito terminar este informe ___ el viernes.",
       "answer": "para",
-      "acceptedAnswers": ["para"],
+      "acceptedAnswers": [
+        "para"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "I need to finish this report by Friday.",
       "explanation": "Deadlines and specific due dates in the future use para."
@@ -2027,7 +3501,9 @@
       "id": "es-cloze-14",
       "prompt": "Caminamos ___ el parque todas las tardes.",
       "answer": "por",
-      "acceptedAnswers": ["por"],
+      "acceptedAnswers": [
+        "por"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "We walk through the park every afternoon.",
       "explanation": "Movement through, along, or around a place uses por."
@@ -2036,7 +3512,9 @@
       "id": "es-cloze-15",
       "prompt": "Estudio todos los días ___ hablar español con fluidez.",
       "answer": "para",
-      "acceptedAnswers": ["para"],
+      "acceptedAnswers": [
+        "para"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "I study every day in order to speak Spanish fluently.",
       "explanation": "Use para + infinitive to express purpose or goal ('in order to')."
@@ -2045,7 +3523,9 @@
       "id": "es-cloze-16",
       "prompt": "Pagué veinte euros ___ esta camisa en el mercado.",
       "answer": "por",
-      "acceptedAnswers": ["por"],
+      "acceptedAnswers": [
+        "por"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "I paid twenty euros for this shirt at the market.",
       "explanation": "Exchanges, prices, and trades always use por."
@@ -2054,7 +3534,9 @@
       "id": "es-cloze-17",
       "prompt": "El tren ___ Sevilla sale desde el andén cuatro.",
       "answer": "para",
-      "acceptedAnswers": ["para"],
+      "acceptedAnswers": [
+        "para"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "The train for Seville leaves from platform four.",
       "explanation": "Use para to indicate a destination ('bound for')."
@@ -2063,7 +3545,9 @@
       "id": "es-cloze-18",
       "prompt": "Te llamo ___ teléfono cuando llegue al hotel.",
       "answer": "por",
-      "acceptedAnswers": ["por"],
+      "acceptedAnswers": [
+        "por"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "I'll call you by phone when I arrive at the hotel.",
       "explanation": "Means of communication or transportation (por teléfono, por correo) use por."
@@ -2072,7 +3556,10 @@
       "id": "es-cloze-19",
       "prompt": "___ mí, el verano es la mejor estación del año.",
       "answer": "Para",
-      "acceptedAnswers": ["Para", "para"],
+      "acceptedAnswers": [
+        "Para",
+        "para"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "For me, summer is the best season of the year.",
       "explanation": "Use para to express a personal opinion or point of view ('in my opinion')."
@@ -2081,10 +3568,523 @@
       "id": "es-cloze-20",
       "prompt": "No pudimos salir ___ la lluvia fuerte.",
       "answer": "por",
-      "acceptedAnswers": ["por"],
+      "acceptedAnswers": [
+        "por"
+      ],
       "contrastTag": "por vs. para",
       "englishHint": "We couldn't go out because of the heavy rain.",
       "explanation": "Use por to express a cause or reason ('because of')."
+    }
+  ],
+  "stories": [
+    {
+      "id": "es-story-cafe",
+      "title": "Un café por la mañana",
+      "theme": "Café",
+      "level": "A1",
+      "sentences": [
+        {
+          "text": "Hoy entro en una cafetería tranquila cerca de la plaza.",
+          "translation": "Today I walk into a quiet café near the square.",
+          "tokens": [
+            {
+              "word": "Hoy",
+              "gloss": "today"
+            },
+            {
+              "word": "entro",
+              "gloss": "I enter",
+              "base": "entrar"
+            },
+            {
+              "word": "en",
+              "gloss": "in / into"
+            },
+            {
+              "word": "una",
+              "gloss": "a (fem.)"
+            },
+            {
+              "word": "cafetería",
+              "gloss": "coffee shop"
+            },
+            {
+              "word": "tranquila",
+              "gloss": "quiet / calm",
+              "base": "tranquilo"
+            },
+            {
+              "word": "cerca de",
+              "gloss": "near"
+            },
+            {
+              "word": "la plaza.",
+              "gloss": "the square"
+            }
+          ]
+        },
+        {
+          "text": "El camarero sonríe y pregunta qué quiero tomar.",
+          "translation": "The waiter smiles and asks what I want to drink.",
+          "tokens": [
+            {
+              "word": "El camarero",
+              "gloss": "the waiter"
+            },
+            {
+              "word": "sonríe",
+              "gloss": "smiles",
+              "base": "sonreír"
+            },
+            {
+              "word": "y",
+              "gloss": "and"
+            },
+            {
+              "word": "pregunta",
+              "gloss": "asks",
+              "base": "preguntar"
+            },
+            {
+              "word": "qué",
+              "gloss": "what"
+            },
+            {
+              "word": "quiero",
+              "gloss": "I want",
+              "base": "querer"
+            },
+            {
+              "word": "tomar.",
+              "gloss": "to drink / have"
+            }
+          ]
+        },
+        {
+          "text": "Pido un café con leche y una tostada con tomate.",
+          "translation": "I order a coffee with milk and toast with tomato.",
+          "tokens": [
+            {
+              "word": "Pido",
+              "gloss": "I order / ask for",
+              "base": "pedir"
+            },
+            {
+              "word": "un café",
+              "gloss": "a coffee"
+            },
+            {
+              "word": "con leche",
+              "gloss": "with milk"
+            },
+            {
+              "word": "y",
+              "gloss": "and"
+            },
+            {
+              "word": "una tostada",
+              "gloss": "a piece of toast"
+            },
+            {
+              "word": "con tomate.",
+              "gloss": "with tomato"
+            }
+          ]
+        },
+        {
+          "text": "Me siento junto a la ventana para leer las noticias.",
+          "translation": "I sit by the window to read the news.",
+          "tokens": [
+            {
+              "word": "Me siento",
+              "gloss": "I sit down",
+              "base": "sentarse"
+            },
+            {
+              "word": "junto a",
+              "gloss": "next to"
+            },
+            {
+              "word": "la ventana",
+              "gloss": "the window"
+            },
+            {
+              "word": "para",
+              "gloss": "in order to"
+            },
+            {
+              "word": "leer",
+              "gloss": "to read"
+            },
+            {
+              "word": "las noticias.",
+              "gloss": "the news"
+            }
+          ]
+        },
+        {
+          "text": "El desayuno está delicioso y pago la cuenta con tarjeta.",
+          "translation": "The breakfast is delicious and I pay the bill by card.",
+          "tokens": [
+            {
+              "word": "El desayuno",
+              "gloss": "the breakfast"
+            },
+            {
+              "word": "está",
+              "gloss": "is (state/taste)",
+              "base": "estar"
+            },
+            {
+              "word": "delicioso",
+              "gloss": "delicious"
+            },
+            {
+              "word": "y",
+              "gloss": "and"
+            },
+            {
+              "word": "pago",
+              "gloss": "I pay",
+              "base": "pagar"
+            },
+            {
+              "word": "la cuenta",
+              "gloss": "the bill"
+            },
+            {
+              "word": "con tarjeta.",
+              "gloss": "by card"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-story-travel",
+      "title": "Rumbo a la estación",
+      "theme": "Travel",
+      "level": "A2",
+      "sentences": [
+        {
+          "text": "Salgo del hotel temprano porque mi tren sale a las nueve.",
+          "translation": "I leave the hotel early because my train leaves at nine.",
+          "tokens": [
+            {
+              "word": "Salgo",
+              "gloss": "I leave",
+              "base": "salir"
+            },
+            {
+              "word": "del hotel",
+              "gloss": "from the hotel"
+            },
+            {
+              "word": "temprano",
+              "gloss": "early"
+            },
+            {
+              "word": "porque",
+              "gloss": "because"
+            },
+            {
+              "word": "mi tren",
+              "gloss": "my train"
+            },
+            {
+              "word": "sale",
+              "gloss": "leaves / departs",
+              "base": "salir"
+            },
+            {
+              "word": "a las nueve.",
+              "gloss": "at nine o’clock"
+            }
+          ]
+        },
+        {
+          "text": "No estoy seguro del camino y le pregunto a una vecina.",
+          "translation": "I am not sure of the way and I ask a neighbor.",
+          "tokens": [
+            {
+              "word": "No estoy",
+              "gloss": "I am not",
+              "base": "estar"
+            },
+            {
+              "word": "seguro",
+              "gloss": "sure / certain"
+            },
+            {
+              "word": "del camino",
+              "gloss": "of the way"
+            },
+            {
+              "word": "y",
+              "gloss": "and"
+            },
+            {
+              "word": "le pregunto",
+              "gloss": "I ask her",
+              "base": "preguntar"
+            },
+            {
+              "word": "a una vecina.",
+              "gloss": "a neighbor (fem.)"
+            }
+          ]
+        },
+        {
+          "text": "Ella me dice que siga recto y gire a la derecha.",
+          "translation": "She tells me to go straight and turn right.",
+          "tokens": [
+            {
+              "word": "Ella",
+              "gloss": "she"
+            },
+            {
+              "word": "me dice",
+              "gloss": "tells me",
+              "base": "decir"
+            },
+            {
+              "word": "que siga",
+              "gloss": "to continue",
+              "base": "seguir"
+            },
+            {
+              "word": "recto",
+              "gloss": "straight ahead"
+            },
+            {
+              "word": "y gire",
+              "gloss": "and turn",
+              "base": "girar"
+            },
+            {
+              "word": "a la derecha.",
+              "gloss": "to the right"
+            }
+          ]
+        },
+        {
+          "text": "Camino cinco minutos con mi maleta por la avenida principal.",
+          "translation": "I walk five minutes with my suitcase along the main avenue.",
+          "tokens": [
+            {
+              "word": "Camino",
+              "gloss": "I walk",
+              "base": "caminar"
+            },
+            {
+              "word": "cinco minutos",
+              "gloss": "five minutes"
+            },
+            {
+              "word": "con mi maleta",
+              "gloss": "with my suitcase"
+            },
+            {
+              "word": "por",
+              "gloss": "along / through"
+            },
+            {
+              "word": "la avenida",
+              "gloss": "the avenue"
+            },
+            {
+              "word": "principal.",
+              "gloss": "main"
+            }
+          ]
+        },
+        {
+          "text": "Llego a tiempo al andén y encuentro mi asiento sin problemas.",
+          "translation": "I arrive at the platform on time and find my seat without trouble.",
+          "tokens": [
+            {
+              "word": "Llego",
+              "gloss": "I arrive",
+              "base": "llegar"
+            },
+            {
+              "word": "a tiempo",
+              "gloss": "on time"
+            },
+            {
+              "word": "al andén",
+              "gloss": "at the platform"
+            },
+            {
+              "word": "y encuentro",
+              "gloss": "and I find",
+              "base": "encontrar"
+            },
+            {
+              "word": "mi asiento",
+              "gloss": "my seat"
+            },
+            {
+              "word": "sin problemas.",
+              "gloss": "without problems"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es-story-weekend",
+      "title": "Planes para el sábado",
+      "theme": "Everyday",
+      "level": "A2",
+      "sentences": [
+        {
+          "text": "El sábado por la tarde hace muy buen tiempo en la ciudad.",
+          "translation": "On Saturday afternoon the weather is very nice in the city.",
+          "tokens": [
+            {
+              "word": "El sábado",
+              "gloss": "on Saturday"
+            },
+            {
+              "word": "por la tarde",
+              "gloss": "in the afternoon"
+            },
+            {
+              "word": "hace",
+              "gloss": "it is (weather)",
+              "base": "hacer"
+            },
+            {
+              "word": "muy buen tiempo",
+              "gloss": "very good weather"
+            },
+            {
+              "word": "en la ciudad.",
+              "gloss": "in the city"
+            }
+          ]
+        },
+        {
+          "text": "Mis amigos y yo quedamos para dar un paseo por el parque.",
+          "translation": "My friends and I meet up to take a walk through the park.",
+          "tokens": [
+            {
+              "word": "Mis amigos",
+              "gloss": "my friends"
+            },
+            {
+              "word": "y yo",
+              "gloss": "and I"
+            },
+            {
+              "word": "quedamos",
+              "gloss": "meet up",
+              "base": "quedar"
+            },
+            {
+              "word": "para",
+              "gloss": "in order to"
+            },
+            {
+              "word": "dar un paseo",
+              "gloss": "take a walk"
+            },
+            {
+              "word": "por el parque.",
+              "gloss": "through the park"
+            }
+          ]
+        },
+        {
+          "text": "Hablamos de nuestros viajes recientes y practicamos español juntos.",
+          "translation": "We talk about our recent trips and practice Spanish together.",
+          "tokens": [
+            {
+              "word": "Hablamos",
+              "gloss": "we talk",
+              "base": "hablar"
+            },
+            {
+              "word": "de nuestros viajes",
+              "gloss": "about our trips"
+            },
+            {
+              "word": "recientes",
+              "gloss": "recent"
+            },
+            {
+              "word": "y practicamos",
+              "gloss": "and we practice",
+              "base": "practicar"
+            },
+            {
+              "word": "español",
+              "gloss": "Spanish"
+            },
+            {
+              "word": "juntos.",
+              "gloss": "together"
+            }
+          ]
+        },
+        {
+          "text": "Más tarde compramos fruta fresca en el mercado del barrio.",
+          "translation": "Later we buy fresh fruit at the neighborhood market.",
+          "tokens": [
+            {
+              "word": "Más tarde",
+              "gloss": "later"
+            },
+            {
+              "word": "compramos",
+              "gloss": "we buy",
+              "base": "comprar"
+            },
+            {
+              "word": "fruta fresca",
+              "gloss": "fresh fruit"
+            },
+            {
+              "word": "en el mercado",
+              "gloss": "at the market"
+            },
+            {
+              "word": "del barrio.",
+              "gloss": "of the neighborhood"
+            }
+          ]
+        },
+        {
+          "text": "Volvemos a casa contentos antes de que caiga la noche.",
+          "translation": "We return home happy before night falls.",
+          "tokens": [
+            {
+              "word": "Volvemos",
+              "gloss": "we return",
+              "base": "volver"
+            },
+            {
+              "word": "a casa",
+              "gloss": "home"
+            },
+            {
+              "word": "contentos",
+              "gloss": "happy",
+              "base": "contento"
+            },
+            {
+              "word": "antes de que",
+              "gloss": "before"
+            },
+            {
+              "word": "caiga la noche.",
+              "gloss": "night falls",
+              "base": "caer"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

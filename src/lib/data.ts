@@ -18,6 +18,7 @@ export function createEmptyLanguagePack(lang: LanguageCode): LanguagePack {
     verbs: [],
     sentences: [],
     cloze: [],
+    stories: [],
   };
 }
 

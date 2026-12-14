@@ -1,25 +1,29 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   ArrowRight,
   Award,
+  BookText,
   Clock,
   Flame,
   GitCompare,
   Languages,
   Layers,
   MessageSquare,
+  Play,
   Puzzle,
   Sparkles,
   Target,
 } from 'lucide-react';
 import { useLingual } from '@/context/LingualContext';
 import { getDueCards, getMasteredCount } from '@/lib/sm2';
+import { getLocalDateKey } from '@/lib/storage';
 import type { NavTab } from '@/types/lingual';
 
 export interface DashboardViewProps {
   onNavigate: (tab: NavTab) => void;
+  onStartDailyMix?: () => void;
 }
 
 interface ModuleShortcut {
@@ -53,6 +57,13 @@ const MODULE_CARDS: ModuleShortcut[] = [
     icon: Puzzle,
   },
   {
+    tab: 'stories',
+    title: 'Micro-Stories',
+    subtitle: 'Tap-to-Define',
+    description: 'Read short graded stories, tap any word for audio & gloss, and save to SM-2.',
+    icon: BookText,
+  },
+  {
     tab: 'roleplay',
     title: 'AI Roleplay Studio',
     subtitle: 'Conversation',
@@ -61,16 +72,40 @@ const MODULE_CARDS: ModuleShortcut[] = [
   },
 ];
 
-export function DashboardView({ onNavigate }: DashboardViewProps) {
-  const { state, pack } = useLingual();
+export function DashboardView({ onNavigate, onStartDailyMix }: DashboardViewProps) {
+  const { state, pack, allVocab } = useLingual();
   const progress = state.progress[state.settings.activeLang];
   const settings = state.settings;
 
   const masteredCount = getMasteredCount(progress.cards);
-  const dueCount = getDueCards(pack.vocab, progress.cards).length;
+  const dueCount = getDueCards(allVocab, progress.cards).length;
   const dailyXpGoal = Math.max(1, settings.dailyXpGoal || 50);
   const dailyXpPercent = Math.min(100, Math.round((progress.dailyXp / dailyXpGoal) * 100));
   const goalReached = progress.dailyXp >= dailyXpGoal;
+
+  const topWeakWords = useMemo(() => {
+    const byId = new Map(allVocab.map((v) => [v.id, v]));
+    return Object.values(progress.cards)
+      .filter((c) => byId.has(c.cardId) && (c.lapses > 0 || c.easeFactor < 2.5))
+      .sort((a, b) => b.lapses - a.lapses || a.easeFactor - b.easeFactor)
+      .slice(0, 5)
+      .map((c) => ({
+        card: c,
+        vocab: byId.get(c.cardId)!,
+      }));
+  }, [allVocab, progress.cards]);
+
+  const heatmapDays = useMemo(() => {
+    const days: Array<{ key: string; xp: number }> = [];
+    const today = new Date();
+    for (let i = 89; i >= 0; i -= 1) {
+      const d = new Date(today);
+      d.setDate(today.getDate() - i);
+      const key = getLocalDateKey(d);
+      days.push({ key, xp: progress.activityLog[key] ?? 0 });
+    }
+    return days;
+  }, [progress.activityLog]);
 
   const stats = [
     {
@@ -124,15 +159,27 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('flashcards')}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] shadow-xs transition-colors hover:bg-[var(--accent-hover)] cursor-pointer"
-          >
-            <Layers className="h-4 w-4" />
-            <span>Start Today&apos;s Study Queue</span>
-            <ArrowRight className="h-4 w-4" />
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {onStartDailyMix && (
+              <button
+                type="button"
+                onClick={onStartDailyMix}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-sm font-semibold text-[var(--accent)] transition-opacity hover:opacity-90 cursor-pointer"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                <span>5-Min Daily Mix</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => onNavigate('flashcards')}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-contrast)] shadow-xs transition-colors hover:bg-[var(--accent-hover)] cursor-pointer"
+            >
+              <Layers className="h-4 w-4" />
+              <span>Start Today&apos;s Study Queue</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* Daily XP Goal Progress Bar */}
@@ -203,7 +250,7 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
             Studio Modules
           </h2>
           <span className="font-mono text-xs text-[var(--text-muted)]">
-            4 focused workspaces
+            {MODULE_CARDS.length} focused workspaces
           </span>
         </div>
 
@@ -240,6 +287,78 @@ export function DashboardView({ onNavigate }: DashboardViewProps) {
               </button>
             );
           })}
+        </div>
+      </section>
+
+      {/* Study Heatmap & Top Weak Words */}
+      <section aria-label="Activity insights" className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-lg font-semibold text-[var(--text)]">
+              90-Day Study Activity
+            </h2>
+            <span className="font-mono text-xs text-[var(--text-muted)]">
+              Last 90 days
+            </span>
+          </div>
+          <div className="grid grid-cols-15 gap-1.5" role="img" aria-label="90-day XP activity heatmap">
+            {heatmapDays.map((day) => {
+              const intensity =
+                day.xp === 0
+                  ? 'bg-[var(--surface-muted)]'
+                  : day.xp < 20
+                    ? 'bg-[var(--accent)]/30'
+                    : day.xp < 50
+                      ? 'bg-[var(--accent)]/65'
+                      : 'bg-[var(--accent)]';
+              return (
+                <div
+                  key={day.key}
+                  title={`${day.key}: ${day.xp} XP`}
+                  className={`h-3.5 w-full rounded-[3px] ${intensity}`}
+                />
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="font-serif text-lg font-semibold text-[var(--text)]">
+              Top 5 Words to Review
+            </h2>
+            <button
+              type="button"
+              onClick={() => onNavigate('flashcards')}
+              className="font-mono text-xs text-[var(--accent)] hover:underline cursor-pointer"
+            >
+              Practice →
+            </button>
+          </div>
+          {topWeakWords.length === 0 ? (
+            <p className="text-sm text-[var(--text-muted)]">
+              No struggling words flagged yet. Rate cards in Flashcards to surface weak spots here.
+            </p>
+          ) : (
+            <ul className="space-y-2">
+              {topWeakWords.map(({ vocab, card }) => (
+                <li
+                  key={vocab.id}
+                  className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/50 px-3 py-2 text-sm"
+                >
+                  <div>
+                    <span className="font-medium text-[var(--text)]">{vocab.target}</span>
+                    <span className="ml-2 text-xs text-[var(--text-muted)]">
+                      — {vocab.english}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    {card.lapses} {card.lapses === 1 ? 'lapse' : 'lapses'}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
     </div>

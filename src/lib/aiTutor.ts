@@ -182,7 +182,8 @@ export function buildLearnerWeaknessSummary(
   pack: LanguagePack,
   progress: LanguageProgress,
 ): LearnerWeaknessSummary {
-  const vocabById = new Map(pack.vocab.map((item) => [item.id, item]));
+  const allVocab = [...pack.vocab, ...progress.customVocab];
+  const vocabById = new Map(allVocab.map((item) => [item.id, item]));
   const reviewedEntries = Object.values(progress.cards).filter((card) =>
     vocabById.has(card.cardId),
   );
@@ -212,12 +213,28 @@ export function buildLearnerWeaknessSummary(
     });
   }
 
+  const weakVerbs = Object.values(progress.verbCards)
+    .filter((card) => card.lapses > 0 || card.easeFactor < 2.4)
+    .sort((a, b) => b.lapses - a.lapses || a.easeFactor - b.easeFactor)
+    .slice(0, 3)
+    .map((card) => card.cardId.split(':')[0])
+    .filter(Boolean);
+
   let promptNote = '';
-  if (focusWords.length > 0) {
-    const wordList = focusWords.map((w) => w.target).join(', ');
-    promptNote = `Learner level: ${levelLabel} (${masteredCount} mastered). Naturally weave 1-2 of these review words into your replies and focus corrections on them: ${wordList}.`;
-    if (promptNote.length > 240) {
-      promptNote = `${promptNote.slice(0, 237)}...`;
+  if (focusWords.length > 0 || weakVerbs.length > 0) {
+    const parts: string[] = [
+      `Learner level: ${levelLabel} (${masteredCount} mastered).`,
+    ];
+    if (focusWords.length > 0) {
+      parts.push(`Review words: ${focusWords.map((w) => w.target).join(', ')}.`);
+    }
+    if (weakVerbs.length > 0) {
+      parts.push(`Weak verbs: ${Array.from(new Set(weakVerbs)).join(', ')}.`);
+    }
+    parts.push('Weave 1-2 into replies & focus corrections on them.');
+    promptNote = parts.join(' ');
+    if (promptNote.length > 260) {
+      promptNote = `${promptNote.slice(0, 257)}...`;
     }
   }
 

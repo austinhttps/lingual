@@ -4,6 +4,8 @@ import type {
   LingualState,
   SM2CardState,
   UserSettings,
+  VocabCategory,
+  VocabItem,
 } from '@/types/lingual';
 
 export const STORAGE_KEY = 'lingual_state_v1';
@@ -32,6 +34,10 @@ export function createDefaultProgress(): LanguageProgress {
     dailyXpDate: null,
     dailyXp: 0,
     cards: {},
+    verbCards: {},
+    cognateCards: {},
+    customVocab: [],
+    activityLog: {},
     newCardsDate: null,
     newCardsStudiedToday: 0,
     drillsCompleted: 0,
@@ -60,6 +66,11 @@ export function createDefaultSettings(): UserSettings {
       model: '',
       customBaseUrl: '',
     },
+    sync: {
+      endpoint: '',
+      token: '',
+      lastSyncedAt: null,
+    },
   };
 }
 
@@ -85,6 +96,7 @@ function normalizeSettings(raw: unknown): UserSettings {
 
   const rawVoice = isRecord(raw.voiceVariant) ? raw.voiceVariant : {};
   const rawAi = isRecord(raw.ai) ? raw.ai : {};
+  const rawSync = isRecord(raw.sync) ? raw.sync : {};
 
   return {
     theme: raw.theme === 'dark' ? 'dark' : 'light',
@@ -105,7 +117,11 @@ function normalizeSettings(raw: unknown): UserSettings {
     slowAudio: Boolean(raw.slowAudio),
     lenientAccents: raw.lenientAccents === undefined ? defaults.lenientAccents : Boolean(raw.lenientAccents),
     flashcardDirection:
-      raw.flashcardDirection === 'en-to-target' ? 'en-to-target' : 'target-to-en',
+      raw.flashcardDirection === 'en-to-target'
+        ? 'en-to-target'
+        : raw.flashcardDirection === 'audio-to-en'
+          ? 'audio-to-en'
+          : 'target-to-en',
     ai: {
       provider:
         rawAi.provider === 'openai' ||
@@ -116,6 +132,14 @@ function normalizeSettings(raw: unknown): UserSettings {
       apiKey: typeof rawAi.apiKey === 'string' ? rawAi.apiKey : '',
       model: typeof rawAi.model === 'string' ? rawAi.model : '',
       customBaseUrl: typeof rawAi.customBaseUrl === 'string' ? rawAi.customBaseUrl : '',
+    },
+    sync: {
+      endpoint: typeof rawSync.endpoint === 'string' ? rawSync.endpoint : '',
+      token: typeof rawSync.token === 'string' ? rawSync.token : '',
+      lastSyncedAt:
+        typeof rawSync.lastSyncedAt === 'number' && Number.isFinite(rawSync.lastSyncedAt)
+          ? rawSync.lastSyncedAt
+          : null,
     },
   };
 }
@@ -148,6 +172,67 @@ function normalizeCards(raw: unknown): Record<string, SM2CardState> {
   return result;
 }
 
+const VALID_CATEGORIES = new Set<VocabCategory>([
+  'essentials',
+  'verbs',
+  'food_travel',
+  'connectors',
+]);
+
+function normalizeCustomVocab(raw: unknown): VocabItem[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const items: VocabItem[] = [];
+
+  for (const entry of raw) {
+    if (!isRecord(entry)) continue;
+    if (
+      typeof entry.id !== 'string' ||
+      !entry.id.trim() ||
+      typeof entry.target !== 'string' ||
+      !entry.target.trim() ||
+      typeof entry.english !== 'string' ||
+      !entry.english.trim()
+    ) {
+      continue;
+    }
+    if (seen.has(entry.id)) continue;
+    seen.add(entry.id);
+    const category =
+      typeof entry.category === 'string' && VALID_CATEGORIES.has(entry.category as VocabCategory)
+        ? (entry.category as VocabCategory)
+        : 'essentials';
+
+    items.push({
+      id: entry.id,
+      category,
+      target: entry.target.trim(),
+      english: entry.english.trim(),
+      pos: typeof entry.pos === 'string' && entry.pos.trim() ? entry.pos.trim() : 'phrase',
+      example: typeof entry.example === 'string' ? entry.example.trim() : entry.target.trim(),
+      exampleTranslation:
+        typeof entry.exampleTranslation === 'string'
+          ? entry.exampleTranslation.trim()
+          : entry.english.trim(),
+      notes: typeof entry.notes === 'string' && entry.notes.trim() ? entry.notes.trim() : undefined,
+      isCustom: true,
+    });
+  }
+
+  return items;
+}
+
+function normalizeActivityLog(raw: unknown): Record<string, number> {
+  if (!isRecord(raw)) return {};
+  const log: Record<string, number> = {};
+  for (const [key, val] of Object.entries(raw)) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(key) && typeof val === 'number' && Number.isFinite(val) && val > 0) {
+      log[key] = Math.round(val);
+    }
+  }
+  return log;
+}
+
 function normalizeProgress(raw: unknown): LanguageProgress {
   const defaults = createDefaultProgress();
   if (!isRecord(raw)) return defaults;
@@ -165,6 +250,10 @@ function normalizeProgress(raw: unknown): LanguageProgress {
         ? Math.max(0, raw.dailyXp)
         : 0,
     cards: normalizeCards(raw.cards),
+    verbCards: normalizeCards(raw.verbCards),
+    cognateCards: normalizeCards(raw.cognateCards),
+    customVocab: normalizeCustomVocab(raw.customVocab),
+    activityLog: normalizeActivityLog(raw.activityLog),
     newCardsDate: typeof raw.newCardsDate === 'string' ? raw.newCardsDate : null,
     newCardsStudiedToday:
       typeof raw.newCardsStudiedToday === 'number' && Number.isFinite(raw.newCardsStudiedToday)
@@ -256,6 +345,11 @@ export function awardXpToProgress(
     nextLastStudyDate = todayKey;
   }
 
+  const nextActivityLog = { ...progress.activityLog };
+  if (safeAmount > 0) {
+    nextActivityLog[todayKey] = (nextActivityLog[todayKey] ?? 0) + safeAmount;
+  }
+
   return {
     ...progress,
     xp: progress.xp + safeAmount,
@@ -263,6 +357,7 @@ export function awardXpToProgress(
     lastStudyDate: nextLastStudyDate,
     dailyXpDate: todayKey,
     dailyXp,
+    activityLog: nextActivityLog,
   };
 }
 
@@ -287,17 +382,35 @@ function mergeDateMetric(
   return { date: null, value: Math.max(valA, valB) };
 }
 
+function mergeCardMaps(
+  current: Record<string, SM2CardState>,
+  incoming: Record<string, SM2CardState>,
+): Record<string, SM2CardState> {
+  const merged: Record<string, SM2CardState> = { ...current };
+  for (const [cardId, incomingCard] of Object.entries(incoming)) {
+    const existing = merged[cardId];
+    if (!existing || incomingCard.lastReviewed > existing.lastReviewed) {
+      merged[cardId] = incomingCard;
+    }
+  }
+  return merged;
+}
+
 function mergeLanguageProgress(
   current: LanguageProgress,
   incoming: LanguageProgress,
 ): LanguageProgress {
-  const mergedCards: Record<string, SM2CardState> = { ...current.cards };
+  const mergedCards = mergeCardMaps(current.cards, incoming.cards);
+  const mergedVerbCards = mergeCardMaps(current.verbCards, incoming.verbCards);
+  const mergedCognateCards = mergeCardMaps(current.cognateCards, incoming.cognateCards);
 
-  for (const [cardId, incomingCard] of Object.entries(incoming.cards)) {
-    const existing = mergedCards[cardId];
-    if (!existing || incomingCard.lastReviewed > existing.lastReviewed) {
-      mergedCards[cardId] = incomingCard;
-    }
+  const customMap = new Map<string, VocabItem>();
+  for (const item of current.customVocab) customMap.set(item.id, item);
+  for (const item of incoming.customVocab) customMap.set(item.id, item);
+
+  const mergedActivityLog: Record<string, number> = { ...current.activityLog };
+  for (const [day, xp] of Object.entries(incoming.activityLog)) {
+    mergedActivityLog[day] = Math.max(mergedActivityLog[day] ?? 0, xp);
   }
 
   const dailyXpMerged = mergeDateMetric(
@@ -325,6 +438,10 @@ function mergeLanguageProgress(
     dailyXpDate: dailyXpMerged.date,
     dailyXp: dailyXpMerged.value,
     cards: mergedCards,
+    verbCards: mergedVerbCards,
+    cognateCards: mergedCognateCards,
+    customVocab: Array.from(customMap.values()),
+    activityLog: mergedActivityLog,
     newCardsDate: newCardsMerged.date,
     newCardsStudiedToday: newCardsMerged.value,
     drillsCompleted: Math.max(current.drillsCompleted, incoming.drillsCompleted),

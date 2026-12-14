@@ -5,20 +5,24 @@ import {
   ArrowLeftRight,
   CheckCircle2,
   Home,
+  Plus,
   PlusCircle,
   RotateCcw,
   Sparkles,
+  Trash2,
+  Volume2,
 } from 'lucide-react';
 import { SpeechControls } from '@/components/SpeechControls';
 import { useLingual } from '@/context/LingualContext';
 import { buildStudyQueue, previewNextIntervalLabel } from '@/lib/sm2';
+import { speakText } from '@/lib/speech';
 import type { NavTab, SM2Rating, VocabCategory, VocabItem } from '@/types/lingual';
 
 export interface FlashcardsViewProps {
   onNavigate?: (tab: NavTab) => void;
 }
 
-type CategoryFilter = 'all' | VocabCategory;
+type CategoryFilter = 'all' | VocabCategory | 'custom';
 type CardKind = 'due' | 'new' | 'extra';
 
 const CATEGORY_OPTIONS: { value: CategoryFilter; label: string }[] = [
@@ -27,6 +31,7 @@ const CATEGORY_OPTIONS: { value: CategoryFilter; label: string }[] = [
   { value: 'verbs', label: 'Verbs' },
   { value: 'food_travel', label: 'Food & Travel' },
   { value: 'connectors', label: 'Connectors' },
+  { value: 'custom', label: 'Custom' },
 ];
 
 const RATING_OPTIONS: {
@@ -77,7 +82,16 @@ function isTypingTarget(target: EventTarget | null): boolean {
 }
 
 export function FlashcardsView({ onNavigate }: FlashcardsViewProps) {
-  const { state, hydrated, pack, updateSettings, recordFlashcardRating } = useLingual();
+  const {
+    state,
+    hydrated,
+    pack,
+    allVocab,
+    updateSettings,
+    recordFlashcardRating,
+    addCustomVocab,
+    deleteCustomVocab,
+  } = useLingual();
   const progress = state.progress[state.settings.activeLang];
   const direction = state.settings.flashcardDirection;
 
@@ -88,13 +102,25 @@ export function FlashcardsView({ onNavigate }: FlashcardsViewProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
 
+  const [showNewCardForm, setShowNewCardForm] = useState(false);
+  const [newTarget, setNewTarget] = useState('');
+  const [newEnglish, setNewEnglish] = useState('');
+  const [newExample, setNewExample] = useState('');
+  const [newCategory, setNewCategory] = useState<VocabCategory>('essentials');
+
   const initSession = useCallback(
     (selectedCategory: CategoryFilter) => {
+      const sourcePool =
+        selectedCategory === 'custom'
+          ? allVocab.filter((item) => item.isCustom)
+          : allVocab;
+      const sm2Category: VocabCategory | 'all' =
+        selectedCategory === 'custom' ? 'all' : selectedCategory;
       const built = buildStudyQueue(
-        pack.vocab,
+        sourcePool,
         progress,
         state.settings.dailyNewCardLimit,
-        selectedCategory,
+        sm2Category,
       );
       const kinds: Record<string, CardKind> = {};
       for (const item of built.due) kinds[item.id] = 'due';
@@ -106,7 +132,7 @@ export function FlashcardsView({ onNavigate }: FlashcardsViewProps) {
       setIsFlipped(false);
       setCompletedCount(0);
     },
-    [pack.vocab, progress, state.settings.dailyNewCardLimit],
+    [allVocab, progress, state.settings.dailyNewCardLimit],
   );
 
   // Rebuild queue when hydrated, active language, or selected category changes
@@ -139,16 +165,60 @@ export function FlashcardsView({ onNavigate }: FlashcardsViewProps) {
   const extraNewCandidates = useMemo(() => {
     const filtered =
       category === 'all'
-        ? pack.vocab
-        : pack.vocab.filter((item) => item.category === category);
+        ? allVocab
+        : category === 'custom'
+          ? allVocab.filter((item) => item.isCustom)
+          : allVocab.filter((item) => item.category === category);
     return filtered.filter((item) => progress.cards[item.id] === undefined).slice(0, 5);
-  }, [pack.vocab, progress.cards, category]);
+  }, [allVocab, progress.cards, category]);
 
   const handleToggleDirection = () => {
-    const nextDir = direction === 'target-to-en' ? 'en-to-target' : 'target-to-en';
+    const nextDir =
+      direction === 'target-to-en'
+        ? 'en-to-target'
+        : direction === 'en-to-target'
+          ? 'audio-to-en'
+          : 'target-to-en';
     updateSettings({ flashcardDirection: nextDir });
     setIsFlipped(false);
   };
+
+  const handleCreateCustomCard = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTarget.trim() || !newEnglish.trim()) return;
+    const created = addCustomVocab({
+      target: newTarget,
+      english: newEnglish,
+      example: newExample,
+      category: newCategory,
+    });
+    setSessionQueue((prev) => [created, ...prev]);
+    setCardKinds((prev) => ({ ...prev, [created.id]: 'new' }));
+    setNewTarget('');
+    setNewEnglish('');
+    setNewExample('');
+    setShowNewCardForm(false);
+  };
+
+  const handleDeleteCurrentCustom = () => {
+    if (!currentCard?.isCustom) return;
+    deleteCustomVocab(currentCard.id);
+    setSessionQueue((prev) => prev.filter((c) => c.id !== currentCard.id));
+    setIsFlipped(false);
+  };
+
+  useEffect(() => {
+    if (direction !== 'audio-to-en' || !currentCard || isFlipped) return;
+    const variant = state.settings.voiceVariant[pack.code];
+    speakText(currentCard.target, pack.code, variant, state.settings.slowAudio);
+  }, [
+    direction,
+    currentCard,
+    isFlipped,
+    pack.code,
+    state.settings.voiceVariant,
+    state.settings.slowAudio,
+  ]);
 
   const handleFlip = useCallback(() => {
     if (!currentCard) return;
@@ -214,6 +284,12 @@ export function FlashcardsView({ onNavigate }: FlashcardsViewProps) {
   }, [currentCard, isFlipped, handleFlip, handleRate]);
 
   const isTargetFirst = direction === 'target-to-en';
+  const isAudioFirst = direction === 'audio-to-en';
+  const directionLabel = isTargetFirst
+    ? `${pack.name} → English`
+    : isAudioFirst
+      ? 'Listen → English'
+      : `English → ${pack.name}`;
 
   return (
     <div className="space-y-6">
@@ -232,11 +308,20 @@ export function FlashcardsView({ onNavigate }: FlashcardsViewProps) {
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              onClick={() => setShowNewCardForm((prev) => !prev)}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--accent)] transition-opacity hover:opacity-90 cursor-pointer"
+            >
+              <Plus className="h-4 w-4" />
+              <span>New Card</span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleToggleDirection}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] cursor-pointer"
             >
               <ArrowLeftRight className="h-4 w-4 text-[var(--accent)]" />
-              <span>{isTargetFirst ? `${pack.name} → English` : `English → ${pack.name}`}</span>
+              <span>{directionLabel}</span>
             </button>
 
             <button
@@ -250,6 +335,73 @@ export function FlashcardsView({ onNavigate }: FlashcardsViewProps) {
             </button>
           </div>
         </div>
+
+        {showNewCardForm && (
+          <form
+            onSubmit={handleCreateCustomCard}
+            className="mt-4 grid gap-3 rounded-xl border border-[var(--accent-border)] bg-[var(--surface-muted)] p-4 sm:grid-cols-2"
+          >
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[var(--text-muted)]">
+                {pack.name} Word or Phrase *
+              </span>
+              <input
+                type="text"
+                required
+                value={newTarget}
+                onChange={(e) => setNewTarget(e.target.value)}
+                placeholder={pack.code === 'es' ? 'e.g. la cuenta, por favor' : 'e.g. l’addition, s’il vous plaît'}
+                className="min-h-[40px] w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text)]"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[var(--text-muted)]">
+                English Translation *
+              </span>
+              <input
+                type="text"
+                required
+                value={newEnglish}
+                onChange={(e) => setNewEnglish(e.target.value)}
+                placeholder="e.g. the bill, please"
+                className="min-h-[40px] w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text)]"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[var(--text-muted)]">
+                Example Sentence (optional)
+              </span>
+              <input
+                type="text"
+                value={newExample}
+                onChange={(e) => setNewExample(e.target.value)}
+                placeholder="Optional context sentence"
+                className="min-h-[40px] w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text)]"
+              />
+            </label>
+            <div className="flex items-end gap-2">
+              <label className="flex-1 space-y-1">
+                <span className="text-xs font-medium text-[var(--text-muted)]">Category</span>
+                <select
+                  value={newCategory}
+                  onChange={(e) => setNewCategory(e.target.value as VocabCategory)}
+                  className="min-h-[40px] w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--text)]"
+                >
+                  <option value="essentials">Essentials</option>
+                  <option value="verbs">Verbs</option>
+                  <option value="food_travel">Food &amp; Travel</option>
+                  <option value="connectors">Connectors</option>
+                </select>
+              </label>
+              <button
+                type="submit"
+                className="min-h-[40px] rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-hover)] cursor-pointer"
+              >
+                Save Card
+              </button>
+            </div>
+          </form>
+        )}
 
         {/* Category Filter Pills */}
         <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Vocabulary categories">
@@ -331,7 +483,26 @@ export function FlashcardsView({ onNavigate }: FlashcardsViewProps) {
 
             {/* Front Prompt */}
             <div className="mt-6 space-y-4">
-              {isTargetFirst ? (
+              {isAudioFirst ? (
+                <>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                      <Volume2 className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h2 className="font-serif text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+                        Listen &amp; Recall
+                      </h2>
+                      <p className="text-sm text-[var(--text-muted)]">
+                        Hear the {pack.name} phrase, recall its meaning, then flip to check.
+                      </p>
+                    </div>
+                  </div>
+                  <div onClick={(e) => e.stopPropagation()}>
+                    <SpeechControls text={currentCard.target} size="md" />
+                  </div>
+                </>
+              ) : isTargetFirst ? (
                 <>
                   <h2 className="font-serif text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
                     {currentCard.target}
@@ -360,23 +531,84 @@ export function FlashcardsView({ onNavigate }: FlashcardsViewProps) {
             {/* Revealed Back */}
             {isFlipped && (
               <div className="mt-6 space-y-4 border-t border-[var(--border)] pt-6">
-                {isTargetFirst ? (
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                      English Meaning
-                    </p>
-                    <p className="mt-1 font-serif text-2xl font-semibold text-[var(--accent)]">
-                      {currentCard.english}
-                    </p>
+                {isAudioFirst ? (
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <p className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                          {pack.name} Target
+                        </p>
+                        <p className="mt-1 font-serif text-2xl font-semibold text-[var(--accent)] sm:text-3xl">
+                          {currentCard.target}
+                        </p>
+                        <p className="mt-1 text-base font-medium text-[var(--text)]">
+                          {currentCard.english}
+                        </p>
+                      </div>
+                      {currentCard.isCustom && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteCurrentCustom();
+                          }}
+                          className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-500/10 dark:text-rose-400 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Delete
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ) : isTargetFirst ? (
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <p className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                        English Meaning
+                      </p>
+                      <p className="mt-1 font-serif text-2xl font-semibold text-[var(--accent)]">
+                        {currentCard.english}
+                      </p>
+                    </div>
+                    {currentCard.isCustom && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDeleteCurrentCustom();
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-500/10 dark:text-rose-400 cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        Delete
+                      </button>
+                    )}
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <p className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                      {pack.name} Target
-                    </p>
-                    <p className="font-serif text-2xl font-semibold text-[var(--accent)] sm:text-3xl">
-                      {currentCard.target}
-                    </p>
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <p className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                          {pack.name} Target
+                        </p>
+                        <p className="mt-1 font-serif text-2xl font-semibold text-[var(--accent)] sm:text-3xl">
+                          {currentCard.target}
+                        </p>
+                      </div>
+                      {currentCard.isCustom && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteCurrentCustom();
+                          }}
+                          className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-500/10 dark:text-rose-400 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Delete
+                        </button>
+                      )}
+                    </div>
                     <div onClick={(e) => e.stopPropagation()}>
                       <SpeechControls
                         text={currentCard.target}

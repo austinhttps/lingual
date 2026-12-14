@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import {
   BookOpen,
+  BookText,
   GitCompareArrows,
   Layers,
   LayoutDashboard,
@@ -32,6 +33,7 @@ const NAV_ITEMS: { id: NavTab; label: string; shortLabel: string; icon: React.Co
   { id: 'cognates', label: 'Cognates', shortLabel: 'Cognates', icon: GitCompareArrows },
   { id: 'conjugation', label: 'Conjugation', shortLabel: 'Verbs', icon: BookOpen },
   { id: 'drills', label: 'Drills', shortLabel: 'Drills', icon: Puzzle },
+  { id: 'stories', label: 'Stories', shortLabel: 'Stories', icon: BookText },
   { id: 'roleplay', label: 'Roleplay', shortLabel: 'AI Chat', icon: MessageSquare },
 ];
 
@@ -171,7 +173,7 @@ export function AppShell({
         aria-label="Mobile navigation"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md md:hidden"
       >
-        <div className="grid grid-cols-6">
+        <div className="grid grid-cols-7">
           {NAV_ITEMS.map(({ id, shortLabel, icon: Icon }) => {
             const isActive = activeTab === id;
             return (

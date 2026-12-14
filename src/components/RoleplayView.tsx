@@ -3,7 +3,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
+  BookmarkPlus,
   Brain,
+  Check,
   Languages,
   Loader2,
   MessageSquare,
@@ -61,7 +63,8 @@ function createStarterTurn(lang: LanguageCode, scenarioId: RoleplayScenarioId): 
 }
 
 export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
-  const { state, pack, awardXp } = useLingual();
+  const { state, pack, awardXp, addCustomVocab } = useLingual();
+  const [savedCorrectionIds, setSavedCorrectionIds] = useState<Record<string, boolean>>({});
   const activeLang = state.settings.activeLang;
   const activeVariant = state.settings.voiceVariant[activeLang];
   const aiSettings = state.settings.ai;
@@ -611,6 +614,33 @@ export function RoleplayView({ onOpenSettings }: RoleplayViewProps) {
                     <p className="mt-1 text-[var(--text-muted)]">
                       {msg.correction.explanation}
                     </p>
+                    <div className="mt-2">
+                      {savedCorrectionIds[msg.id] ? (
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                          <Check className="h-3 w-3" />
+                          Saved to Flashcards
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!msg.correction) return;
+                            addCustomVocab({
+                              target: msg.correction.corrected,
+                              english: msg.correction.explanation,
+                              example: msg.correction.corrected,
+                              exampleTranslation: msg.correction.explanation,
+                              notes: `From AI Roleplay correction (was: "${msg.correction.original}")`,
+                            });
+                            setSavedCorrectionIds((prev) => ({ ...prev, [msg.id]: true }));
+                          }}
+                          className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-[var(--surface)] px-2 py-1 font-mono text-[11px] font-medium text-amber-800 hover:border-amber-500 dark:text-amber-200 cursor-pointer"
+                        >
+                          <BookmarkPlus className="h-3 w-3" />
+                          Save to Flashcards
+                        </button>
+                      )}
+                    </div>
                   </div>
                 )}
               </div>

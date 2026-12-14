@@ -26,6 +26,8 @@ import type {
   LingualState,
   SM2Rating,
   UserSettings,
+  VocabCategory,
+  VocabItem,
 } from '@/types/lingual';
 
 export interface AwardXpExtras {
@@ -34,16 +36,31 @@ export interface AwardXpExtras {
   aiTurns?: number;
 }
 
+export interface AddCustomVocabInput {
+  target: string;
+  english: string;
+  pos?: string;
+  category?: VocabCategory;
+  example?: string;
+  exampleTranslation?: string;
+  notes?: string;
+}
+
 export interface LingualContextValue {
   state: LingualState;
   hydrated: boolean;
   pack: LanguagePack;
+  allVocab: VocabItem[];
   packLoading: boolean;
   cognates: CognatePair[];
   cognatesLoading: boolean;
   setLanguage: (lang: LanguageCode) => void;
   updateSettings: (patch: Partial<UserSettings>) => void;
   recordFlashcardRating: (cardId: string, rating: SM2Rating) => void;
+  recordVerbRating: (verbKey: string, rating: SM2Rating) => void;
+  recordCognateRating: (pairId: string, rating: SM2Rating) => void;
+  addCustomVocab: (input: AddCustomVocabInput) => VocabItem;
+  deleteCustomVocab: (id: string) => void;
   awardXp: (amount: number, extras?: AwardXpExtras) => void;
   importBackup: (
     rawJson: string,
@@ -156,6 +173,7 @@ export function LingualProvider({ children }: { children: React.ReactNode }) {
           ? { ...prev.settings.voiceVariant, ...patch.voiceVariant }
           : prev.settings.voiceVariant,
         ai: patch.ai ? { ...prev.settings.ai, ...patch.ai } : prev.settings.ai,
+        sync: patch.sync ? { ...prev.settings.sync, ...patch.sync } : prev.settings.sync,
       },
     }));
   }, []);
@@ -187,6 +205,113 @@ export function LingualProvider({ children }: { children: React.ReactNode }) {
             },
             newCardsDate: todayKey,
             newCardsStudiedToday: isNewCard ? prevNewToday + 1 : prevNewToday,
+          },
+        },
+      };
+    });
+  }, []);
+
+  const recordVerbRating = useCallback((verbKey: string, rating: SM2Rating) => {
+    setState((prev) => {
+      const lang = prev.settings.activeLang;
+      const currentProgress = prev.progress[lang];
+      const nextCard = rateCard(currentProgress.verbCards[verbKey], verbKey, rating);
+      return {
+        ...prev,
+        updatedAt: Date.now(),
+        progress: {
+          ...prev.progress,
+          [lang]: {
+            ...currentProgress,
+            verbCards: {
+              ...currentProgress.verbCards,
+              [verbKey]: nextCard,
+            },
+          },
+        },
+      };
+    });
+  }, []);
+
+  const recordCognateRating = useCallback((pairId: string, rating: SM2Rating) => {
+    setState((prev) => {
+      const lang = prev.settings.activeLang;
+      const currentProgress = prev.progress[lang];
+      const nextCard = rateCard(currentProgress.cognateCards[pairId], pairId, rating);
+      return {
+        ...prev,
+        updatedAt: Date.now(),
+        progress: {
+          ...prev.progress,
+          [lang]: {
+            ...currentProgress,
+            cognateCards: {
+              ...currentProgress.cognateCards,
+              [pairId]: nextCard,
+            },
+          },
+        },
+      };
+    });
+  }, []);
+
+  const addCustomVocab = useCallback(
+    (input: AddCustomVocabInput): VocabItem => {
+      const cleanTarget = input.target.trim();
+      const cleanEnglish = input.english.trim();
+      const newItem: VocabItem = {
+        id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        category: input.category ?? 'essentials',
+        target: cleanTarget,
+        english: cleanEnglish,
+        pos: input.pos?.trim() || 'phrase',
+        example: input.example?.trim() || cleanTarget,
+        exampleTranslation: input.exampleTranslation?.trim() || cleanEnglish,
+        notes: input.notes?.trim() || undefined,
+        isCustom: true,
+      };
+
+      setState((prev) => {
+        const lang = prev.settings.activeLang;
+        const currentProgress = prev.progress[lang];
+        const exists = currentProgress.customVocab.some(
+          (v) => v.target.toLowerCase() === cleanTarget.toLowerCase(),
+        );
+        if (exists) return prev;
+        return {
+          ...prev,
+          updatedAt: Date.now(),
+          progress: {
+            ...prev.progress,
+            [lang]: {
+              ...currentProgress,
+              customVocab: [newItem, ...currentProgress.customVocab],
+            },
+          },
+        };
+      });
+
+      return newItem;
+    },
+    [],
+  );
+
+  const deleteCustomVocab = useCallback((id: string) => {
+    setState((prev) => {
+      const lang = prev.settings.activeLang;
+      const currentProgress = prev.progress[lang];
+      const remainingCustom = currentProgress.customVocab.filter((v) => v.id !== id);
+      const nextCards = { ...currentProgress.cards };
+      delete nextCards[id];
+      return {
+        ...prev,
+        updatedAt: Date.now(),
+        progress: {
+          ...prev.progress,
+          [lang]: {
+            ...currentProgress,
+            customVocab: remainingCustom,
+            cards: nextCards,
           },
         },
       };
@@ -248,17 +373,27 @@ export function LingualProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
+  const allVocab = useMemo(() => {
+    const custom = state.progress[state.settings.activeLang].customVocab;
+    return custom.length > 0 ? [...pack.vocab, ...custom] : pack.vocab;
+  }, [pack.vocab, state.progress, state.settings.activeLang]);
+
   const value = useMemo<LingualContextValue>(
     () => ({
       state,
       hydrated,
       pack,
+      allVocab,
       packLoading,
       cognates,
       cognatesLoading,
       setLanguage,
       updateSettings,
       recordFlashcardRating,
+      recordVerbRating,
+      recordCognateRating,
+      addCustomVocab,
+      deleteCustomVocab,
       awardXp,
       importBackup,
       exportBackup,
@@ -268,12 +403,17 @@ export function LingualProvider({ children }: { children: React.ReactNode }) {
       state,
       hydrated,
       pack,
+      allVocab,
       packLoading,
       cognates,
       cognatesLoading,
       setLanguage,
       updateSettings,
       recordFlashcardRating,
+      recordVerbRating,
+      recordCognateRating,
+      addCustomVocab,
+      deleteCustomVocab,
       awardXp,
       importBackup,
       exportBackup,

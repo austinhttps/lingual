@@ -72,8 +72,9 @@ function buildQuizQuestion(
 }
 
 export function CognatesView() {
-  const { cognates, state, awardXp } = useLingual();
+  const { cognates, state, awardXp, recordCognateRating } = useLingual();
   const { voiceVariant, slowAudio } = state.settings;
+  const cognateCards = state.progress[state.settings.activeLang].cognateCards;
 
   const [mode, setMode] = useState<ViewMode>('browse');
   const [kindFilter, setKindFilter] = useState<KindFilter>('all');
@@ -159,6 +160,8 @@ export function CognatesView() {
     setSelectedAnswer(answer);
     const isCorrect = answer === quizQuestion.correctAnswer;
 
+    recordCognateRating(quizQuestion.pair.id, isCorrect ? 3 : 1);
+
     if (isCorrect) {
       awardXp(10);
     }
@@ -171,7 +174,14 @@ export function CognatesView() {
   };
 
   const handleNextQuestion = () => {
-    const next = buildQuizQuestion(cognates, quizQuestion?.pair.id);
+    const now = Date.now();
+    const dueOrLapsed = cognates.filter((c) => {
+      if (c.id === quizQuestion?.pair.id) return false;
+      const st = cognateCards[c.id];
+      return st ? st.nextReview <= now || st.lapses > 0 : false;
+    });
+    const pool = dueOrLapsed.length > 0 ? dueOrLapsed : cognates;
+    const next = buildQuizQuestion(pool, quizQuestion?.pair.id);
     setQuizQuestion(next);
     setSelectedAnswer(null);
   };

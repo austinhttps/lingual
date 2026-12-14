@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
+  BookmarkPlus,
+  Check,
   CheckCircle2,
   RotateCcw,
   Sparkles,
@@ -11,6 +13,7 @@ import {
 } from 'lucide-react';
 import { SpeechControls } from '@/components/SpeechControls';
 import { useLingual } from '@/context/LingualContext';
+import type { AddCustomVocabInput } from '@/context/LingualContext';
 import type { ClozeExercise, SentenceExercise } from '@/types/lingual';
 
 type DrillSubTab = 'sentence' | 'cloze';
@@ -48,7 +51,7 @@ function buildSentenceChips(exercise: SentenceExercise | undefined): WordChip[] 
 }
 
 export function DrillsView() {
-  const { state, pack, awardXp, updateSettings } = useLingual();
+  const { state, pack, awardXp, updateSettings, addCustomVocab } = useLingual();
   const [subTab, setSubTab] = useState<DrillSubTab>('sentence');
 
   return (
@@ -105,6 +108,7 @@ export function DrillsView() {
           key={pack.code}
           exercises={pack.sentences}
           onComplete={() => awardXp(10, { drillsCompleted: 1 })}
+          onSaveCard={addCustomVocab}
         />
       ) : (
         <ClozeDrillPanel
@@ -116,6 +120,7 @@ export function DrillsView() {
             updateSettings({ lenientAccents: !state.settings.lenientAccents })
           }
           onComplete={() => awardXp(10, { drillsCompleted: 1 })}
+          onSaveCard={addCustomVocab}
         />
       )}
     </div>
@@ -125,15 +130,17 @@ export function DrillsView() {
 interface SentenceBuilderPanelProps {
   exercises: SentenceExercise[];
   onComplete: () => void;
+  onSaveCard: (input: AddCustomVocabInput) => void;
 }
 
-function SentenceBuilderPanel({ exercises, onComplete }: SentenceBuilderPanelProps) {
+function SentenceBuilderPanel({ exercises, onComplete, onSaveCard }: SentenceBuilderPanelProps) {
   const [index, setIndex] = useState(0);
   const [chips, setChips] = useState<WordChip[]>(() => buildSentenceChips(exercises[0]));
   const [placedIds, setPlacedIds] = useState<string[]>([]);
   const [status, setStatus] = useState<CheckStatus>('idle');
   const [completedIds, setCompletedIds] = useState<Record<string, boolean>>({});
   const [xpToast, setXpToast] = useState(false);
+  const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
 
   const exercise = exercises[index];
 
@@ -386,7 +393,33 @@ function SentenceBuilderPanel({ exercises, onComplete }: SentenceBuilderPanelPro
                 </p>
               )}
             </div>
-            <SpeechControls text={exercise.target} showMic />
+            <div className="flex flex-wrap items-center gap-2">
+              <SpeechControls text={exercise.target} showMic />
+              {savedIds[exercise.id] ? (
+                <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                  <Check className="h-3.5 w-3.5" />
+                  Saved
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSaveCard({
+                      target: exercise.target,
+                      english: exercise.english,
+                      example: exercise.target,
+                      exampleTranslation: exercise.english,
+                      notes: exercise.grammarNote,
+                    });
+                    setSavedIds((prev) => ({ ...prev, [exercise.id]: true }));
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-[var(--surface)] px-2.5 py-1.5 font-mono text-xs font-medium text-emerald-800 hover:border-emerald-500 dark:text-emerald-200 cursor-pointer"
+                >
+                  <BookmarkPlus className="h-3.5 w-3.5" />
+                  Save to Flashcards
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
@@ -409,6 +442,7 @@ interface ClozeDrillPanelProps {
   lenientAccents: boolean;
   onToggleLenient: () => void;
   onComplete: () => void;
+  onSaveCard: (input: AddCustomVocabInput) => void;
 }
 
 function ClozeDrillPanel({
@@ -417,6 +451,7 @@ function ClozeDrillPanel({
   lenientAccents,
   onToggleLenient,
   onComplete,
+  onSaveCard,
 }: ClozeDrillPanelProps) {
   const [selectedTag, setSelectedTag] = useState<string>('all');
   const [index, setIndex] = useState(0);
@@ -424,6 +459,7 @@ function ClozeDrillPanel({
   const [status, setStatus] = useState<CheckStatus>('idle');
   const [completedIds, setCompletedIds] = useState<Record<string, boolean>>({});
   const [xpToast, setXpToast] = useState(false);
+  const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const contrastTags = useMemo(() => {
@@ -737,7 +773,33 @@ function ClozeDrillPanel({
                   {exercise.explanation}
                 </p>
               </div>
-              <SpeechControls text={completedSentence} />
+              <div className="flex flex-wrap items-center gap-2">
+                <SpeechControls text={completedSentence} />
+                {savedIds[exercise.id] ? (
+                  <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                    <Check className="h-3.5 w-3.5" />
+                    Saved
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSaveCard({
+                        target: completedSentence,
+                        english: exercise.englishHint,
+                        example: completedSentence,
+                        exampleTranslation: exercise.englishHint,
+                        notes: exercise.explanation,
+                      });
+                      setSavedIds((prev) => ({ ...prev, [exercise.id]: true }));
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 font-mono text-xs font-medium text-[var(--text)] hover:border-[var(--accent-border)] cursor-pointer"
+                  >
+                    <BookmarkPlus className="h-3.5 w-3.5" />
+                    Save to Flashcards
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         )}

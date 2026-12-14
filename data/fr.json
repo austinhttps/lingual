@@ -3519,5 +3519,458 @@
       "englishHint": "that is tomorrow!",
       "explanation": "Use \"c'est\" before days, dates, and time adverbs like \"demain\" or \"lundi\"."
     }
+  ],
+  "stories": [
+    {
+      "id": "fr-story-cafe",
+      "title": "Un matin au bistrot",
+      "theme": "Café",
+      "level": "A1",
+      "sentences": [
+        {
+          "text": "Ce matin, j’entre dans un petit bistrot près de la place.",
+          "translation": "This morning, I walk into a small bistro near the square.",
+          "tokens": [
+            {
+              "word": "Ce matin,",
+              "gloss": "this morning"
+            },
+            {
+              "word": "j’entre",
+              "gloss": "I enter",
+              "base": "entrer"
+            },
+            {
+              "word": "dans",
+              "gloss": "in / into"
+            },
+            {
+              "word": "un petit bistrot",
+              "gloss": "a small bistro"
+            },
+            {
+              "word": "près de",
+              "gloss": "near"
+            },
+            {
+              "word": "la place.",
+              "gloss": "the square"
+            }
+          ]
+        },
+        {
+          "text": "Le serveur sourit et me demande ce que je voudrais boire.",
+          "translation": "The waiter smiles and asks me what I would like to drink.",
+          "tokens": [
+            {
+              "word": "Le serveur",
+              "gloss": "the waiter"
+            },
+            {
+              "word": "sourit",
+              "gloss": "smiles",
+              "base": "sourire"
+            },
+            {
+              "word": "et me demande",
+              "gloss": "and asks me",
+              "base": "demander"
+            },
+            {
+              "word": "ce que",
+              "gloss": "what"
+            },
+            {
+              "word": "je voudrais",
+              "gloss": "I would like",
+              "base": "vouloir"
+            },
+            {
+              "word": "boire.",
+              "gloss": "to drink"
+            }
+          ]
+        },
+        {
+          "text": "Je commande un café allongé et un croissant encore chaud.",
+          "translation": "I order a long coffee and a still-warm croissant.",
+          "tokens": [
+            {
+              "word": "Je commande",
+              "gloss": "I order",
+              "base": "commander"
+            },
+            {
+              "word": "un café allongé",
+              "gloss": "a long coffee"
+            },
+            {
+              "word": "et",
+              "gloss": "and"
+            },
+            {
+              "word": "un croissant",
+              "gloss": "a croissant"
+            },
+            {
+              "word": "encore chaud.",
+              "gloss": "still warm"
+            }
+          ]
+        },
+        {
+          "text": "Je m’installe près de la fenêtre pour lire mon livre.",
+          "translation": "I settle in near the window to read my book.",
+          "tokens": [
+            {
+              "word": "Je m’installe",
+              "gloss": "I settle in",
+              "base": "s’installer"
+            },
+            {
+              "word": "près de",
+              "gloss": "near"
+            },
+            {
+              "word": "la fenêtre",
+              "gloss": "the window"
+            },
+            {
+              "word": "pour lire",
+              "gloss": "to read",
+              "base": "lire"
+            },
+            {
+              "word": "mon livre.",
+              "gloss": "my book"
+            }
+          ]
+        },
+        {
+          "text": "Tout est délicieux et je règle l’addition par carte.",
+          "translation": "Everything is delicious and I pay the bill by card.",
+          "tokens": [
+            {
+              "word": "Tout est",
+              "gloss": "everything is",
+              "base": "être"
+            },
+            {
+              "word": "délicieux",
+              "gloss": "delicious"
+            },
+            {
+              "word": "et je règle",
+              "gloss": "and I pay",
+              "base": "régler"
+            },
+            {
+              "word": "l’addition",
+              "gloss": "the bill"
+            },
+            {
+              "word": "par carte.",
+              "gloss": "by card"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-story-travel",
+      "title": "En route vers la gare",
+      "theme": "Travel",
+      "level": "A2",
+      "sentences": [
+        {
+          "text": "Je quitte l’hôtel tôt parce que mon train part à neuf heures.",
+          "translation": "I leave the hotel early because my train departs at nine.",
+          "tokens": [
+            {
+              "word": "Je quitte",
+              "gloss": "I leave",
+              "base": "quitter"
+            },
+            {
+              "word": "l’hôtel",
+              "gloss": "the hotel"
+            },
+            {
+              "word": "tôt",
+              "gloss": "early"
+            },
+            {
+              "word": "parce que",
+              "gloss": "because"
+            },
+            {
+              "word": "mon train",
+              "gloss": "my train"
+            },
+            {
+              "word": "part",
+              "gloss": "departs",
+              "base": "partir"
+            },
+            {
+              "word": "à neuf heures.",
+              "gloss": "at nine o’clock"
+            }
+          ]
+        },
+        {
+          "text": "Je ne connais pas le quartier et je demande mon chemin.",
+          "translation": "I do not know the neighborhood and I ask my way.",
+          "tokens": [
+            {
+              "word": "Je ne connais pas",
+              "gloss": "I do not know",
+              "base": "connaître"
+            },
+            {
+              "word": "le quartier",
+              "gloss": "the neighborhood"
+            },
+            {
+              "word": "et je demande",
+              "gloss": "and I ask",
+              "base": "demander"
+            },
+            {
+              "word": "mon chemin.",
+              "gloss": "my way"
+            }
+          ]
+        },
+        {
+          "text": "Une passante m’indique de continuer tout droit puis à gauche.",
+          "translation": "A passerby tells me to continue straight ahead then left.",
+          "tokens": [
+            {
+              "word": "Une passante",
+              "gloss": "a passerby (fem.)"
+            },
+            {
+              "word": "m’indique",
+              "gloss": "shows/tells me",
+              "base": "indiquer"
+            },
+            {
+              "word": "de continuer",
+              "gloss": "to continue",
+              "base": "continuer"
+            },
+            {
+              "word": "tout droit",
+              "gloss": "straight ahead"
+            },
+            {
+              "word": "puis à gauche.",
+              "gloss": "then to the left"
+            }
+          ]
+        },
+        {
+          "text": "Je marche cinq minutes avec ma valise le long du boulevard.",
+          "translation": "I walk five minutes with my suitcase along the boulevard.",
+          "tokens": [
+            {
+              "word": "Je marche",
+              "gloss": "I walk",
+              "base": "marcher"
+            },
+            {
+              "word": "cinq minutes",
+              "gloss": "five minutes"
+            },
+            {
+              "word": "avec ma valise",
+              "gloss": "with my suitcase"
+            },
+            {
+              "word": "le long du",
+              "gloss": "along the"
+            },
+            {
+              "word": "boulevard.",
+              "gloss": "boulevard"
+            }
+          ]
+        },
+        {
+          "text": "J’arrive à l’heure sur le quai et je trouve ma place.",
+          "translation": "I arrive on time on the platform and I find my seat.",
+          "tokens": [
+            {
+              "word": "J’arrive",
+              "gloss": "I arrive",
+              "base": "arriver"
+            },
+            {
+              "word": "à l’heure",
+              "gloss": "on time"
+            },
+            {
+              "word": "sur le quai",
+              "gloss": "on the platform"
+            },
+            {
+              "word": "et je trouve",
+              "gloss": "and I find",
+              "base": "trouver"
+            },
+            {
+              "word": "ma place.",
+              "gloss": "my seat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr-story-weekend",
+      "title": "Un samedi au parc",
+      "theme": "Everyday",
+      "level": "A2",
+      "sentences": [
+        {
+          "text": "Samedi après-midi, il fait très beau temps dans toute la ville.",
+          "translation": "Saturday afternoon, the weather is very nice across the whole city.",
+          "tokens": [
+            {
+              "word": "Samedi après-midi,",
+              "gloss": "Saturday afternoon"
+            },
+            {
+              "word": "il fait",
+              "gloss": "it is (weather)",
+              "base": "faire"
+            },
+            {
+              "word": "très beau temps",
+              "gloss": "very nice weather"
+            },
+            {
+              "word": "dans toute",
+              "gloss": "in all of"
+            },
+            {
+              "word": "la ville.",
+              "gloss": "the city"
+            }
+          ]
+        },
+        {
+          "text": "Mes amis et moi retrouvons le calme sous les grands arbres.",
+          "translation": "My friends and I find calm under the tall trees.",
+          "tokens": [
+            {
+              "word": "Mes amis",
+              "gloss": "my friends"
+            },
+            {
+              "word": "et moi",
+              "gloss": "and I"
+            },
+            {
+              "word": "retrouvons",
+              "gloss": "find again",
+              "base": "retrouver"
+            },
+            {
+              "word": "le calme",
+              "gloss": "the calm"
+            },
+            {
+              "word": "sous les grands arbres.",
+              "gloss": "under the tall trees"
+            }
+          ]
+        },
+        {
+          "text": "Nous discutons de nos projets et pratiquons le français ensemble.",
+          "translation": "We chat about our plans and practice French together.",
+          "tokens": [
+            {
+              "word": "Nous discutons",
+              "gloss": "we chat",
+              "base": "discuter"
+            },
+            {
+              "word": "de nos projets",
+              "gloss": "about our plans"
+            },
+            {
+              "word": "et pratiquons",
+              "gloss": "and practice",
+              "base": "pratiquer"
+            },
+            {
+              "word": "le français",
+              "gloss": "French"
+            },
+            {
+              "word": "ensemble.",
+              "gloss": "together"
+            }
+          ]
+        },
+        {
+          "text": "Ensuite, nous achetons des fruits frais au marché du coin.",
+          "translation": "Next, we buy fresh fruit at the corner market.",
+          "tokens": [
+            {
+              "word": "Ensuite,",
+              "gloss": "next / then"
+            },
+            {
+              "word": "nous achetons",
+              "gloss": "we buy",
+              "base": "acheter"
+            },
+            {
+              "word": "des fruits frais",
+              "gloss": "fresh fruit"
+            },
+            {
+              "word": "au marché",
+              "gloss": "at the market"
+            },
+            {
+              "word": "du coin.",
+              "gloss": "around the corner"
+            }
+          ]
+        },
+        {
+          "text": "Nous rentrons chez nous contents avant le coucher du soleil.",
+          "translation": "We head home happy before sunset.",
+          "tokens": [
+            {
+              "word": "Nous rentrons",
+              "gloss": "we return",
+              "base": "rentrer"
+            },
+            {
+              "word": "chez nous",
+              "gloss": "home"
+            },
+            {
+              "word": "contents",
+              "gloss": "happy",
+              "base": "content"
+            },
+            {
+              "word": "avant",
+              "gloss": "before"
+            },
+            {
+              "word": "le coucher du soleil.",
+              "gloss": "sunset"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

@@ -4,17 +4,20 @@ import { useState } from 'react';
 import { AppShell } from '@/components/AppShell';
 import { CognatesView } from '@/components/CognatesView';
 import { ConjugationView } from '@/components/ConjugationView';
+import { DailyMixView } from '@/components/DailyMixView';
 import { DashboardView } from '@/components/DashboardView';
 import { DrillsView } from '@/components/DrillsView';
 import { FlashcardsView } from '@/components/FlashcardsView';
 import { RoleplayView } from '@/components/RoleplayView';
 import { SettingsModal } from '@/components/SettingsModal';
+import { StoriesView } from '@/components/StoriesView';
 import { useLingual } from '@/context/LingualContext';
 import type { NavTab } from '@/types/lingual';
 
 export default function LearnPage() {
   const { state, packLoading, setLanguage, updateSettings } = useLingual();
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
+  const [dailyMixOpen, setDailyMixOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const { activeLang, theme } = state.settings;
@@ -23,10 +26,15 @@ export default function LearnPage() {
     updateSettings({ theme: theme === 'light' ? 'dark' : 'light' });
   };
 
+  const handleTabChange = (tab: NavTab) => {
+    setDailyMixOpen(false);
+    setActiveTab(tab);
+  };
+
   return (
     <AppShell
       activeTab={activeTab}
-      onTabChange={setActiveTab}
+      onTabChange={handleTabChange}
       activeLang={activeLang}
       onLangChange={setLanguage}
       theme={theme}
@@ -49,13 +57,21 @@ export default function LearnPage() {
             ))}
           </div>
         </div>
+      ) : dailyMixOpen ? (
+        <DailyMixView onClose={() => setDailyMixOpen(false)} />
       ) : (
         <>
-          {activeTab === 'dashboard' && <DashboardView onNavigate={setActiveTab} />}
-          {activeTab === 'flashcards' && <FlashcardsView onNavigate={setActiveTab} />}
+          {activeTab === 'dashboard' && (
+            <DashboardView
+              onNavigate={handleTabChange}
+              onStartDailyMix={() => setDailyMixOpen(true)}
+            />
+          )}
+          {activeTab === 'flashcards' && <FlashcardsView onNavigate={handleTabChange} />}
           {activeTab === 'cognates' && <CognatesView />}
           {activeTab === 'conjugation' && <ConjugationView />}
           {activeTab === 'drills' && <DrillsView />}
+          {activeTab === 'stories' && <StoriesView />}
           {activeTab === 'roleplay' && (
             <RoleplayView onOpenSettings={() => setSettingsOpen(true)} />
           )}

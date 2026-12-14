@@ -3,7 +3,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
+  BookmarkPlus,
   BookOpen,
+  Check,
   CheckCircle2,
   RotateCcw,
   Sparkles,
@@ -13,7 +15,7 @@ import {
 import { SpeechControls } from '@/components/SpeechControls';
 import { useLingual } from '@/context/LingualContext';
 import { speakText } from '@/lib/speech';
-import type { VerbEntry, VerbGroup, VerbTense } from '@/types/lingual';
+import type { SM2CardState, VerbEntry, VerbGroup, VerbTense } from '@/types/lingual';
 
 type GroupFilter = 'all' | VerbGroup;
 
@@ -118,8 +120,13 @@ function computeCharDiff(typedRaw: string, expectedRaw: string): DiffOp[] {
   return ops.reverse();
 }
 
+function getVerbCardKey(p: ConjugationPrompt): string {
+  return `${p.verb.id}:${p.tense}:${p.pronoun}`;
+}
+
 function pickRandomPrompt(
   pool: ConjugationPrompt[],
+  verbCards: Record<string, SM2CardState>,
   previous?: ConjugationPrompt | null,
 ): ConjugationPrompt | null {
   if (pool.length === 0) return null;
@@ -136,13 +143,22 @@ function pickRandomPrompt(
       )
     : pool;
 
-  const source = filtered.length > 0 ? filtered : pool;
+  const base = filtered.length > 0 ? filtered : pool;
+  const now = Date.now();
+  const dueOrWeak = base.filter((p) => {
+    const card = verbCards[getVerbCardKey(p)];
+    return card ? card.nextReview <= now || card.lapses > 0 : false;
+  });
+
+  const source = dueOrWeak.length > 0 ? dueOrWeak : base;
   return source[Math.floor(Math.random() * source.length)];
 }
 
 export function ConjugationView() {
-  const { pack, state, updateSettings, awardXp } = useLingual();
+  const { pack, state, updateSettings, awardXp, recordVerbRating, addCustomVocab } = useLingual();
   const { includeVosotros, lenientAccents, voiceVariant, slowAudio } = state.settings;
+  const verbCards = state.progress[state.settings.activeLang].verbCards;
+  const [savedPromptKey, setSavedPromptKey] = useState<string | null>(null);
 
   const [tense, setTense] = useState<VerbTense>('present');
   const [groupFilter, setGroupFilter] = useState<GroupFilter>('all');
@@ -166,7 +182,7 @@ export function ConjugationView() {
   }, [pack.verbs, pack.code, tense, groupFilter, includeVosotros]);
 
   const [currentPrompt, setCurrentPrompt] = useState<ConjugationPrompt | null>(() =>
-    pickRandomPrompt(promptPool),
+    pickRandomPrompt(promptPool, verbCards),
   );
   const [answer, setAnswer] = useState('');
   const [checkedResult, setCheckedResult] = useState<{
@@ -184,21 +200,24 @@ export function ConjugationView() {
 
   // Reset prompt when language, tense, group, or vosotros setting changes
   useEffect(() => {
-    setCurrentPrompt(pickRandomPrompt(promptPool));
+    setCurrentPrompt(pickRandomPrompt(promptPool, verbCards));
     setAnswer('');
     setCheckedResult(null);
+    setSavedPromptKey(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [promptPool]);
 
   const activeVariant = voiceVariant[pack.code];
 
   const advanceToNext = useCallback(() => {
-    setCurrentPrompt((prev) => pickRandomPrompt(promptPool, prev));
+    setCurrentPrompt((prev) => pickRandomPrompt(promptPool, verbCards, prev));
     setAnswer('');
     setCheckedResult(null);
+    setSavedPromptKey(null);
     requestAnimationFrame(() => {
       inputRef.current?.focus();
     });
-  }, [promptPool]);
+  }, [promptPool, verbCards]);
 
   const handleCheck = useCallback(() => {
     if (!currentPrompt || checkedResult !== null) return;
@@ -214,6 +233,7 @@ export function ConjugationView() {
     const diff = exactMatch ? [] : computeCharDiff(trimmed, currentPrompt.form);
 
     setCheckedResult({ isCorrect, usedLenientAccent, diff });
+    recordVerbRating(getVerbCardKey(currentPrompt), isCorrect ? 3 : 1);
 
     if (isCorrect) {
       awardXp(10, { conjugationsCorrect: 1 });
@@ -232,6 +252,7 @@ export function ConjugationView() {
     answer,
     lenientAccents,
     awardXp,
+    recordVerbRating,
     pack.code,
     activeVariant,
     slowAudio,
@@ -427,6 +448,13 @@ export function ConjugationView() {
               <span className="rounded-full border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1 font-mono text-xs text-[var(--text-muted)] capitalize">
                 {currentPrompt.verb.group} &middot; {currentPrompt.verb.pattern}
               </span>
+              {verbCards[getVerbCardKey(currentPrompt)] &&
+                (verbCards[getVerbCardKey(currentPrompt)].nextReview <= Date.now() ||
+                  verbCards[getVerbCardKey(currentPrompt)].lapses > 0) && (
+                  <span className="rounded-full border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-800 dark:text-amber-300">
+                    SM-2 Review
+                  </span>
+                )}
             </div>
 
             <button
@@ -680,6 +708,37 @@ export function ConjugationView() {
                       Expected fix
                     </span>
                   </div>
+
+                  {!checkedResult.isCorrect && (
+                    <div className="border-t border-[var(--border)] pt-2.5">
+                      {savedPromptKey === getVerbCardKey(currentPrompt) ? (
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                          <Check className="h-3.5 w-3.5" />
+                          Saved to Flashcards
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const key = getVerbCardKey(currentPrompt);
+                            addCustomVocab({
+                              target: `${currentPrompt.pronoun} ${currentPrompt.form}`,
+                              english: `${currentPrompt.verb.english} (${currentPrompt.tense}, ${currentPrompt.pronoun})`,
+                              category: 'verbs',
+                              pos: 'verb',
+                              example: `${currentPrompt.pronoun} ${currentPrompt.form}`,
+                              exampleTranslation: `${currentPrompt.verb.infinitive} — ${currentPrompt.verb.english}`,
+                            });
+                            setSavedPromptKey(key);
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] cursor-pointer"
+                        >
+                          <BookmarkPlus className="h-3.5 w-3.5" />
+                          Save to Flashcards
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 
