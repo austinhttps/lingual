@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   title: 'FAQ — Lingual Spanish & French Studio',
   description:
     'Answers about SM-2 spaced repetition, the Spanish-French Cognate Bridge, localStorage privacy & JSON backups, Chrome Built-in AI, Web Speech audio, and regional variants.',
+  openGraph: {
+    title: 'FAQ — Lingual Spanish & French Studio',
+    description:
+      'Everything about SM-2 spaced repetition, Romance cognates, local-only privacy, on-device AI, and browser speech support.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Lingual FAQ' }],
+  },
 };
 
 const FAQ_ITEMS = [

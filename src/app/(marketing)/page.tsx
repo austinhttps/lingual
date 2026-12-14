@@ -17,6 +17,12 @@ export const metadata: Metadata = {
   title: 'Lingual — Spanish & French Editorial Learning Studio',
   description:
     'Master Spanish and French with SM-2 spaced repetition, a Spanish-French Cognate Bridge, interactive verb conjugations, sentence & cloze drills, Web Speech audio, and private on-device or BYOK AI roleplay.',
+  openGraph: {
+    title: 'Lingual — Spanish & French Editorial Learning Studio',
+    description:
+      'Zero-backend Spanish & French studio with SM-2 flashcards, Cognate Bridge, micro-stories, and Chrome Built-in AI / BYOK roleplay.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Lingual Studio' }],
+  },
 };
 
 const MODULES = [

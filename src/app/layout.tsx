@@ -22,10 +22,25 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://lingual.austinmirando.workers.dev'),
   title: 'Lingual — Spanish & French Studio',
   description:
     'A focused editorial studio for mastering Spanish and French vocabulary, cognates, conjugations, drills, and AI roleplay.',
   manifest: '/manifest.webmanifest',
+  openGraph: {
+    title: 'Lingual — Spanish & French Studio',
+    description:
+      'Master Spanish and French with SM-2 flashcards, Cognate Bridge, verb conjugations, micro-stories, and private AI roleplay.',
+    type: 'website',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Lingual Spanish & French Studio' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Lingual — Spanish & French Studio',
+    description:
+      'Master Spanish and French with SM-2 flashcards, Cognate Bridge, verb conjugations, micro-stories, and private AI roleplay.',
+    images: ['/og-image.png'],
+  },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
